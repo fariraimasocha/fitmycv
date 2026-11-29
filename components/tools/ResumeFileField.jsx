@@ -192,7 +192,7 @@ export default function ResumeFileField({
           onDrop={handleDrop}
           className={`flex cursor-pointer flex-col items-center justify-center border border-dashed text-center transition-colors ${
             hero
-              ? "min-h-70 rounded-3xl px-6 py-12 sm:min-h-80 sm:px-10"
+              ? "rounded-3xl px-6 py-11 sm:px-8"
               : "min-h-62 rounded-2xl px-4 py-8"
           } ${
             dragActive
@@ -201,20 +201,12 @@ export default function ResumeFileField({
           } ${reading ? "pointer-events-none opacity-70" : ""}`}
         >
           {hero ? (
-            <span className="relative mb-5 flex h-16 w-14 items-center justify-center">
-              <FilePdfIcon
-                size={52}
-                weight="duotone"
-                aria-hidden="true"
-                className="text-[var(--landing-accent)]"
-              />
-              <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-[var(--landing-ink)] text-[var(--landing-on-primary)] shadow-sm">
-                {reading ? (
-                  <CircleNotchIcon size={14} className="animate-spin" aria-hidden="true" />
-                ) : (
-                  <UploadSimpleIcon size={14} weight="bold" aria-hidden="true" />
-                )}
-              </span>
+            <span className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--landing-accent-soft)] text-[var(--landing-accent)]">
+              {reading ? (
+                <CircleNotchIcon size={22} className="animate-spin" aria-hidden="true" />
+              ) : (
+                <UploadSimpleIcon size={22} aria-hidden="true" />
+              )}
             </span>
           ) : (
             <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--landing-accent-soft)] text-[var(--landing-ink)]">

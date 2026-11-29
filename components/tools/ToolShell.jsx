@@ -1,8 +1,8 @@
 "use client";
 
-// Outer shell for every free tool. Puts the stepper above the working area so
-// the card never looks blank, and keeps one padding/radius pattern across
-// pages. Children render the active step only.
+// Outer shell for every free tool. Puts the stepper above the working area
+// and keeps one spacing pattern across pages. No card: the steps sit on the
+// page itself. Children render the active step only.
 
 import ToolStepper from "@/components/tools/ToolStepper";
 
@@ -13,10 +13,12 @@ export default function ToolShell({
   children,
   className = "",
 }) {
+  // Surfaces inside read --landing-paper, so it is pointed at the card colour
+  // to keep the dropzone, textarea and result cards lifted off the page.
   return (
-    <div className={`landing-card rounded-3xl p-5 sm:p-10 ${className}`}>
+    <div className={className} style={{ "--landing-paper": "var(--landing-surface)" }}>
       {steps?.length ? (
-        <div className="mb-8 sm:mb-10">
+        <div className="mb-9">
           <ToolStepper
             steps={steps}
             current={current}

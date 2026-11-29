@@ -97,7 +97,11 @@ export default function MarketingPage({ page, children, hideHero = false, locale
     howTo,
     breadcrumbName,
     ui = {},
+    // Tool pages put the tool in the first screen: smaller hero, less
+    // padding, so the first step is visible without scrolling.
+    compactHero: compactHeroFlag,
   } = page;
+  const compactHero = compactHeroFlag ?? Boolean(tool);
 
   // Translated pages pass their locale and labels. English keeps its URLs.
   const prefix = locale === "en" ? "" : `/${locale}`;
@@ -111,18 +115,26 @@ export default function MarketingPage({ page, children, hideHero = false, locale
       <Header />
       {/* English content under /ar stays left to right. A translated page follows <html dir>. */}
       <main dir={locale === "en" ? "ltr" : undefined}>
+        {/* On a compact tool page the hero and tool fill at least one screen,
+            so the article below never shows in the first view. It stays in
+            the page for search. */}
+        <div className={compactHero ? "min-h-dvh" : undefined}>
         {/* Hero. Template pages hide the headline and pass it to the gallery
             below, so they only need a compact breadcrumb band here. */}
         <section
           className={`relative isolate overflow-hidden px-5 sm:px-10 lg:px-16 xl:px-24 ${
-            hideHero ? "pb-4 pt-24" : "pb-10 pt-24 sm:pb-16 sm:pt-32"
+            hideHero
+              ? "pb-4 pt-24"
+              : compactHero
+                ? "pb-9 pt-10 sm:pt-14"
+                : "pb-10 pt-24 sm:pb-16 sm:pt-32"
           }`}
         >
           <div className="landing-container flex flex-col items-center text-center">
             <nav
               aria-label="Breadcrumb"
               className={`flex flex-wrap items-center justify-center gap-1.5 text-xs font-bold text-[var(--landing-ink-soft)] ${
-                hideHero ? "mb-0" : "mb-6 sm:mb-8"
+                hideHero ? "mb-0" : compactHero ? "mb-4" : "mb-6 sm:mb-8"
               }`}
             >
               <Link href={homePath} className="hover:text-[var(--landing-ink)]">
@@ -134,7 +146,9 @@ export default function MarketingPage({ page, children, hideHero = false, locale
               </span>
             </nav>
 
-            {hideHero ? null : eyebrow ? (
+            {hideHero ? null : eyebrow && compactHero ? (
+              <span className="landing-eyebrow-plain text-[var(--landing-accent)]">{eyebrow}</span>
+            ) : eyebrow ? (
               <span className="landing-eyebrow">
                 <span
                   className="h-2 w-2 rounded-full bg-[var(--landing-primary)]"
@@ -145,13 +159,25 @@ export default function MarketingPage({ page, children, hideHero = false, locale
             ) : null}
 
             {hideHero ? null : (
-              <h1 className="public-product-title mt-6 max-w-4xl">
+              <h1
+                className={
+                  compactHero
+                    ? "mt-4 max-w-3xl font-outfit text-4xl font-semibold leading-none tracking-tight text-balance text-[var(--landing-ink)] sm:text-5xl"
+                    : "public-product-title mt-6 max-w-4xl"
+                }
+              >
                 {h1}
               </h1>
             )}
 
             {hideHero ? null : (
-              <p className="public-hero-description">
+              <p
+                className={
+                  compactHero
+                    ? "mt-4 max-w-160 text-base leading-normal text-pretty text-[var(--landing-ink-soft)] sm:text-lg"
+                    : "public-hero-description"
+                }
+              >
                 {lede}
               </p>
             )}
@@ -197,6 +223,7 @@ export default function MarketingPage({ page, children, hideHero = false, locale
             </div>
           </section>
         ) : null}
+        </div>
 
         {/* Page-specific sections (template galleries, example grids, …) */}
         {children}
@@ -204,7 +231,11 @@ export default function MarketingPage({ page, children, hideHero = false, locale
         {/* Prose */}
         {blocks.length ? (
           <section className="px-5 pb-8 pt-14 sm:px-10 lg:px-16 xl:px-24">
-            <div className="mx-auto w-full max-w-3xl">
+            <div
+              className={`mx-auto w-full max-w-3xl ${
+                compactHero ? "border-t border-[var(--landing-line)] pt-14" : ""
+              }`}
+            >
               <Blocks blocks={blocks} />
             </div>
           </section>

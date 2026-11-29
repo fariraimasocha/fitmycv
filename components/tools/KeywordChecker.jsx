@@ -19,7 +19,6 @@ import { toast } from "sonner";
 
 import ResumeFileField from "@/components/tools/ResumeFileField";
 import LeadEmailCapture from "@/components/tools/LeadEmailCapture";
-import ToolSiblingLink from "@/components/tools/ToolSiblingLink";
 import ToolShell, {
   ToolStepActions,
   ToolStepBack,
@@ -49,6 +48,12 @@ import { scoreResumeJobMatch } from "@/lib/resume-job-match";
 // glows once on a strong match.
 const HIGH_MATCH_SCORE = 75;
 const MIN_JOB_CHARS = 40;
+
+// Match results sit in one card per section, so the score, the gaps and the
+// fixes read as separate answers rather than one long list.
+const RESULT_CARD =
+  "rounded-2xl border border-[var(--landing-line)] bg-[var(--landing-paper)] p-5 sm:p-6";
+const CARD_HEADING = "font-outfit text-base font-extrabold text-[var(--landing-ink)]";
 
 // The fixes worth making, built from the job match detail so each line is
 // translated and every one traces to a number in the result.
@@ -295,16 +300,6 @@ export default function KeywordChecker({ mode = "match" }) {
             className="transition-transform duration-200 group-hover:translate-x-0.5"
           />
         </button>
-        {matchMode ? (
-          <ToolSiblingLink
-            href="/resume-job-match-checker"
-            label={t("feederMatch")}
-            source="ats_to_job_match"
-            cvText={cvText}
-            jobText={jobText}
-            className="mt-3 text-center text-sm font-semibold text-[var(--landing-ink-soft)]"
-          />
-        ) : null}
       </div>
     ) : null;
 
@@ -360,6 +355,32 @@ export default function KeywordChecker({ mode = "match" }) {
               />
             </ToolStepActions>
           ) : null}
+          {matchMode ? (
+            // Light three-column list, not cards: it explains the result
+            // without competing with the drop area above it.
+            <div className="mt-9 lg:-mx-24">
+              <p className="font-outfit text-xs font-semibold uppercase tracking-widest text-[var(--landing-ink-faint)]">
+                {t("previewHeading")}
+              </p>
+              <ul className="mt-3.5 grid gap-4 sm:grid-cols-3">
+                {[
+                  [t("previewScoreTitle"), t("previewScoreBody")],
+                  [t("previewMissingTitle"), t("previewMissingBody")],
+                  [t("previewCoveredTitle"), t("previewCoveredBody")],
+                ].map(([title, body], i) => (
+                  <li
+                    key={title}
+                    className={`border-s-2 ps-3.5 ${
+                      i === 0 ? "border-[var(--landing-accent)]" : "border-[var(--landing-line)]"
+                    }`}
+                  >
+                    <p className="font-outfit text-base font-semibold text-[var(--landing-ink)]">{title}</p>
+                    <p className="mt-1.5 text-sm leading-normal text-[var(--landing-ink-soft)]">{body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -390,7 +411,7 @@ export default function KeywordChecker({ mode = "match" }) {
                 saveJobDraft(e.target.value);
                 setFormError("");
               }}
-              rows={12}
+              rows={10}
               autoFocus={needsCv}
               required
               minLength={MIN_JOB_CHARS}
@@ -413,25 +434,24 @@ export default function KeywordChecker({ mode = "match" }) {
             </p>
           </div>
 
-          <ToolStepActions
-            hint={
-              formError
-                ? formError
-                : cvBusy
-                  ? t("readingCv")
-                  : t("privacy")
-            }
-          >
-            <ToolSubmitButton
-              label={submitLabel}
-              busyLabel={busyLabel}
-              running={running}
-              disabled={cvBusy}
-            />
-            {needsCv ? (
-              <ToolStepBack label="Back to resume" onClick={() => goStep(1)} />
-            ) : null}
-          </ToolStepActions>
+          <div className="mt-2 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
+            <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <ToolSubmitButton
+                label={submitLabel}
+                busyLabel={busyLabel}
+                running={running}
+                disabled={cvBusy}
+              />
+              {needsCv ? (
+                <ToolStepBack label="Back to resume" onClick={() => goStep(1)} />
+              ) : null}
+            </div>
+            {formError ? null : (
+              <p className="text-center text-xs font-semibold text-[var(--landing-ink-soft)]">
+                {cvBusy ? t("readingCv") : t("privacy")}
+              </p>
+            )}
+          </div>
           {formError ? (
             <p role="alert" className="text-center text-xs font-semibold text-[var(--landing-coral)]">
               {formError}
@@ -533,14 +553,14 @@ export default function KeywordChecker({ mode = "match" }) {
             </>
           ) : matchMode ? (
             <>
-              <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+              <div className={`${RESULT_CARD} flex flex-col items-start gap-6 sm:flex-row sm:items-center`}>
                 <ToolScoreRing
                   value={result.score}
                   label={t("scoreLabel", { value: result.score })}
                   unit={t("scoreUnit")}
                 />
                 <div>
-                  <p className="font-outfit text-lg font-extrabold text-[var(--landing-ink)]">
+                  <p className="font-outfit text-xl font-extrabold text-[var(--landing-ink)]">
                     {result.score >= 75
                       ? t("scoreStrong")
                       : result.score >= 50
@@ -557,14 +577,12 @@ export default function KeywordChecker({ mode = "match" }) {
               {topCta}
 
               {result.missing.length ? (
-                <>
-                  <div className="mt-8 flex items-center justify-between gap-3">
-                    <p className="font-outfit text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--landing-ink-soft)]">
-                      {t("missingHeading")}
-                    </p>
+                <section className={`mt-5 ${RESULT_CARD}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className={CARD_HEADING}>{t("missingHeading")}</h3>
                     <CopyButton tool={tool} text={result.missing.map(({ term }) => term).join(", ")} />
                   </div>
-                  <ul className="mt-3 flex flex-wrap gap-2">
+                  <ul className="mt-4 flex flex-wrap gap-2">
                     {result.missing.map(({ term }, i) => (
                       <li
                         key={term}
@@ -580,69 +598,68 @@ export default function KeywordChecker({ mode = "match" }) {
                       </li>
                     ))}
                   </ul>
-                </>
+                </section>
               ) : null}
 
               {/* The same breakdown as the job match checker. Skills and
                   experience only show when the posting gives something to
                   read, so a 0 never stands in for "not mentioned". */}
-              <p className="mt-8 font-outfit text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--landing-ink-soft)]">
-                {t("breakdownHeading")}
-              </p>
-              <div className="mt-3 grid gap-5">
-                <ToolMatchBar label={t("barKeywords")} value={result.score} index={0} />
-                {result.detail.skills.strong.length + result.detail.skills.missing.length ? (
-                  <ToolMatchBar label={t("barSkills")} value={result.detail.skills.score} index={1} />
-                ) : null}
-                {result.detail.experience.requiredYears || result.detail.experience.jobLevel ? (
-                  <ToolMatchBar label={t("barExperience")} value={result.detail.experience.score} index={2} />
-                ) : null}
-              </div>
+              <section className={`mt-5 ${RESULT_CARD}`}>
+                <h3 className={CARD_HEADING}>{t("breakdownHeading")}</h3>
+                <div className="mt-4 grid gap-5">
+                  <ToolMatchBar label={t("barKeywords")} value={result.score} index={0} />
+                  {result.detail.skills.strong.length + result.detail.skills.missing.length ? (
+                    <ToolMatchBar label={t("barSkills")} value={result.detail.skills.score} index={1} />
+                  ) : null}
+                  {result.detail.experience.requiredYears || result.detail.experience.jobLevel ? (
+                    <ToolMatchBar label={t("barExperience")} value={result.detail.experience.score} index={2} />
+                  ) : null}
+                </div>
+              </section>
 
               {improvementLines(result.detail, t).length ? (
-                <>
-                  <p className="mt-8 font-outfit text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--landing-ink-soft)]">
-                    {t("improveHeading")}
-                  </p>
-                  <ol className="mt-3 flex flex-col gap-2">
+                <section className={`mt-5 ${RESULT_CARD}`}>
+                  <h3 className={CARD_HEADING}>{t("improveHeading")}</h3>
+                  <ol className="mt-2 flex flex-col">
                     {improvementLines(result.detail, t).map((line, i) => (
                       <li
                         key={line}
                         style={revealDelay(i)}
-                        className="tool-reveal flex items-start gap-3 rounded-xl border border-[var(--landing-line)] bg-[var(--landing-paper)] px-4 py-3"
+                        className="tool-reveal flex items-start gap-4 border-b border-[var(--landing-line)] py-3.5 last:border-b-0 last:pb-0"
                       >
-                        <span className="font-outfit text-xs font-extrabold text-[var(--landing-ink-soft)]">
+                        <span className="pt-0.5 font-outfit text-sm font-extrabold tabular-nums text-[var(--landing-accent)]">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span className="text-sm leading-6 text-[var(--landing-ink)]">{line}</span>
                       </li>
                     ))}
                   </ol>
-                </>
+                </section>
               ) : null}
 
-              <p className="mt-8 font-outfit text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--landing-ink-soft)]">
-                {t("coveredHeading")}
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {result.terms
-                  .filter((item) => item.present)
-                  .map(({ term }, i) => (
-                    <li
-                      key={term}
-                      style={revealDelay(i)}
-                      className="tool-reveal inline-flex items-center gap-1.5 rounded-full border border-[oklch(0.56_0.13_150_/_0.32)] bg-[oklch(0.56_0.13_150_/_0.08)] px-3 py-1.5 text-xs font-bold text-[var(--landing-ink)]"
-                    >
-                      <CheckIcon
-                        size={12}
-                        aria-hidden="true"
-                        className="text-[var(--landing-success)]"
-                      />
-                      {term}
-                    </li>
-                  ))}
-              </ul>
-
+              {result.terms.length > result.missing.length ? (
+                <section className={`mt-5 ${RESULT_CARD}`}>
+                  <h3 className={CARD_HEADING}>{t("coveredHeading")}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {result.terms
+                      .filter((item) => item.present)
+                      .map(({ term }, i) => (
+                        <li
+                          key={term}
+                          style={revealDelay(i)}
+                          className="tool-reveal inline-flex items-center gap-1.5 rounded-full border border-[oklch(0.56_0.13_150_/_0.32)] bg-[oklch(0.56_0.13_150_/_0.08)] px-3 py-1.5 text-xs font-bold text-[var(--landing-ink)]"
+                        >
+                          <CheckIcon
+                            size={12}
+                            aria-hidden="true"
+                            className="text-[var(--landing-success)]"
+                          />
+                          {term}
+                        </li>
+                      ))}
+                  </ul>
+                </section>
+              ) : null}
             </>
           ) : (
             <>
@@ -710,24 +727,19 @@ export default function KeywordChecker({ mode = "match" }) {
             />
           ) : null}
 
-          {matchMode ? (
-            <ToolSiblingLink
-              href="/resume-job-match-checker"
-              label={t("feederMatch")}
-              source="ats_to_job_match"
-              cvText={cvText}
-              jobText={jobText}
-            />
-          ) : null}
-
-          <div className="mt-6 flex justify-center">
-            <ToolStepBack
-              label={needsCv ? "Check another job" : "Try another posting"}
-              onClick={() => {
-                goStep(needsCv ? 2 : 1);
-              }}
-            />
-          </div>
+          {/* The ATS score ends on one step: sign in and tailor. Other modes
+              keep a quiet way to run the next posting. The step rail still
+              goes back to "Add job" on the ATS checker. */}
+          {matchMode ? null : (
+            <div className="mt-6 flex justify-center">
+              <ToolStepBack
+                label={needsCv ? "Check another job" : "Try another posting"}
+                onClick={() => {
+                  goStep(needsCv ? 2 : 1);
+                }}
+              />
+            </div>
+          )}
         </div>
       ) : null}
     </ToolShell>

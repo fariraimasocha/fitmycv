@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { PRO_FEATURES } from "@/lib/pro-features";
 import { PRICING, SHOW_MONTHLY } from "@/lib/pricing";
 import LifetimeSpots from "@/components/pricing/LifetimeSpots";
+import BirthdayDeal from "@/components/birthday/BirthdayDeal";
 import EcocashCheckout from "@/components/pricing/EcocashCheckout";
 import { trackEvent } from "@/lib/analytics";
 
@@ -168,6 +169,7 @@ export default function PricingCards({
                   })}
                 </p>
               ) : null}
+              {plan.id === "lifetime" ? <BirthdayDeal price={plan.price} /> : null}
               {plan.id === "lifetime" ? <LifetimeSpots /> : null}
               {ecocash ? (
                 <EcocashPay plan={plan} t={t} onCard={() => setCardInstead(true)} />
@@ -278,6 +280,7 @@ export default function PricingCards({
                   </span>
                   <ListPrice plan={plan} />
                 </div>
+                {plan.id === "lifetime" ? <BirthdayDeal price={plan.price} /> : null}
                 {plan.id === "lifetime" ? <LifetimeSpots className="mt-2" /> : null}
               </div>
 
@@ -370,7 +373,8 @@ function OnePlanRow({ plan, secondary, compareLabel, openingLabel, rootRef, pend
             <ListPrice plan={plan} />
           </div>
           {compareLabel ? <p className="-mt-2 text-sm text-[var(--landing-ink-soft)]">{compareLabel}</p> : null}
-          {plan.id === "lifetime" ? <LifetimeSpots /> : null}
+          {plan.id === "lifetime" ? <BirthdayDeal price={plan.price} /> : null}
+              {plan.id === "lifetime" ? <LifetimeSpots /> : null}
         </div>
         <div className="flex flex-col gap-4 sm:w-72 sm:shrink-0">
         {ecocash ? ecocash : (

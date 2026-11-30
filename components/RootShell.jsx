@@ -170,7 +170,7 @@ export default function RootShell({ locale, messages, session, children }) {
           strategy="lazyOnload"
         />
         <Script
-          src="https://open-analytics.farirai.workers.dev/js/script.js"
+          src="https://analyitika.farirai.workers.dev/js/script.js"
           data-website-id="452d6c6u3l4s1c39"
           strategy="lazyOnload"
         />

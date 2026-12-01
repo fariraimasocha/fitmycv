@@ -165,6 +165,8 @@ function MyResumePageInner() {
   const [now] = useState(() => Date.now());
   const templateHandoffApplied = useRef(false);
   const t = useTranslations("tailor.resume");
+  const tForm = useTranslations("tailor.resumeForm");
+  const tOnboarding = useTranslations("onboarding");
   const locale = useLocale();
   const mobileTabs = MOBILE_TABS.map((tab) => ({
     ...tab,
@@ -262,12 +264,64 @@ function MyResumePageInner() {
     });
   };
 
+  const tailorAction = {
+    label: t("tailorToJob"),
+    onClick: () => router.push("/dashboard/tailor"),
+  };
+
+  // Runs after any save of the CV: the form's Save or the first upload.
+  const afterSave = () => {
+    setParsedData(null);
+    setMobileTab("edit");
+    // First PUT does not carry a template. Persist the gallery pick
+    // now that a CV row exists.
+    if (templateOverride) {
+      templateMutation.mutate({
+        template: selectedTemplate,
+        templateStyle: selectedStyle,
+      });
+    }
+    // A job from the homepage or a free checker is still waiting.
+    // Take them to the tailor, where it is prefilled, now that the
+    // CV exists.
+    if (peekAtsHandoff()) router.push("/dashboard/tailor");
+  };
+
+  // A first upload saves straight away, like onboarding. People left after
+  // uploading without pressing Save and lost the CV. Replacing a saved CV
+  // still waits for review, since it overwrites what is there.
+  const firstSave = useMutation({
+    mutationFn: async (cv) => {
+      const res = await fetch("/api/resume", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cv),
+      });
+      if (!res.ok) throw new Error("Couldn't save your CV.");
+      return (await res.json()).data;
+    },
+    onSuccess: (saved) => {
+      queryClient.setQueryData(["resume"], saved);
+      toast.success(tForm("saved"), { action: tailorAction });
+      afterSave();
+    },
+    onError: (_error, cv) => {
+      // Fall back to the draft so the Save button can retry.
+      setParsedData(cv);
+      toast.error(tOnboarding("saveError"));
+    },
+  });
+
   const handleParsed = (data) => {
-    setParsedData(data);
     setLiveValues(null);
     setLiveReport(null);
     setShowUploadForm(false);
     setMobileTab("edit");
+    if (!savedCV) {
+      firstSave.mutate(data);
+      return;
+    }
+    setParsedData(data);
   };
 
   const handleReUpload = () => {
@@ -293,6 +347,8 @@ function MyResumePageInner() {
     });
   };
 
+  // While the first save runs, the upload card stays in its "done" state,
+  // the same as onboarding. No full-page Loader flash.
   if (isLoading) return <Loader />;
 
   // Upload flows: first CV, or replacing the saved one.
@@ -443,23 +499,8 @@ function MyResumePageInner() {
             rawText={source?.rawText}
             isDraft={isDraft}
             onValuesChange={handleValuesChange}
-            savedAction={{ label: t("tailorToJob"), onClick: () => router.push("/dashboard/tailor") }}
-            onSaved={() => {
-              setParsedData(null);
-              setMobileTab("edit");
-              // First PUT does not carry a template. Persist the gallery pick
-              // now that a CV row exists.
-              if (templateOverride) {
-                templateMutation.mutate({
-                  template: selectedTemplate,
-                  templateStyle: selectedStyle,
-                });
-              }
-              // A job from the homepage or a free checker is still waiting.
-              // Take them to the tailor, where it is prefilled, now that the
-              // CV exists.
-              if (peekAtsHandoff()) router.push("/dashboard/tailor");
-            }}
+            savedAction={tailorAction}
+            onSaved={afterSave}
           />
         </div>
 

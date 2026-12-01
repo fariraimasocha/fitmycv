@@ -79,6 +79,13 @@ const columns = [
   },
 ];
 
+const SOCIALS = [
+  ["GitHub", "https://github.com/fariraimasocha"],
+  ["LinkedIn", "https://www.linkedin.com/in/fariraimasocha"],
+  ["X", "https://x.com/fariraijames"],
+  ["Website", "https://fariraimasocha.co.zw"],
+];
+
 const LINK_CLASS =
   "tap-target font-sans text-sm font-semibold text-[var(--landing-ink-soft)] hover:text-[var(--landing-ink)] transition-colors";
 
@@ -245,6 +252,15 @@ export default function Footer() {
           <p className="font-sans text-sm text-[var(--landing-ink-soft)]">
             {t("rights")}
           </p>
+          <ul className="flex gap-5">
+            {SOCIALS.map(([label, href]) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

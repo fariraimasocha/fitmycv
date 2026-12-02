@@ -24,6 +24,9 @@ import AtsLookup from "@/components/tools/AtsLookup";
 import LinkedInProfileChecker from "@/components/tools/LinkedInProfileChecker";
 import LetterFromCvGenerator from "@/components/tools/LetterFromCvGenerator";
 import KeywordsGenerator from "@/components/tools/KeywordsGenerator";
+import IntroAnswerGenerator from "@/components/tools/IntroAnswerGenerator";
+import InterviewerQuestionsGenerator from "@/components/tools/InterviewerQuestionsGenerator";
+import GhostJobChecker from "@/components/tools/GhostJobChecker";
 import JsonLd from "@/components/JsonLd";
 import {
   breadcrumbSchema,
@@ -52,6 +55,9 @@ const TOOL_COMPONENTS = {
   "keywords-generator": KeywordsGenerator,
   interview: InterviewQuestionsGenerator,
   skills: SkillsSectionGenerator,
+  "intro-answer": IntroAnswerGenerator,
+  "interviewer-questions": InterviewerQuestionsGenerator,
+  "ghost-job": GhostJobChecker,
 };
 
 const PRODUCT_SLUGS = new Set([
@@ -74,6 +80,10 @@ const PRODUCT_SLUGS = new Set([
   "employment-gap-explanation-generator",
   "save-job-posting-as-pdf",
   "ats",
+  "job-requirements-checker",
+  "tell-me-about-yourself-answer",
+  "questions-to-ask-interviewer",
+  "ghost-job-checker",
 ]);
 
 /**

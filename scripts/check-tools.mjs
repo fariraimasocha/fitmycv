@@ -695,6 +695,56 @@ Email jane@example.com, phone +44 7700 900123`;
   });
 }
 
+// ------------------------------------- job-in-hand tools (intro, questions, ghost)
+{
+  const { buildIntroAnswer, SLOT_RESULT } = await import("../lib/intro-answer.js");
+  const { generateInterviewerQuestions } = await import("../lib/interviewer-questions.js");
+  const { checkGhostJob } = await import("../lib/ghost-job.js");
+
+  const JOB = `Senior Data Analyst
+We are hiring a Senior Data Analyst for our fintech team. This is a hybrid role.
+You will build dashboards in Tableau, write SQL, and model data in Python.
+Experience with SQL, Tableau and Python is essential.
+The Senior Data Analyst reports to the Head of Data. Salary: $90,000.`;
+  const CV = `Jane Doe
+Data Analyst, Acme Payments (fintech), 2018 to present
+Built Tableau dashboards used by 40 managers across the business.
+Cut monthly reporting time by 35% by automating SQL extracts in Python.`;
+  const NOW = Date.parse("2026-12-02");
+
+  check("intro answer takes the title from the CV, not the name line", () => {
+    const out = buildIntroAnswer(JOB, CV, 2026);
+    assert.match(out.intro[0].text, /^I'm a Data Analyst with 8\+ years/);
+    assert.equal(out.intro[1].text, "A result I'm proud of: I cut monthly reporting time by 35% by automating SQL extracts in Python.");
+    assert.equal(out.slots, 0);
+  });
+
+  check("intro answer leaves a slot instead of inventing a result", () => {
+    const out = buildIntroAnswer(JOB, "Jane Doe\nData Analyst\nTableau and SQL reporting.", 2026);
+    assert.equal(out.intro[1].text, SLOT_RESULT);
+  });
+
+  check("interviewer questions cite the posting sentence that raised them", () => {
+    const { questions } = generateInterviewerQuestions(JOB, 2026);
+    const ids = questions.map((q) => q.id);
+    assert.ok(ids.includes("remote") && ids.includes("manager"));
+    assert.ok(!ids.includes("pay"), "posting names a salary");
+    assert.equal(questions.find((q) => q.id === "remote").source, "This is a hybrid role.");
+  });
+
+  check("ghost check flags an old, closed or talent pool posting", () => {
+    assert.equal(checkGhostJob(`${JOB}\nPosted 45 days ago`, NOW).verdict.level, "red");
+    assert.ok(checkGhostJob(`${JOB}\nNo longer accepting applications`, NOW).closed);
+    assert.ok(checkGhostJob(`${JOB}\nClosing date: 1 March 2026`, NOW).closed);
+    assert.equal(checkGhostJob(`${JOB}\nJoin our talent pool`, NOW).verdict.level, "red");
+  });
+
+  check("ghost check passes a fresh posting with pay and detail", () => {
+    const long = `${JOB}\n${"You will own reporting for the payments team. ".repeat(20)}\nPosted 3 days ago`;
+    assert.equal(checkGhostJob(long, NOW).verdict.level, "green");
+  });
+}
+
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed:\n`);
   failures.forEach((f) => console.error(`  x ${f}`));

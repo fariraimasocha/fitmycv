@@ -29,7 +29,7 @@ const PREVIEW = [
   { title: "Text you can copy", body: "Paste it into your notes or into the other tools here." },
 ];
 
-async function fetchPosting(url) {
+export async function fetchPosting(url) {
   let res;
   try {
     res = await fetch("/api/tools/job-save", {

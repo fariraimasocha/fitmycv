@@ -37,6 +37,12 @@ import { jobDescriptionToResumeBullets } from "./job-description-to-resume-bulle
 import { resumeKeywordsHub } from "./resume-keywords-hub";
 import { saveJobPostingAsPdf } from "./job-tools";
 import {
+  jobRequirementsChecker,
+  tellMeAboutYourselfAnswer,
+  questionsToAskInterviewer,
+  ghostJobChecker,
+} from "./job-in-hand-tools";
+import {
   cvChecker,
   jobApplicationLetterGenerator,
   resumeKeywordsGenerator,
@@ -56,6 +62,10 @@ import {
 
 export const MARKETING_PAGES = [
   resumeJobMatchChecker,
+  jobRequirementsChecker,
+  tellMeAboutYourselfAnswer,
+  questionsToAskInterviewer,
+  ghostJobChecker,
   saveJobPostingAsPdf,
   missingResumeKeywords,
   resumeBulletRewriter,

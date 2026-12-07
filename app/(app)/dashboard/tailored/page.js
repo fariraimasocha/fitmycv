@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useMemo, useState } from "react";
 import { Cabinet } from "@lucasmarkes/hairline/react";
 import Link from "next/link";
@@ -98,9 +99,9 @@ function TailoredCVCard({ cv, index, onDownload, onDelete }) {
 
   return (
     <m.li
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: Math.min(index, 6) * 0.03 }}
+      transition={{ ...ENTER, delay: Math.min(index, 6) * 0.03 }}
       className="min-w-0"
     >
       <div className="dashboard-list-row group relative flex h-full min-h-36 flex-col gap-4 rounded-lg p-4 focus-within:border-[var(--landing-ink)]">

@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { Suspense, useCallback, useEffect, useState, useRef, useSyncExternalStore } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -128,9 +129,9 @@ function Rise({ children, delay = 0, className }) {
   const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay }}
+      transition={{ ...ENTER, delay }}
       className={className}
     >
       {children}

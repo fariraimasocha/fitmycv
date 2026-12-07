@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -29,9 +30,9 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
 
   return (
     <motion.section
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay }}
+      transition={{ ...ENTER, delay }}
       aria-labelledby="activation-title"
       className={cn("dashboard-card dashboard-card-pad rounded-lg", className)}
     >

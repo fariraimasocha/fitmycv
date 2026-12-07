@@ -1,9 +1,10 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { signIn } from "next-auth/react";
 import {
   GoogleLogoIcon,
@@ -56,6 +57,7 @@ const noSubscribe = () => () => {};
 
 export default function AuthPage() {
   const t = useTranslations("auth");
+  const reduceMotion = useReducedMotion();
   const getPendingCheckout = useCheckoutStore((s) => s.getPendingCheckout);
   const getPendingCheckoutPlan = useCheckoutStore((s) => s.getPendingCheckoutPlan);
   const ua = useUserAgent();
@@ -238,9 +240,9 @@ export default function AuthPage() {
     <div className="landing-root flex min-h-screen items-center justify-center px-4">
       <motion.div
         className="relative flex w-full max-w-sm flex-col items-center gap-6 rounded-2xl border border-[var(--landing-line)] bg-[var(--landing-surface)] p-5 shadow-[var(--landing-shadow-sm)] sm:p-8"
-        initial={{ opacity: 0, scale: 0.95 }}
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3 }}
+        transition={ENTER}
       >
         <Link href="/" className="flex items-center">
           <BrandLogo size="lg" priority wordmarkClassName="text-xl" />

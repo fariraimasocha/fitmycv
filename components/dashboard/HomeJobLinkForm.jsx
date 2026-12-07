@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -27,9 +28,9 @@ export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
 
   return (
     <motion.section
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay }}
+      transition={{ ...ENTER, delay }}
       aria-labelledby="home-link-title"
       className="dashboard-card dashboard-card-pad rounded-lg"
     >

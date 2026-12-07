@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -86,9 +87,9 @@ export default function UpgradePage() {
       )}
 
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay: 0.05 }}
+        transition={{ ...ENTER, delay: 0.05 }}
       >
         {/* compact: the "Everything in Pro" list below already covers PRO_FEATURES */}
         <PricingCards compact showMonthly={SHOW_MONTHLY_LINE} />

@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 const ICON_LAYER =
-  "absolute inset-0 grid place-items-center transition-opacity duration-300 ease-out motion-reduce:transition-none";
+  "absolute inset-0 grid place-items-center transition-opacity duration-250 ease-out motion-reduce:transition-none";
 const LABEL_LAYER =
   "col-start-1 row-start-1 whitespace-nowrap text-start transition-opacity ease-out motion-reduce:transition-none";
 
@@ -72,7 +72,7 @@ export function DownloadButton({
       onClick={handleClick}
       className={cn(
         "inline-flex h-control shrink-0 items-center justify-center gap-2 rounded-md px-4 font-outfit text-sm font-semibold outline-none select-none",
-        "transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+        "transition-[background-color,color,transform] duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
         "focus-visible:ring-[3px] focus-visible:ring-ring/50",
         idle && "cursor-pointer bg-foreground text-background hover:opacity-90 active:scale-[0.96]",
         downloading && "cursor-default bg-foreground/70 text-background",
@@ -108,7 +108,7 @@ export function DownloadButton({
             aria-hidden={!active}
             className={cn(
               LABEL_LAYER,
-              active ? "opacity-100 duration-300 delay-200" : "opacity-0 duration-200"
+              active ? "opacity-100 duration-250 delay-200" : "opacity-0 duration-150"
             )}
           >
             {text}

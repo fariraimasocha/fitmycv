@@ -792,7 +792,9 @@
     "fixTitle": "Ce que cette correction a changé",
     "description": "{count, plural, one {# de vos puces} other {# de vos puces}}, avant et après. Les mots clés ajoutés sont surlignés.",
     "before": "Avant",
-    "after": "Après"
+    "after": "Après",
+    "skillsKept": "Chaque compétence listée vient du CV que vous avez importé.",
+    "skillsRemoved": "Nous avons retiré {count, plural, one {# compétence} other {# compétences}} que votre CV ne mentionne pas : {skills}. Si vous les avez, ajoutez-les dans Mon CV et relancez l'adaptation."
   },
   "whatNext": {
     "title": "Et maintenant",

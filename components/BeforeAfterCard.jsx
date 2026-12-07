@@ -25,7 +25,7 @@ function Highlighted({ text, terms }) {
  * The proof that tailoring did real work: a few of the user's own bullets,
  * before and after. Pairs come from lib/bullet-diff, never from the model.
  */
-export default function BeforeAfterCard({ pairs, titleKey = "title" }) {
+export default function BeforeAfterCard({ pairs, titleKey = "title", droppedSkills }) {
   const t = useTranslations("tailor.beforeAfter");
   const [open, setOpen] = useState(true);
   if (!pairs?.length) return null;
@@ -66,6 +66,14 @@ export default function BeforeAfterCard({ pairs, titleKey = "title" }) {
             </li>
           ))}
         </ol>
+      )}
+      {/* Only after a fresh tailor: lib/skill-guard ran and told us what it removed. */}
+      {open && Array.isArray(droppedSkills) && (
+        <p className="dashboard-card-pad border-t border-[var(--landing-line)] text-xs leading-5 text-muted-foreground">
+          {droppedSkills.length
+            ? t("skillsRemoved", { count: droppedSkills.length, skills: droppedSkills.join(", ") })
+            : t("skillsKept")}
+        </p>
       )}
     </section>
   );

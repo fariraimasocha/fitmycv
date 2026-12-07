@@ -792,7 +792,9 @@
     "fixTitle": "O que esta correção mudou",
     "description": "{count, plural, one {# dos seus tópicos} other {# dos seus tópicos}}, antes e depois. As palavras-chave adicionadas estão destacadas.",
     "before": "Antes",
-    "after": "Depois"
+    "after": "Depois",
+    "skillsKept": "Cada competência listada vem do currículo que você enviou.",
+    "skillsRemoved": "Removemos {count, plural, one {# competência} other {# competências}} que seu currículo não menciona: {skills}. Se você as tem, adicione em Meu currículo e adapte de novo."
   },
   "whatNext": {
     "title": "O que fazer agora",

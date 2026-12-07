@@ -274,6 +274,9 @@ Please tailor the CV for this specific role and generate a cover letter that cle
         tailoredCV: visibleCV,
         coverLetter: visibleLetter,
         keywordsInjected,
+        // Skills the model added that the CV never claimed, so the page can say
+        // what was removed instead of hiding it.
+        droppedSkills: guarded.dropped,
         // Scored on the full CV, so free users see the real number.
         atsScore: atsReport(tailoredCV, jobData),
         locked: Boolean(locked),

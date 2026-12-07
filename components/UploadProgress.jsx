@@ -48,8 +48,8 @@ export default function UploadProgress({ progress, stage }) {
         aria-label={label}
       >
         <div
-          className="h-full rounded-full bg-[var(--landing-accent)] transition-[width] duration-300 ease-out"
-          style={{ width: `${progress}%` }}
+          className="h-full origin-left rounded-full bg-[var(--landing-accent)] transition-transform duration-250 ease-out motion-reduce:transition-none rtl:origin-right"
+          style={{ transform: `scaleX(${progress / 100})` }}
         />
       </div>
 

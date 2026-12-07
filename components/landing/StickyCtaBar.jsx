@@ -43,8 +43,8 @@ export default function StickyCtaBar() {
         <motion.div
           initial={reduceMotion ? false : { y: "100%" }}
           animate={{ y: 0 }}
-          exit={reduceMotion ? { opacity: 0 } : { y: "100%" }}
-          transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
+          exit={reduceMotion ? { opacity: 0, transition: { duration: 0.15 } } : { y: "100%", transition: { duration: 0.15, ease: [0.32, 0.72, 0, 1] } }}
+          transition={{ duration: 0.25, ease: [0.32, 0.72, 0, 1] }}
           className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--landing-line)] bg-[var(--landing-bg)]/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
         >
           {/* Back to the hero link field. focus() scrolls it into view. */}

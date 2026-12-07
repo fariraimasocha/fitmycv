@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -62,9 +63,9 @@ export function DashboardEmptyState({
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay }}
+      transition={{ ...ENTER, delay }}
       className={className}
     >
       <div

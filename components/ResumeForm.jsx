@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useEffect, useMemo, useState } from "react";
 import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -309,9 +310,9 @@ export default function ResumeForm({
       {/* One panel, one row per section, hairlines between. Bodies stay
           mounted when closed so every field keeps its registered value. */}
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
+        transition={ENTER}
         className="dashboard-card divide-y divide-[var(--landing-line)] rounded-lg"
       >
         <FormSection
@@ -915,8 +916,8 @@ function CvChecks({ report, onSelect, t }) {
             </p>
             <div className="h-1.5 overflow-hidden rounded-full bg-[var(--landing-paper-strong)]">
               <div
-                className="h-full rounded-full bg-foreground transition-[width] duration-300"
-                style={{ width: `${percent}%` }}
+                className="h-full origin-left rounded-full bg-foreground transition-transform duration-250 ease-out motion-reduce:transition-none rtl:origin-right"
+                style={{ transform: `scaleX(${percent / 100})` }}
               />
             </div>
           </div>

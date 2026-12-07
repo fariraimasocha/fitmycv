@@ -44,9 +44,26 @@
   }
 }
 
+/* Pop-ups keep their fade but drop the scale and slide when the OS asks for
+   less motion. !important beats the more specific state utilities. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot$="-content"] {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+  }
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* One strong ease-out for every UI transition. This overrides the built-in
+     ease-out and ease-in-out utilities, which are too weak to feel snappy. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   /* The dashboard's five colors, set on .dashboard-shell below. */
   --color-dash-ink: var(--dash-ink);
   --color-dash-muted: var(--dash-muted);
@@ -179,12 +196,12 @@
   --landing-ink-inverse-soft: oklch(0.76 0.02 260);
   /* Motion. One easing curve and three durations across the whole product, so
      a hover in the dashboard feels like a hover on the landing page. The curve
-     is an ease-out-quart: it leaves fast and settles slowly, which is what
+     is a strong ease-out (the name is historical): it leaves fast and settles slowly, which is what
      makes a lift read as weightless rather than springy. */
-  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-out-expo: cubic-bezier(0.075, 0.82, 0.165, 1);
   --dur-fast: 200ms;
-  --dur: 300ms;
+  --dur: 250ms;
   --dur-slow: 400ms;
   /* Ground for the dark feature bands. A step deeper than --landing-ink so a
      black heading sitting on it still separates. Secondary text on this ground
@@ -582,7 +599,7 @@
   .landing-collapse {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: grid-template-rows 250ms var(--ease-out-quart);
   }
 
   .landing-collapse[data-open="true"] {
@@ -1849,7 +1866,7 @@ body:has(.dashboard-shell) [data-slot="dialog-content"] :is(.font-extrabold, .fo
 .public-menu-trigger[data-state="open"] svg { transform: rotate(180deg); }
 .public-header :is(a, button):focus-visible, .public-mobile-group summary:focus-visible, .public-footer summary:focus-visible, .public-redesign :is(a, button, [role="tabpanel"], input):focus-visible { outline: 2px solid var(--landing-accent); outline-offset: 4px; }
 .public-account-button { display: grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: 50%; }
-.public-mega-menu { width: 820px; max-width: calc(100vw - 40px); max-height: min(760px, calc(100dvh - 110px)); overflow-y: auto; padding: 0; border: 1px solid var(--landing-line); border-radius: 18px; background: var(--landing-surface); color: var(--landing-ink); box-shadow: var(--landing-shadow); scrollbar-width: thin; overscroll-behavior: contain; }
+.public-mega-menu { width: 820px; --tw-enter-scale: .98; --tw-enter-translate-x: 0; --tw-enter-translate-y: 0; max-width: calc(100vw - 40px); max-height: min(760px, calc(100dvh - 110px)); overflow-y: auto; padding: 0; border: 1px solid var(--landing-line); border-radius: 18px; background: var(--landing-surface); color: var(--landing-ink); box-shadow: var(--landing-shadow); scrollbar-width: thin; overscroll-behavior: contain; }
 .public-menu-heading { padding: 4px 10px 14px; font-size: 11px; line-height: 1.5; color: var(--landing-ink-faint); font-weight: 600; letter-spacing: .035em; }
 .public-menu-item { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px; border-radius: 10px; font-size: 14px; line-height: 1.4; cursor: pointer; transition: background var(--dur-fast), color var(--dur-fast); }
 .public-menu-description { display: block; margin-top: 3px; font-size: 12px; color: var(--landing-ink-soft); font-weight: 400; line-height: 1.5; }

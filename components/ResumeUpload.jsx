@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { toast } from "sonner";
@@ -170,7 +171,7 @@ export default function ResumeUpload({ onParsed }) {
       className="space-y-4"
       initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3 }}
+      transition={ENTER}
     >
       {!isUploading && !isComplete && (
         <div

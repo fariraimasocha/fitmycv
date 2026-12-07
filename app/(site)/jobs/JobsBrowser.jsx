@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
@@ -463,9 +464,9 @@ export default function JobsBrowser({ className = "landing-container flex flex-c
             </div>
           ) : jobs.length > 0 ? (
             <motion.ul
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
+              transition={ENTER}
               className={`${PANEL} divide-y divide-[var(--landing-line)] overflow-hidden`}
             >
               {jobs.map((job) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useMemo } from "react";
 import { Loupe } from "@lucasmarkes/hairline/react";
 import Link from "next/link";
@@ -56,7 +57,7 @@ function BriefRow({ brief, index }) {
     <motion.li
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.3, delay: Math.min(index * 0.03, 0.3) }}
+      transition={{ ...ENTER, delay: Math.min(index * 0.03, 0.3) }}
     >
       <Link
         href={`/dashboard/company-research/${brief._id}`}

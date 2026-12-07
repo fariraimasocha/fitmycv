@@ -1,5 +1,6 @@
 "use client";
 
+import { ENTER } from "@/lib/motion";
 import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, useReducedMotion } from "motion/react";
@@ -37,9 +38,9 @@ export function DashboardPageHeader({
   if (inline) {
     return (
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, delay }}
+        transition={{ ...ENTER, delay }}
         className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}
       >
         <div className="min-w-0 flex-1">

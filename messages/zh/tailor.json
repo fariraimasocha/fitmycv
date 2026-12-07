@@ -792,7 +792,9 @@
     "fixTitle": "这次修复改了什么",
     "description": "你的 {count} 条要点，修改前后对比。新增的关键词已高亮。",
     "before": "修改前",
-    "after": "修改后"
+    "after": "修改后",
+    "skillsKept": "列出的每项技能都来自你上传的简历。",
+    "skillsRemoved": "我们删除了 {count} 项你的简历没有提到的技能：{skills}。如果你确实具备，请在“我的简历”中添加后重新定制。"
   },
   "whatNext": {
     "title": "下一步",

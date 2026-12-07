@@ -1397,7 +1397,7 @@ function Tailor() {
 
           {activeTab === "cv" && (
             <>
-              <BeforeAfterCard pairs={bulletPairs} />
+              <BeforeAfterCard pairs={bulletPairs} droppedSkills={tailorResult?.droppedSkills} />
               <DashboardTabBar
                 ariaLabel={t("mobileTabs.ariaLabel")}
                 tabs={mobileTabs}

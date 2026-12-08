@@ -86,6 +86,9 @@ const PRODUCT_SLUGS = new Set([
   "ghost-job-checker",
 ]);
 
+const formatUpdated = (iso) =>
+  new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
 /**
  * Shared shell for the data-driven marketing pages in `content/pages`.
  * Every page gets the same hero, prose column, FAQ block, internal-link rail,
@@ -106,6 +109,7 @@ export default function MarketingPage({ page, children, hideHero = false, locale
     related = [],
     howTo,
     breadcrumbName,
+    updated,
     ui = {},
     // Tool pages put the tool in the first screen: smaller hero, less
     // padding, so the first step is visible without scrolling.
@@ -191,6 +195,13 @@ export default function MarketingPage({ page, children, hideHero = false, locale
                 {lede}
               </p>
             )}
+
+            {/* Comparison pages quote competitor prices, so they say when they were checked. */}
+            {!hideHero && updated ? (
+              <p className="mt-4 text-sm text-[var(--landing-ink-soft)]">
+                Updated <time dateTime={updated}>{formatUpdated(updated)}</time>
+              </p>
+            ) : null}
 
             {/* On a tool page the tool is the action. Its result hands off to
                 the tailor, so a CTA here would only compete with it. */}

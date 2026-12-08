@@ -106,7 +106,7 @@
       }
     },
     "methodTitle": "Cómo funciona la adaptación",
-    "methodBody": "Leemos la oferta de empleo del enlace que pegas, extraemos sus requisitos y palabras clave y reescribimos tu CV en función de ellos. Cada línea sale del CV que subiste. El modelo tiene instrucciones de no inventar nunca empleadores, puestos ni cifras que no le hayas dado.",
+    "methodBody": "Leemos la oferta de empleo del enlace que pegas, extraemos sus requisitos y palabras clave y reescribimos tu CV en función de ellos. Cada línea sale del CV que subiste. El modelo tiene instrucciones de no inventar nunca empleadores, puestos ni cifras que no le hayas dado. Si la sección de habilidades adaptada menciona una habilidad que tu CV no incluye, la quitamos y te mostramos cuáles quitamos.",
     "policies": "Lo anterior está cubierto por nuestra <privacy>política de privacidad</privacy> y nuestros <terms>términos y condiciones</terms>. Si tienes preguntas sobre cualquiera de estos puntos, escribe a <mail>{email}</mail>."
   },
   "faq": {

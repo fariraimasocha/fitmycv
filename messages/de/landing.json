@@ -106,7 +106,7 @@
       }
     },
     "methodTitle": "So funktioniert die Anpassung",
-    "methodBody": "Wir lesen die Stellenanzeige hinter dem Link, den du einfügst, ziehen Anforderungen und Schlüsselwörter heraus und schreiben deinen Lebenslauf darauf abgestimmt um. Jede Zeile stammt aus dem Lebenslauf, den du hochgeladen hast. Das Modell ist angewiesen, niemals Arbeitgeber, Positionen oder Zahlen zu erfinden, die du nicht angegeben hast.",
+    "methodBody": "Wir lesen die Stellenanzeige hinter dem Link, den du einfügst, ziehen Anforderungen und Schlüsselwörter heraus und schreiben deinen Lebenslauf darauf abgestimmt um. Jede Zeile stammt aus dem Lebenslauf, den du hochgeladen hast. Das Modell ist angewiesen, niemals Arbeitgeber, Positionen oder Zahlen zu erfinden, die du nicht angegeben hast. Nennt der angepasste Kompetenzbereich eine Fähigkeit, die dein Lebenslauf nicht erwähnt, entfernen wir sie und zeigen dir, welche wir entfernt haben.",
     "policies": "Die Aussagen oben sind durch unsere <privacy>Datenschutzerklärung</privacy> und unsere <terms>Allgemeinen Geschäftsbedingungen</terms> abgedeckt. Fragen dazu kannst du an <mail>{email}</mail> schicken."
   },
   "faq": {

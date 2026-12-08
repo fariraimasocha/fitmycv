@@ -20,7 +20,7 @@ export const FAQS = [
   },
   {
     q: "Does it invent experience or exaggerate my CV?",
-    a: "No. Your employers, dates, titles, and achievements come from your reference CV and are not changed. What changes is which of them lead, how they are ordered, and the vocabulary used to describe them. If a requirement is not evidenced anywhere in your CV, the tailored version does not claim it.",
+    a: "No. Your employers, dates, titles, and achievements come from your reference CV and are not changed. What changes is which of them lead, how they are ordered, and the vocabulary used to describe them. If a requirement is not evidenced anywhere in your CV, the tailored version does not claim it. If the tailored skills section names a skill your CV never mentions, we remove it and show you which ones we removed.",
   },
   {
     q: "Do I get a cover letter as well?",
@@ -36,7 +36,7 @@ export const FAQS = [
   },
   {
     q: "How is this different from pasting the job description into ChatGPT?",
-    a: "Three things: it reads the posting from the URL so nothing is lost in copy-paste, it works from a structured version of your CV rather than whatever you remember to include in the prompt, and it exports a formatted single-column PDF instead of chat text you then have to lay out yourself.",
+    a: "Four things: it keeps only skills your CV already mentions and tells you which ones it removed, it reads the posting from the URL so nothing is lost in copy-paste, it works from a structured version of your CV rather than whatever you remember to include in the prompt, and it exports a formatted single-column PDF instead of chat text you then have to lay out yourself.",
   },
   {
     q: "Is my CV shared with recruiters or employers?",

@@ -7,6 +7,9 @@
 import { PRICING } from "@/lib/pricing";
 
 const PRICE_CHECKED = "September 2026";
+// Rechecked on the competitor's own pricing page. Only the quoted prices moved
+// to this date; claims not rechecked keep PRICE_CHECKED.
+const PRICE_CHECKED_DEC = "December 2026";
 // Enhancv's plan amounts fail to render; only the "Starting from" headline shows.
 const ENHANCV_FROM = "16.50";
 const ENHANCV_CHECKED = "October 2026";
@@ -403,6 +406,7 @@ export const kickresumeAlternative = {
 
 export const huntrAlternative = {
   slug: "huntr-alternative",
+  updated: "2026-12-08",
   seoTitle: "Huntr Alternatives: 5 Picks by What You Need",
   description:
     "A Huntr alternative for people who want a tailored CV, not a job board to maintain. Paste a job link, get a CV and cover letter. One payment.",
@@ -436,7 +440,7 @@ export const huntrAlternative = {
     },
     {
       q: "How much does Huntr cost compared to FitMyCV?",
-      a: `As of ${PRICE_CHECKED}, Huntr Pro lists $40 a month, or $90 billed quarterly, or $160 billed every six months. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once for lifetime access. Six months of Huntr Pro is roughly five times our one time price. Check both pages before deciding, since these change.`,
+      a: `As of ${PRICE_CHECKED_DEC}, Huntr Pro lists $40 a month, or $90 billed quarterly, or $160 billed every six months. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once for lifetime access. Six months of Huntr Pro is roughly five times our one time price. Check both pages before deciding, since these change.`,
     },
     {
       q: "Does FitMyCV track my applications?",
@@ -679,6 +683,7 @@ export const enhancvAlternative = {
 
 export const reziAlternative = {
   slug: "rezi-alternative",
+  updated: "2026-12-08",
   seoTitle: "Rezi Alternative: Rewrites the CV You Have",
   description:
     "A Rezi alternative that starts from your existing CV and a job link instead of a blank editor. Lifetime access for a fraction of Rezi's one time price.",
@@ -712,7 +717,7 @@ export const reziAlternative = {
     },
     {
       q: "How much does Rezi cost compared to FitMyCV?",
-      a: `As of ${PRICE_CHECKED}, Rezi lists Pro at $29 a month and a lifetime option at $149 as a one time payment. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once. Both of us sell lifetime access, so it is a clean comparison: $149 against $${PRICING.lifetime.price}. Check both pages, since these change.`,
+      a: `As of ${PRICE_CHECKED_DEC}, Rezi lists Pro at $29 a month and a lifetime option at $149 as a one time payment. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once. Both of us sell lifetime access, so it is a clean comparison: $149 against $${PRICING.lifetime.price}. Check both pages, since these change.`,
     },
     {
       q: "Does Rezi offer anything FitMyCV does not?",
@@ -793,6 +798,7 @@ export const reziAlternative = {
 
 export const resumeWordedAlternative = {
   slug: "resume-worded-alternative",
+  updated: "2026-12-08",
   seoTitle: "Resume Worded Alternative: Get the Rewrite",
   description:
     "A Resume Worded alternative that returns the rewritten CV instead of a score and a to do list. Paste a job link, get a tailored CV and cover letter.",
@@ -826,7 +832,7 @@ export const resumeWordedAlternative = {
     },
     {
       q: "How much does Resume Worded cost compared to FitMyCV?",
-      a: `As of ${PRICE_CHECKED}, Resume Worded Pro lists $49 a month, $99 billed quarterly, or $229 billed for a year. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once for lifetime access. One year of Resume Worded Pro is roughly seven times our one time price. Check both pages, since these change.`,
+      a: `As of ${PRICE_CHECKED_DEC}, Resume Worded Pro lists $49 a month, $99 billed quarterly, or $229 billed for a year. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once for lifetime access. One year of Resume Worded Pro is roughly seven times our one time price. Check both pages, since these change.`,
     },
     {
       q: "Does FitMyCV review my LinkedIn profile?",
@@ -910,6 +916,7 @@ export const resumeWordedAlternative = {
 
 export const tailoredcvAlternative = {
   slug: "tailoredcv-alternative",
+  updated: "2026-12-08",
   seoTitle: "TailoredCV Alternative: Same Job, From the Link",
   description:
     "A TailoredCV.ai alternative that reads the job posting from its URL, so you never paste it. One payment option, and a free checker with no account.",
@@ -943,7 +950,7 @@ export const tailoredcvAlternative = {
     },
     {
       q: "How much does TailoredCV cost compared to FitMyCV?",
-      a: `As of ${PRICE_CHECKED}, TailoredCV Pro lists $15 a month, or $150 for a year, which works out at $12.50 a month. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once. A single year of TailoredCV is about five times our one time price. Check both pages, since these change.`,
+      a: `As of ${PRICE_CHECKED_DEC}, TailoredCV Pro lists $15 a month, or $150 for a year, which works out at $12.50 a month. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once. A single year of TailoredCV is about five times our one time price. Check both pages, since these change.`,
     },
     {
       q: "Does TailoredCV do anything FitMyCV does not?",
@@ -1032,6 +1039,7 @@ export const tailoredcvAlternative = {
 
 export const seekarioAlternative = {
   slug: "seekario-alternative",
+  updated: "2026-12-08",
   seoTitle: "Seekario Alternative With No Credits",
   description:
     "A Seekario alternative for people who want unlimited tailoring without metering AI credits. One payment, no monthly plan, job link in and CV out.",
@@ -1065,7 +1073,7 @@ export const seekarioAlternative = {
     },
     {
       q: "How much does Seekario cost compared to FitMyCV?",
-      a: `As of ${PRICE_CHECKED}, Seekario lists a free tier with 5 AI credits, Casual at $12 a month for 40 credits, and Active at $39 a month or $79 a quarter for unlimited credits. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once, with no credit limit on either. Check both pages, since these change.`,
+      a: `As of ${PRICE_CHECKED_DEC}, Seekario lists a free tier with 5 AI credits, Casual at $12 a month for 40 credits, and Active at $39 a month or $79 a quarter for unlimited credits. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once, with no credit limit on either. Check both pages, since these change.`,
     },
     {
       q: "Does Seekario do anything FitMyCV does not?",
@@ -1155,6 +1163,7 @@ export const seekarioAlternative = {
 
 export const visualcvAlternative = {
   slug: "visualcv-alternative",
+  updated: "2026-12-08",
   seoTitle: "VisualCV Alternative: Rewrite Your CV for Each Job",
   description:
     "VisualCV hosts one CV. FitMyCV rewrites yours for each job: paste the link, get a tailored CV and cover letter. Unlimited free ATS checks, or pay once.",
@@ -1184,11 +1193,11 @@ export const visualcvAlternative = {
     },
     {
       q: "Is there a free VisualCV alternative?",
-      a: "VisualCV's free tier is genuinely generous: your first resume, unlimited PDF downloads, and a personal site. We will not undersell that. Our free ATS resume checker is unlimited but scores rather than builds.",
+      a: "VisualCV's free plan lets you build one resume and try every template, but PDF downloads, the personal website and shareable links are on Pro. Our free ATS resume checker is unlimited and needs no account, but it scores your CV rather than builds one.",
     },
     {
       q: "How much does VisualCV cost compared to FitMyCV?",
-      a: `As of ${PRICE_CHECKED}, VisualCV Pro lists $16 a month billed quarterly, and the free tier covers one resume with unlimited PDF downloads. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once. Check both pages, since these change.`,
+      a: `As of ${PRICE_CHECKED_DEC}, VisualCV Pro lists $16 a month billed quarterly. The free plan covers one resume, with PDF downloads on Pro. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once. Check both pages, since these change.`,
     },
     {
       q: "Does FitMyCV host my CV or give me a personal site?",
@@ -1213,23 +1222,23 @@ export const visualcvAlternative = {
       table: {
         head: ["", "VisualCV", "FitMyCV"],
         rows: [
-          ["Hosted CV and personal site", "Yes", "No"],
-          ["Shareable public link", "Yes", "No"],
+          ["Hosted CV and personal site", "Yes, on Pro", "No"],
+          ["Shareable public link", "Yes, on Pro", "No"],
           ["Career journal", "Yes", "No"],
           ["Reads a job URL", "No", "Yes"],
           ["Rewrites per posting", "No", "The whole product"],
-          ["Free tier", "1 resume, unlimited PDFs", "Unlimited free checks"],
+          ["Free tier", "1 resume, no PDF download", "Unlimited free checks"],
           ["One time payment option", "No", `Yes, $${PRICING.lifetime.price}`],
         ],
       },
     },
     {
-      p: `Checked ${PRICE_CHECKED}. Confirm on [VisualCV's pricing page](https://www.visualcv.com/pricing/) and [ours](/pricing).`,
+      p: `Checked ${PRICE_CHECKED_DEC}. Confirm on [VisualCV's pricing page](https://www.visualcv.com/pricing/) and [ours](/pricing).`,
     },
 
     { h2: "Where VisualCV is genuinely better" },
     {
-      p: "The free tier. One resume with unlimited PDF downloads and a personal site, at no cost, is more than most tools in this category give away, and it is enough for a lot of people to never need a paid plan at all.",
+      p: "Hosting. A personal website and a shareable link that always shows your latest CV are things we do not offer at all. If people come looking for you, that matters.",
     },
     {
       p: "The career journal is also a quietly good idea. Most people cannot remember what they achieved in March by the time they update a CV in November, and a running log fixes that. We have a [story bank](/dashboard/story-bank) that serves a similar purpose, but VisualCV got there first.",

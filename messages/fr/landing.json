@@ -106,7 +106,7 @@
       }
     },
     "methodTitle": "Comment fonctionne l'adaptation",
-    "methodBody": "Nous lisons l'offre d'emploi à partir du lien que vous collez, nous en extrayons les exigences et les mots-clés, puis nous réécrivons votre CV en fonction d'eux. Chaque ligne provient du CV que vous avez importé. Le modèle a pour instruction de ne jamais inventer d'employeurs, de postes ou de chiffres que vous n'avez pas fournis.",
+    "methodBody": "Nous lisons l'offre d'emploi à partir du lien que vous collez, nous en extrayons les exigences et les mots-clés, puis nous réécrivons votre CV en fonction d'eux. Chaque ligne provient du CV que vous avez importé. Le modèle a pour instruction de ne jamais inventer d'employeurs, de postes ou de chiffres que vous n'avez pas fournis. Si la section compétences adaptée cite une compétence absente de votre CV, nous la retirons et vous montrons lesquelles nous avons retirées.",
     "policies": "Les engagements ci-dessus sont couverts par notre <privacy>politique de confidentialité</privacy> et nos <terms>conditions générales</terms>. Pour toute question, écrivez à <mail>{email}</mail>."
   },
   "faq": {

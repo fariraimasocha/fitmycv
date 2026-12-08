@@ -7,7 +7,7 @@ export const meta = {
   excerpt:
     "Builders design a CV. Tailors rewrite one against a posting. This is the 2026 comparison of the second group, including where ours loses.",
   date: "2026-08-28",
-  updated: "2026-08-28",
+  updated: "2026-12-08",
   readingTime: 9,
   category: "Comparisons",
   tags: ["comparison", "tools", "tailoring", "ai"],
@@ -38,7 +38,7 @@ export const faqs = [
   },
   {
     q: "Do these tools invent experience?",
-    a: "Some chat-shaped products will, if you let them. FitMyCV is constrained to your uploaded CV. Treat any draft as a first pass: if a tool or metric was not on your original, delete it.",
+    a: "Some chat-shaped products will, if you let them. FitMyCV is constrained to your uploaded CV, and if the tailored skills section names a skill your CV never mentions, it removes that skill and tells you which ones it removed. Treat any draft as a first pass: if a tool or metric was not on your original, delete it.",
   },
   {
     q: "Are AI resume tailoring tools free?",
@@ -62,7 +62,7 @@ export const blocks = [
         [
           "FitMyCV",
           "Yes",
-          "Edits your uploaded CV only",
+          "Edits your uploaded CV only, and removes skills your CV never mentions",
           "You apply weekly and skip tailoring first",
         ],
         [
@@ -95,7 +95,7 @@ export const blocks = [
 
   { h2: "FitMyCV" },
   {
-    p: "An [AI resume tailor](/tailor-cv-from-job-link) built for one bottleneck: a tailored CV and cover letter from a job URL. Upload once, paste LinkedIn, Indeed, Glassdoor, or a careers page, edit the draft, export a single-column PDF. It does not invent employers, dates, or metrics. It is the wrong tool if you have no CV yet.",
+    p: "An [AI resume tailor](/tailor-cv-from-job-link) built for one bottleneck: a tailored CV and cover letter from a job URL. Upload once, paste LinkedIn, Indeed, Glassdoor, or a careers page, edit the draft, export a single-column PDF. It does not invent employers, dates, or metrics. If the tailored skills section names a skill your CV never mentions, it removes it and shows you which ones it removed. It is the wrong tool if you have no CV yet.",
   },
 
   {

@@ -106,7 +106,7 @@
       }
     },
     "methodTitle": "How the tailoring works",
-    "methodBody": "We read the job posting at the link you paste, pull out its requirements and keywords, then rewrite your CV against them. Every line comes from the CV you uploaded. The model is instructed never to invent employers, roles, or numbers you did not give it.",
+    "methodBody": "We read the job posting at the link you paste, pull out its requirements and keywords, then rewrite your CV against them. Every line comes from the CV you uploaded. The model is instructed never to invent employers, roles, or numbers you did not give it. If the tailored skills section names a skill your CV never mentions, we remove it and show you which ones we removed.",
     "policies": "The claims above are covered by our <privacy>privacy policy</privacy> and <terms>terms and conditions</terms>. Questions about any of it go to <mail>{email}</mail>."
   },
   "faq": {

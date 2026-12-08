@@ -106,7 +106,7 @@
       }
     },
     "methodTitle": "Como a adaptação funciona",
-    "methodBody": "Lemos o anúncio da vaga no link que você cola, extraímos os requisitos e as palavras-chave e reescrevemos seu currículo com base neles. Cada linha vem do currículo que você enviou. O modelo é instruído a nunca inventar empregadores, cargos ou números que você não informou.",
+    "methodBody": "Lemos o anúncio da vaga no link que você cola, extraímos os requisitos e as palavras-chave e reescrevemos seu currículo com base neles. Cada linha vem do currículo que você enviou. O modelo é instruído a nunca inventar empregadores, cargos ou números que você não informou. Se a seção de habilidades adaptada citar uma habilidade que seu currículo não menciona, nós a removemos e mostramos quais removemos.",
     "policies": "O que está escrito acima é coberto pela nossa <privacy>política de privacidade</privacy> e pelos nossos <terms>termos e condições</terms>. Dúvidas sobre qualquer ponto podem ser enviadas para <mail>{email}</mail>."
   },
   "faq": {

@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { INDEXED_POSTS } from "@/content/blog";
 import { MARKETING_PAGES } from "@/content/pages";
 import { RESUME_EXAMPLES } from "@/content/resume-examples";
-import { PRICING } from "@/lib/pricing";
+import { pricingSummary } from "@/lib/pricing";
 
 export const dynamic = "force-static";
 
@@ -30,7 +30,9 @@ export function GET() {
 
 > FitMyCV tailors your CV and cover letter to any job in seconds. Paste a job link, and it reads the requirements, rewrites your CV to match with AI-powered keyword matching and ATS optimization, generates a matching cover letter, and exports everything as clean PDFs. Every tailored CV includes a match score and an ATS score.
 
-FitMyCV Premium costs $${PRICING.month.price}/month or $${PRICING.lifetime.price} for lifetime access (pay once, keep it forever) and includes unlimited tailored CVs and cover letters, match and ATS scores, interview prep with company research and outreach, daily job matches by email, and PDF export. Cancel monthly anytime; payments are processed by Polar.
+${pricingSummary()} Premium includes unlimited tailored CVs and cover letters, match and ATS scores, interview prep with company research and outreach, daily job matches by email, and PDF export. Monthly can be cancelled any time. Payments are processed by Polar.
+
+FitMyCV only uses what is in your CV. Employers, titles, dates and numbers come from the CV you upload. If the tailored skills section names a skill your CV never mentions, FitMyCV removes it and shows you which ones it removed.
 
 ## Key pages
 

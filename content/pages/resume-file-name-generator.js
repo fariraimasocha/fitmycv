@@ -106,9 +106,9 @@ export const resumeFileNameGenerator = {
     },
   ],
   blocks: [
-    { h2: "The resume file name format to use" },
+    { h2: "What should you name your resume file?" },
     {
-      p: "**FirstName-LastName-JobTitle-Resume.pdf.** Your name first, then the job title from the posting, then the word Resume, joined by hyphens. Drop the job title when you send the same CV to many roles.",
+      p: "**Name it FirstName-LastName-JobTitle-Resume.pdf.** Put your name first, then the job title from the posting, then the word Resume, joined by hyphens. Drop the job title when you send the same CV to many roles.",
     },
     {
       ul: [

@@ -54,7 +54,10 @@ export const blocks = [
     p: "We make FitMyCV, so read that row with scepticism. Limits and prices were checked in August 2026.",
   },
 
-  { h2: "The quick answer" },
+  { h2: "What is the best AI to tailor a resume to a job description?" },
+  {
+    p: "**It depends on what you need: FitMyCV to rewrite the CV you already have from a job link, Teal if you also want a job tracker, and Rezi for templates and a tailor in one login.** FastApply and MatchCV suit volume and match scores more than a careful rewrite.",
+  },
   {
     table: {
       head: ["Tool", "Reads a job link", "Honesty rule", "Pick it when"],

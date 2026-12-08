@@ -66,7 +66,7 @@ export const blocks = [
     p: "Most cover letters fail because they summarise the CV. The recruiter already has the CV. What they do not have is a short argument that this posting and this person belong together. That argument is built from the job description, not from a template.",
   },
   {
-    p: "This is how to tailor a cover letter to a job description: pick three lines from the advert, answer each with evidence from your resume, and stop. Then a note on when an AI cover letter generator from resume and job description is faster than doing it by hand.",
+    p: "This is how to tailor a cover letter to a job description: pick three lines from the advert, answer each with evidence from your resume, and stop. Then a note on when an AI cover letter generator from resume and job description is faster than doing it by hand. Not sure you need a letter at all? Our guide on [whether you need a cover letter](/blog/do-i-need-a-cover-letter) covers when to send one and when to skip it.",
   },
 
   { h2: "How to tailor a cover letter to a job description" },

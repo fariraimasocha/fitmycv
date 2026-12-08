@@ -7,6 +7,7 @@ import howToTailorCv from "./how-to-tailor-cv-to-job-description";
 import chatgptPrompts from "./chatgpt-prompts-to-tailor-resume";
 import bestFreeAtsCheckers from "./best-free-ats-resume-checkers-2026";
 import coverLetterFromJd from "./cover-letter-from-job-description";
+import doINeedCoverLetter from "./do-i-need-a-cover-letter";
 import fitmycvVsChatgpt from "./fitmycv-vs-chatgpt-resume-tailoring";
 import bestAiTailoringTools from "./best-ai-resume-tailoring-tools-2026";
 import verbsTech from "./cv-action-verbs-tech";
@@ -59,6 +60,7 @@ export const POSTS = [
   cvFormatPoland,
   cvFormatGermany,
   jobApplicationLetter,
+  doINeedCoverLetter,
   howToEmailApplication,
   doesTailoringWork,
   howMuchToTailor,

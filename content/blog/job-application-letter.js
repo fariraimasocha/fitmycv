@@ -141,7 +141,7 @@ export const blocks = [
     },
   },
   {
-    p: "If a posting asks for an application letter, follow its instructions on format first. Everything on this page works for both.",
+    p: "If a posting asks for an application letter, follow its instructions on format first. Everything on this page works for both. South African government posts are different again: they ask for the Z83 form and a detailed CV, which our guide on [how to fill in the Z83 form](/blog/z83-form) covers.",
   },
 
   { h2: "Phrases to cut" },

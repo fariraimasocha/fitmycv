@@ -3,12 +3,12 @@ export const meta = {
   title: "CV Format for South Africa: What Recruiters Expect in 2026",
   seoTitle: "South African CV Format (2026): Length, ID, Race and Referees",
   description:
-    "South African CV format for 2026: two pages, matric, SAQA and referees. Leave off your ID number and race. Employment equity forms ask for race, not your CV.",
+    "South African CV format for 2026: two pages, no ID number, and what race means on a CV. Plus what changed from the old format and the Z83 rules for government jobs.",
   excerpt:
     "South African CVs have their own habits: driver's licence codes, languages, matric results and named referees. Here is what to keep, what to drop, and why your ID number stays off the page.",
   date: "2026-10-07",
-  updated: "2026-10-07",
-  readingTime: 8,
+  updated: "2026-12-07",
+  readingTime: 10,
   category: "CV Tips",
   series: "cv-foundations",
   tags: ["cv tips", "cv format", "south africa", "job search"],
@@ -22,6 +22,10 @@ export const meta = {
     "how to write a cv in south africa",
     "should i put my id number on my cv",
     "south africa resume format",
+    "race meaning in cv",
+    "nationality in cv south africa",
+    "old cv format south africa",
+    "z83 cv government job",
   ],
 };
 
@@ -53,6 +57,18 @@ export const faqs = [
   {
     q: "Do I need a SAQA evaluation for a foreign qualification?",
     a: "Many employers ask for one, and some work visa applications require it. SAQA, the South African Qualifications Authority, evaluates foreign qualifications and places them on the National Qualifications Framework. If you have one, note it next to the qualification. If you have applied, say so, because processing can take months.",
+  },
+  {
+    q: "What does race mean on a CV in South Africa?",
+    a: "It means your population group, which employers record for employment equity reports. Forms usually offer African, Coloured, Indian and White. The Employment Equity Act counts African, Coloured and Indian people as black people for these reports. You do not need race on your CV. If an application form asks, answer it there.",
+  },
+  {
+    q: "What do I write for nationality on my CV?",
+    a: "Write South African citizen if you are one. If you are not, give your status and permit type, such as Zimbabwean citizen, critical skills work visa, or permanent resident. Recruiters check the right to work early, so one clear line saves them a question.",
+  },
+  {
+    q: "Do I need a Z83 form to apply for a government job?",
+    a: "Yes. National and provincial departments ask for the current Z83 form, in use since 1 January 2021, plus a detailed CV. Applications on the old form can be disqualified. Sign the form, and only send certified copies of your qualifications once you are shortlisted, unless the advert says otherwise. Our Z83 guide covers every section.",
   },
 ];
 
@@ -141,8 +157,30 @@ export const blocks = [
       ],
     },
   },
+  { h2: "What does race mean on a CV?" },
   {
-    p: "Some adverts are marked as employment equity positions and ask for race or gender. Answer that on the application form. Your CV does not need to carry it.",
+    p: "Race on a South African CV or application form means your population group. Employers collect it to report on employment equity, not to judge your skills. Forms usually list four options: African, Coloured, Indian and White. The [Employment Equity Act](https://www.gov.za/sites/default/files/gcis_document/201409/a55-98ocr.pdf) groups African, Coloured and Indian people together as black people, one of its designated groups along with women and people with disabilities.",
+  },
+  {
+    p: "You do not need a race line on your CV. Some adverts are marked as employment equity positions and ask for race or gender. When a form asks, answer it on the form with the option that fits you, such as Race: Coloured. Leave the CV for your experience.",
+  },
+
+  { h2: "What is the old South African CV format?" },
+  {
+    p: "The old format opened with a full page of personal details: ID number, race, gender, date of birth, marital status, health, home language and hobbies. Many free templates still use it. It made sense when employers asked for everything up front. Since POPIA, it mostly puts your data at risk and pushes your experience to page two.",
+  },
+  {
+    table: {
+      head: ["Old format", "What to do now"],
+      rows: [
+        ["Personal details page first", "One details line under your name"],
+        ["ID number and date of birth", "Leave off until the employer asks"],
+        ["Race, gender, marital status", "Leave off. Answer equity questions on the form."],
+        ["Health and religion", "Leave off"],
+        ["Hobbies section", "Keep only if it shows a skill the job needs"],
+        ["Duties for every job since school", "Results for recent jobs, older jobs as single lines"],
+      ],
+    },
   },
   {
     callout: {
@@ -194,6 +232,14 @@ export const blocks = [
   },
   {
     p: "Portal profiles often ask you to fill in your history field by field as well as upload a CV. Keep both consistent. A recruiter who sees different dates in your profile and your CV will ask why. If you have a gap, give a short honest reason. Our guide on [explaining an employment gap on your CV](/blog/how-to-explain-employment-gap-on-cv) shows how, and the free [gap explanation generator](/employment-gap-explanation-generator) drafts the line for you.",
+  },
+
+  { h2: "How do you apply for a government job with your CV?" },
+  {
+    p: "Government posts use their own form. National and provincial departments ask for the Z83 application form plus a detailed CV, and applications on the old version of the form can be disqualified. The Z83 asks for your ID number, so give it there. Your CV still does not need it.",
+  },
+  {
+    p: "A government CV also runs longer than a private sector one. It needs every qualification and job with month and year dates, a reason for leaving each job, and referees, because the panel checks it against the form. Our guide on [how to fill in the Z83 form](/blog/z83-form) goes through every section and the mistakes that disqualify applications.",
   },
 
   { h2: "Common mistakes on South African CVs" },
@@ -252,10 +298,11 @@ export const blocks = [
       "Two pages, reverse chronological, one column, PDF.",
       "Phone in +27 format, a professional email and your city.",
       "Work permit status if you are not a citizen, driver's licence code, languages.",
-      "No ID number, photo, age, marital status, health or religion.",
+      "No ID number, photo, age, marital status, race, health or religion.",
       "Matric and tertiary qualifications with years and NQF level. SAQA for foreign qualifications.",
       "Two or three referees who know they may get a call.",
       "Profile and top bullets changed to match each advert.",
+      "Government post? Current Z83, signed, with a detailed CV.",
     ],
   },
   {

@@ -37,6 +37,7 @@ import cvFormatSouthAfrica from "./cv-format-south-africa";
 import cvFormatNigeria from "./cv-format-nigeria";
 import cvFormatKenya from "./cv-format-kenya";
 import cvFormatZimbabwe from "./cv-format-zimbabwe";
+import z83Form from "./z83-form";
 import cvFormatPoland from "./cv-format-poland";
 import cvFormatGermany from "./cv-format-germany";
 import jobscanAlternative from "./jobscan-alternative";
@@ -54,6 +55,7 @@ export const POSTS = [
   cvFormatNigeria,
   cvFormatKenya,
   cvFormatZimbabwe,
+  z83Form,
   cvFormatPoland,
   cvFormatGermany,
   jobApplicationLetter,

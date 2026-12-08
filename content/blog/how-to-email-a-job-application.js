@@ -65,7 +65,7 @@ export const blocks = [
 
   { h2: "Read the posting's instructions first" },
   {
-    p: "Many postings tell you exactly how to apply: the address, the subject line, the file format, whether to include a cover letter, and a reference number. Follow every one of them. If a team asked for 'Ref: FIN-204' in the subject and you wrote something else, your email may never reach the right folder.",
+    p: "Many postings tell you exactly how to apply: the address, the subject line, the file format, whether to include a cover letter, and a reference number. Follow every one of them. If a team asked for 'Ref: FIN-204' in the subject and you wrote something else, your email may never reach the right folder. South African government posts add a form, the Z83, and our [Z83 guide](/blog/z83-form) covers what to attach.",
   },
 
   { h2: "Subject lines that get opened" },

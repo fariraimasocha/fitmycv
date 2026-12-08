@@ -7,7 +7,7 @@ export const meta = {
   excerpt:
     "A simple application letter for a job to copy and fill in, a finished example, and five steps to write your own in one page.",
   date: "2026-09-27",
-  updated: "2026-11-18",
+  updated: "2026-12-08",
   readingTime: 7,
   category: "Cover Letters",
   series: "cover-letters",
@@ -61,6 +61,7 @@ export const faqs = [
 ];
 
 export const blocks = [
+  { h2: "What is a job application letter?" },
   {
     p: "An application letter for a job is a one page letter that names the role you want, gives two or three reasons you fit it, and asks for an interview. Keep it to 250 to 400 words. Copy the simple sample below, replace each [bracket], and send it with your CV.",
   },

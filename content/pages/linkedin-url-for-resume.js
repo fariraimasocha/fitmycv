@@ -82,6 +82,11 @@ export const linkedinUrlForResume = {
     },
   ],
   blocks: [
+    { h2: "How do you add your LinkedIn link to your resume?" },
+    {
+      p: "**Put linkedin.com/in/your-name in the contact line under your name, next to your email and phone.** Type that short form as the visible text and set the full https link behind it, so it stays clickable in the PDF.",
+    },
+
     { h2: "Why a clean link is worth a minute" },
     {
       p: "A copied LinkedIn address often carries a country prefix, a language path and tracking text. **On a printed CV that string looks careless, and in some PDFs it breaks across lines and stops working as a link.** The clean form is short, reads as your name, and fits on the same line as your email.",

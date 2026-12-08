@@ -325,9 +325,9 @@ export const kickresumeAlternative = {
   blocks: [
     // ponytail: answer the search first. "kickresume alternatives" sat at
     // position 7.5 with 924 impressions and 0 clicks (Search Console, Nov 2026).
-    { h2: "Kickresume alternatives, by what you need" },
+    { h2: "What are the best alternatives to Kickresume?" },
     {
-      p: "The right alternative depends on why you are leaving Kickresume. Pick the line that matches.",
+      p: "FitMyCV if you already have a CV and want it rewritten for each job, and Rezi if you need a first CV built from scratch. Enhancv suits a design-led CV, VisualCV a hosted CV with a link, and Teal tracking your applications.",
     },
     {
       ul: [

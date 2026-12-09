@@ -77,6 +77,8 @@ export function usePublicNavGroups() {
         ] },
         { label: t("career"), body: t("resourceMenu.apply"), icon: BriefcaseIcon, links: [
           { href: "/jobs", label: h("jobs"), body: t("resourceMenu.jobs") },
+          { href: "/remote-job-boards", label: "Remote job boards", body: "A checked directory of boards and aggregators." },
+          { href: "/remote-companies", label: "Remote companies", body: "Over 200 companies with remote teams." },
           { href: "/how-to-write-a-resume", label: t("guide"), featured: true, body: t("resourceMenu.guide") },
           { href: "/support", label: t("support"), body: t("resourceMenu.support") },
         ] },

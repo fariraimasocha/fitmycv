@@ -132,7 +132,7 @@ export default function MarketingPage({ page, children, hideHero = false, locale
         {/* On a compact tool page the hero and tool fill at least one screen,
             so the article below never shows in the first view. It stays in
             the page for search. */}
-        <div className={compactHero ? "min-h-dvh" : undefined}>
+        <div className={compactHero && tool ? "min-h-dvh" : undefined}>
         {/* Hero. Template pages hide the headline and pass it to the gallery
             below, so they only need a compact breadcrumb band here. */}
         <section

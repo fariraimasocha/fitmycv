@@ -28,6 +28,8 @@ const columns = [
     key: "resources",
     links: [
       { key: "blog", href: "/blog" },
+      { label: "Remote job boards", href: "/remote-job-boards" },
+      { label: "Remote companies", href: "/remote-companies" },
       { key: "atsGuide", href: "/blog/ats-resume-guide" },
       { key: "howToWrite", href: "/how-to-write-a-resume" },
       { key: "tips", href: "/resume-tips" },

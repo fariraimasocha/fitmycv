@@ -27,6 +27,8 @@ export default function sitemap() {
     },
     { path: "/job-tracker", changeFrequency: "monthly", priority: 0.9 },
     { path: "/jobs", changeFrequency: "daily", priority: 0.9 },
+    { path: "/remote-job-boards", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/remote-companies", changeFrequency: "monthly", priority: 0.8 },
     { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
     { path: "/resume-examples", changeFrequency: "monthly", priority: 0.8 },
     { path: "/ats", changeFrequency: "monthly", priority: 0.9 },

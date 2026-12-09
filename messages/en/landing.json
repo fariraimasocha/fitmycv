@@ -295,7 +295,7 @@
       "guide": "Build a stronger resume, step by step.",
       "support": "A little help when you need it."
     },
-    "tailor": "AI Resume Builder",
+    "tailor": "Resume builder",
     "tracker": "Job Tracker",
     "tools": "Tools",
     "resources": "Resources",
@@ -332,6 +332,6 @@
     "faqA2": "No. You can add and manage applications in FitMyCV without a browser extension.",
     "previewLabel": "See FitMyCV in action",
     "tailorAlt": "FitMyCV tailored CV preview using sample details",
-    "atsChecker": "ATS Resume Checker"
+    "atsChecker": "ATS checker"
   }
 }

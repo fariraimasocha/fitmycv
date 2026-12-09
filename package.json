@@ -12,6 +12,7 @@
     "lint": "eslint",
     "check:ats": "node scripts/check-ats-chars.mjs",
     "check:ats-companies": "node scripts/check-ats-companies.mjs",
+    "check:remote-companies": "node scripts/check-remote-companies.mjs",
     "check:ats-study": "node scripts/check-ats-study.mjs",
     "check:copy": "node scripts/check-copy-tells.mjs",
     "check:unique": "node scripts/check-unique-info.mjs",

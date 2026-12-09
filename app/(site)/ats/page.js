@@ -38,7 +38,11 @@ export default function AtsLookupPage() {
             and what it means for your CV.
           </p>
           <p className="mt-4 text-base leading-8 text-[var(--landing-ink-soft)]">
-            For every company in the S&amp;P 500, see{" "}
+            Looking for a company with a remote team instead? See the{" "}
+            <Link href="/remote-companies" className="font-semibold text-[var(--landing-primary-dark)] underline underline-offset-4">
+              remote companies directory
+            </Link>
+            . For every company in the S&amp;P 500, see{" "}
             <Link href="/ats-market-share" className="font-semibold text-[var(--landing-primary-dark)] underline underline-offset-4">
               which ATS S&amp;P 500 companies use
             </Link>

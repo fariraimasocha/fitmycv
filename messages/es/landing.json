@@ -295,7 +295,7 @@
       "guide": "Mejora tu currículum, paso a paso.",
       "support": "Ayuda cuando la necesitas."
     },
-    "tailor": "Creador de CV con IA",
+    "tailor": "Creador de CV",
     "tracker": "Seguimiento de candidaturas",
     "tools": "Herramientas",
     "resources": "Recursos",
@@ -332,6 +332,6 @@
     "faqA2": "No. Puedes añadir y gestionar candidaturas en FitMyCV sin una extensión.",
     "previewLabel": "Mira FitMyCV en acción",
     "tailorAlt": "Vista previa de un CV adaptado con datos de ejemplo",
-    "atsChecker": "Revisor de CV para ATS"
+    "atsChecker": "Comprobador ATS"
   }
 }

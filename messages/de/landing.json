@@ -295,7 +295,7 @@
       "guide": "Schritt für Schritt zum besseren Lebenslauf.",
       "support": "Hilfe, wenn Sie sie brauchen."
     },
-    "tailor": "KI-Lebenslauf-Builder",
+    "tailor": "Lebenslauf-Builder",
     "tracker": "Bewerbungstracker",
     "tools": "Tools",
     "resources": "Ressourcen",
@@ -332,6 +332,6 @@
     "faqA2": "Nein. Sie können Bewerbungen in FitMyCV ohne Browsererweiterung hinzufügen und verwalten.",
     "previewLabel": "FitMyCV in Aktion ansehen",
     "tailorAlt": "Vorschau eines angepassten CV mit Beispieldaten",
-    "atsChecker": "ATS-Lebenslauf-Check"
+    "atsChecker": "ATS-Check"
   }
 }

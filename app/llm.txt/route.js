@@ -40,6 +40,9 @@ ${link("", "Home", "Tailor your CV from a job link in seconds.")}
 ${link("/tailor-cv-from-job-link", "Tailor CV from a job link", "How the core product works: paste a job URL, get a tailored CV and cover letter.")}
 ${link("/pricing", "Pricing", "Plans, what's included, and billing FAQ.")}
 ${link("/resume-examples", "Resume examples", "Job-specific resume examples with rewritten bullets and keywords.")}
+${link("/jobs", "Remote jobs", "Remote jobs pulled from company hiring systems, no aggregators.")}
+${link("/remote-job-boards", "Remote job boards", "A checked directory of remote job boards and aggregators.")}
+${link("/remote-companies", "Remote companies", "Over 200 companies with remote teams and their careers links.")}
 ${link("/blog", "Blog", "Guides on CVs, cover letters, ATS optimization, and job applications.")}
 ${link("/support", "Support", "Contact and help.")}
 

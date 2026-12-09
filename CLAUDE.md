@@ -87,6 +87,10 @@ This applies to code comments and commit messages too, minus the skill step.
 
 ## Designing UX
 
+- **Follow `DESIGN.md`.** It is the design pattern taken from the landing page:
+  tokens, type, spacing, surfaces, components, motion and page recipes. Reuse
+  its classes before writing new styles, and run its checklist before shipping.
+
 The skills live in `.claude/skills/`. Invoke the matching skill before you design or review a flow, a screen state or an interaction.
 
 - **`peak-end-moments`:** for core flows, success screens, completion

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FileTextIcon, LayoutIcon, ListIcon, ShieldCheckIcon, SignOutIcon, XIcon } from "@phosphor-icons/react";
+import { BriefcaseIcon, FileTextIcon, LayoutIcon, ListIcon, ShieldCheckIcon, SignOutIcon, XIcon } from "@phosphor-icons/react";
 import PublicNavGroups from "@/components/landing/PublicNavGroups";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -52,6 +52,7 @@ const Navbar1 = () => {
           {navLinks.map((item) => (
             <Link key={item.key} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="public-nav-link">{r(item.key)}</Link>
           ))}
+          <Link href="/remote-job-boards" aria-current={pathname === "/remote-job-boards" ? "page" : undefined} className="public-nav-link">{t("remoteJobs")}</Link>
           <PublicNavGroups />
           <Link href="/pricing" aria-current={pathname === "/pricing" ? "page" : undefined} className="public-nav-link">{t("pricing")}</Link>
         </nav>
@@ -132,6 +133,15 @@ const Navbar1 = () => {
                 {r(item.key)}
               </Link>
             ))}
+            <Link
+              href="/remote-job-boards"
+              aria-current={pathname === "/remote-job-boards" ? "page" : undefined}
+              className="public-mobile-primary-link"
+              onClick={() => setIsOpen(false)}
+            >
+              <BriefcaseIcon size={20} aria-hidden="true" />
+              {t("remoteJobs")}
+            </Link>
             <PublicNavGroups mobile onNavigate={() => setIsOpen(false)} />
             <Link href="/pricing" onClick={() => setIsOpen(false)} aria-current={pathname === "/pricing" ? "page" : undefined} className="public-nav-link">{t("pricing")}</Link>
             <LanguagePicker align="start" className="self-start" menuClassName="landing-dark" />

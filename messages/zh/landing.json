@@ -295,7 +295,7 @@
       "guide": "一步步打造更好的简历。",
       "support": "在你需要时提供帮助。"
     },
-    "tailor": "AI 简历生成器",
+    "tailor": "简历生成器",
     "tracker": "求职追踪",
     "tools": "工具",
     "resources": "资源",
@@ -332,6 +332,6 @@
     "faqA2": "不需要。你可以直接在 FitMyCV 中添加和管理申请，无需浏览器扩展。",
     "previewLabel": "查看 FitMyCV 实际演示",
     "tailorAlt": "使用示例资料的 FitMyCV 定制简历预览",
-    "atsChecker": "ATS 简历检查"
+    "atsChecker": "ATS 检查"
   }
 }

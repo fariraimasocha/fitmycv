@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/landing/Footer";
 import CTABand from "@/components/landing/CTABand";
@@ -70,6 +71,22 @@ export default function JobsPage() {
 
         <section className="px-5 sm:px-10 lg:px-16 xl:px-24">
           <JobsBrowser />
+        </section>
+
+        <section className="landing-section-tight px-5 sm:px-10 lg:px-16 xl:px-24">
+          <div className="landing-container">
+            <h2 className="landing-section-title text-center text-2xl sm:text-3xl">More places to look</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <Link href="/remote-job-boards" className="landing-card landing-lift group flex flex-col gap-2 rounded-2xl p-6">
+                <span className="font-outfit text-base font-extrabold text-[var(--landing-ink)]">Remote job boards</span>
+                <span className="text-sm leading-6 text-[var(--landing-ink-soft)]">A checked directory of boards, from general to regional, niche and aggregators.</span>
+              </Link>
+              <Link href="/remote-companies" className="landing-card landing-lift group flex flex-col gap-2 rounded-2xl p-6">
+                <span className="font-outfit text-base font-extrabold text-[var(--landing-ink)]">Remote companies</span>
+                <span className="text-sm leading-6 text-[var(--landing-ink-soft)]">Over 200 companies with remote teams, each with its careers link.</span>
+              </Link>
+            </div>
+          </div>
         </section>
 
         <CTABand />

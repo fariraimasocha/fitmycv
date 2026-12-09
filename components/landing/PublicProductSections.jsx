@@ -9,7 +9,7 @@ export function ProductStories({ tailorOnly = false }) {
   // Each link label must say where it goes: "Scan my CV for free" is the ATS
   // checker, and the tracker row names the page instead of "Start with a job link".
   const rows = tailorOnly ? [
-    { key: "link", image: "/landing/job-link.png", href: "/#start-tailoring" },
+    { key: "link", image: "/landing/job-link.png", href: "/tailor-cv-from-job-link#how-it-works" },
     { key: "cv", image: "/landing/tailored-cv.png", href: "/ats-resume-checker" },
     { key: "letter", image: "/landing/cover-letter.png", href: "/ai-cover-letter-generator" },
   ] : [

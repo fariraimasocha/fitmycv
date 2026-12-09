@@ -44,10 +44,10 @@ const TOOLS = {
 const LINK =
   "font-medium text-[var(--landing-ink)] underline decoration-[var(--landing-accent-line)] decoration-1 underline-offset-4 transition-colors hover:decoration-[var(--landing-accent)]";
 
-/** Parses `[label](/href)` and `**bold**` in a plain string. */
+/** Parses `[label](/href)`, `**bold**`, `*italic*` and `` `code` `` in a plain string. */
 function inline(text, keyPrefix = "i") {
   const parts = [];
-  const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*\s][^*]*?)\*|`([^`]+)`/g;
   let last = 0;
   let match;
   let n = 0;
@@ -55,8 +55,19 @@ function inline(text, keyPrefix = "i") {
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > last) parts.push(text.slice(last, match.index));
 
-    const [, linkLabel, href, bold] = match;
-    if (bold) {
+    const [, linkLabel, href, bold, em, code] = match;
+    if (em) {
+      parts.push(<em key={`${keyPrefix}-${n}`}>{em}</em>);
+    } else if (code) {
+      parts.push(
+        <code
+          key={`${keyPrefix}-${n}`}
+          className="rounded-md bg-[var(--landing-paper-strong)] px-1.5 py-0.5 font-mono text-[0.9em] text-[var(--landing-ink)]"
+        >
+          {code}
+        </code>
+      );
+    } else if (bold) {
       parts.push(
         <strong key={`${keyPrefix}-${n}`} className="font-semibold text-[var(--landing-ink)]">
           {bold}

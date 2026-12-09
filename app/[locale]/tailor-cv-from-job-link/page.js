@@ -1,9 +1,8 @@
 import { getTranslations } from "next-intl/server";
-import ProductActionLink from "@/components/landing/ProductActionLink";
+import { JobLinkForm } from "@/components/landing/Hero";
 import { ProductImage } from "@/components/landing/ProductPreview";
 import { ProductStories } from "@/components/landing/PublicProductSections";
 import Header from "@/components/Header";
-import PublicHowItWorks from "@/components/landing/PublicHowItWorks";
 import CTABand from "@/components/landing/CTABand";
 import Footer from "@/components/landing/Footer";
 import TrustSignals from "@/components/landing/TrustSignals";
@@ -84,17 +83,17 @@ export default async function TailorCvFromJobLinkPage({ params }) {
               <h1 className="public-product-title">{t("titleStart")} <em>{t("titleHighlight")}</em></h1>
               <p className="public-copy">{t("intro")}</p>
               <ul className="public-benefits">{["link", "ats", "speed"].map((key) => <li key={key}>{t(`benefits.${key}.title`)}</li>)}</ul>
-              <ProductActionLink product="tailor">{t("ctaPrimary")}</ProductActionLink>
+              {/* The page is about pasting a link, so the hero takes one. */}
+              <JobLinkForm id="tailor-job-link" className="mt-8" source="tailor_page" />
             </div>
             <ProductImage priority />
           </div>
         </section>
         <ProductStories tailorOnly />
 
-        <PublicHowItWorks />
-
-        {/* Long-form body */}
-        <section className="px-5 pb-10 pt-6 sm:px-10 lg:px-16 xl:px-24">
+        {/* Long-form body. Its own ground so it reads as a separate chapter
+            from the product stories above and the privacy section below. */}
+        <section id="how-it-works" className="landing-section landing-muted-band scroll-mt-24">
           <div className="mx-auto w-full max-w-3xl">
             <Blocks blocks={content.BLOCKS} />
           </div>

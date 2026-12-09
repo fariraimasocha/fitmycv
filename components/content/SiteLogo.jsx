@@ -23,9 +23,9 @@ function hostOf(url) {
 
 // A site's own favicon, or its initial when the site has none.
 //
-// The icon comes straight from the site's origin, not a third-party icon
-// service, so looking at this page does not hand the list of boards to someone
-// else. referrerPolicy keeps the request clean for sites that block hotlinks.
+// The icon is fetched by /api/site-icon from the site's own origin, not a
+// third-party icon service, and served with a long cache header so a return
+// visit does not reload it.
 // The initial is the fallback for a missing icon, a dead site or a response
 // that is not an image, which browsers report as an img error.
 export default function SiteLogo({ url, name, compact = false }) {
@@ -41,11 +41,10 @@ export default function SiteLogo({ url, name, compact = false }) {
       {host && !failed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={`https://${host}/favicon.ico`}
+          src={`/api/site-icon/${host}`}
           alt=""
           loading="lazy"
           decoding="async"
-          referrerPolicy="no-referrer"
           onError={() => setFailed(true)}
           // An icon that failed before hydration never fires onError, so check on mount.
           ref={(img) => {

@@ -420,6 +420,18 @@ export default function ResumeForm({
               )}
             </div>
           )}
+          <div className="relative">
+          {/* ponytail: disabled inputs swallow clicks, so a locked section
+              answers any click with the unlock prompt instead of nothing. */}
+          {lockWork && onUnlock && (
+            <button
+              type="button"
+              tabIndex={-1}
+              aria-hidden="true"
+              onClick={onUnlock}
+              className="absolute inset-0 z-10 cursor-pointer"
+            />
+          )}
           <fieldset disabled={lockWork} className="min-w-0 disabled:opacity-70">
           {workFieldsList.length === 0 ? (
             <SectionEmptyState actionLabel={t("addPosition")} onAction={addWork}>
@@ -476,6 +488,7 @@ export default function ResumeForm({
             </div>
           )}
           </fieldset>
+          </div>
         </FormSection>
 
         <FormSection
@@ -804,6 +817,16 @@ function AddIconButton({ label, onClick }) {
 }
 
 function Field({ label, htmlFor, className, children }) {
+  // ponytail: without an id to point at, wrap the field in a <label> so
+  // clicking its text still puts the cursor in the box.
+  if (!htmlFor) {
+    return (
+      <label className={cn("block min-w-0 space-y-2", className)}>
+        <span className="block text-xs font-medium text-muted-foreground">{label}</span>
+        {children}
+      </label>
+    );
+  }
   return (
     <div className={cn("min-w-0 space-y-2", className)}>
       <Label htmlFor={htmlFor} className="text-xs font-medium text-muted-foreground">
@@ -817,7 +840,16 @@ function Field({ label, htmlFor, className, children }) {
 function ItemHeader({ title, children }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <p className="min-w-0 truncate text-sm font-semibold text-foreground">{title}</p>
+      {/* Clicking the title jumps to the item's first field. */}
+      <button
+        type="button"
+        onClick={(e) =>
+          e.currentTarget.parentElement.parentElement.querySelector("input, textarea")?.focus()
+        }
+        className="min-w-0 cursor-text truncate text-left text-sm font-semibold text-foreground"
+      >
+        {title}
+      </button>
       {children}
     </div>
   );

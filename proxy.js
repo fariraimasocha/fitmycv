@@ -115,6 +115,24 @@ const handler = auth(async (authRequest) => {
       : `/api/polar/checkout?plan=${encodeURIComponent(plan)}`;
     return applyGeoCookies(request, NextResponse.redirect(new URL(target, request.nextUrl)));
   }
+  // New users go to onboarding before the dashboard renders. OnboardingGuard
+  // does the same in the browser, but only after the first page has loaded
+  // and hydrated, which on a phone adds seconds before onboarding can paint.
+  // Full page loads only: the token can still say "not done" on the client
+  // navigation right after onboarding, and the guard lets that one through.
+  if (
+    authRequest.auth?.user?.onboardingCompleted === false &&
+    path.startsWith("/dashboard") &&
+    path !== "/dashboard/onboarding" &&
+    path !== "/dashboard/upgrade" &&
+    request.headers.get("sec-fetch-dest") === "document"
+  ) {
+    const onboardingUrl = new URL("/dashboard/onboarding", request.nextUrl);
+    // OnboardingGuard parks a hero job link for the tailor page. Keep it.
+    const jobUrl = path === "/dashboard/tailor" && searchParams.get("url");
+    if (jobUrl) onboardingUrl.searchParams.set("url", jobUrl);
+    return applyGeoCookies(request, NextResponse.redirect(onboardingUrl));
+  }
   const response = UNTRANSLATED.test(request.nextUrl.pathname)
     ? NextResponse.next()
     : intlMiddleware(request);

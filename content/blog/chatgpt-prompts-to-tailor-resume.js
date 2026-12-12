@@ -1,14 +1,14 @@
 export const meta = {
   slug: "chatgpt-prompts-to-tailor-resume",
   title: "How to Tailor a Resume to a Job Description Using ChatGPT",
-  seoTitle: "4 ChatGPT Prompts to Tailor Your Resume to a Job",
+  seoTitle: "5 ChatGPT Prompts to Tailor Your Resume (With Example)",
   description:
-    "Four copy and paste ChatGPT prompts to tailor your resume to a job description: gap analysis, summary, bullets and a sceptic pass. No invented experience.",
+    "Five copy and paste ChatGPT prompts to tailor your resume to a job description, a worked example, which model to use, and a check for invented experience.",
   excerpt:
     "The prompt that works is not “rewrite my resume”. It is a two-pass: compare first, then edit only what you can evidence. Here are the prompts, and when a job-link tool is faster.",
   date: "2026-08-28",
-  updated: "2026-08-28",
-  readingTime: 9,
+  updated: "2026-12-12",
+  readingTime: 11,
   category: "Tailoring",
   tags: ["tailoring", "chatgpt", "prompts", "resume", "job description"],
   image: "/blog/chatgpt-prompts-to-tailor-resume.jpg",
@@ -21,6 +21,9 @@ export const meta = {
     "chatgpt prompts to tailor resume",
     "tailor resume to job description using ai",
     "best prompt to tailor resume to job description",
+    "which chatgpt model is best for resume tailoring",
+    "chatgpt prompt for tailoring resume to job description",
+    "do employers check if your resume is ai",
   ],
 };
 
@@ -42,6 +45,14 @@ export const faqs = [
     a: "Paste the work history and skills you need compared, and omit personal contact details. You do not need your address or phone number in the prompt. For rewrites, send one section at a time so the model does not silently drop bullets from a long document.",
   },
   {
+    q: "Which ChatGPT model is best for resume tailoring?",
+    a: "Use the strongest reasoning model your plan gives you for the gap analysis and the sceptic pass, because those steps need careful comparison. The default model is fine for rewriting a summary or three bullets. Model names change every few months. The constraints in your prompt matter more than which model you pick.",
+  },
+  {
+    q: "Do employers check if your resume is AI?",
+    a: "There is no reliable way to prove a resume was written with AI. OpenAI withdrew its own AI text classifier in 2023 because it was not accurate enough. What gives you away is generic phrasing and claims you cannot explain in the interview. Keep your own numbers and details, and you have nothing to hide.",
+  },
+  {
     q: "Should I tailor a resume with ChatGPT or a dedicated tool?",
     a: "ChatGPT is fine for one role if you constrain it and check every line. It is slow and error-prone at ten applications a week, because you still have to copy the posting, paste sections, and lay out a PDF. A job-link tailor reads the URL, works from a structured CV, and exports a parse-safe file. Use ChatGPT when you want control of one application; use the tool when volume is the bottleneck.",
   },
@@ -49,10 +60,13 @@ export const faqs = [
 
 export const blocks = [
   {
+    p: "To tailor your resume to a job description with ChatGPT, paste the job description and your resume, ask for a comparison table first, then rewrite your summary, three bullets and skills section one at a time, and finish with a prompt that flags anything you never claimed. The five prompts below do exactly that.",
+  },
+  {
     p: "Most ChatGPT resume advice fails for the same reason: the prompt is too vague. “Improve my resume for this job” produces generic corporate filler and, worse, tools and metrics you never used. A good tailoring prompt does three things. It gives the model the job description, it constrains the output so it cannot invent facts, and it asks for a comparison before any rewrite.",
   },
   {
-    p: "This is the two-pass method, with copy-paste prompts for ChatGPT and Claude, plus the one case where pasting a job link is simply faster.",
+    p: "This is the two-pass method, with copy-paste prompts for ChatGPT and Claude, a worked example from start to finish, and the one case where pasting a job link is simply faster.",
   },
   {
     callout: {
@@ -70,7 +84,7 @@ export const blocks = [
       "**Strip contact details** from the paste. ChatGPT does not need your phone number.",
       "**Paste the full job description**, including requirements hidden behind “see more”.",
       "**Run the gap-analysis prompt** below. Do not rewrite anything yet.",
-      "**Rewrite one section at a time**: summary, then skills order, then the top bullets of the most relevant role.",
+      "**Rewrite one section at a time**: summary, then the top bullets of the most relevant role, then the skills section.",
       "**Run the sceptic prompt** on the finished draft before you export it.",
     ],
   },
@@ -123,9 +137,83 @@ export const blocks = [
     },
   },
 
+  { h2: "Prompt 5: the skills section" },
+  {
+    p: "The skills section is where invented experience slips in most easily. A model asked to match a posting can list every tool the posting names, whether you have used it or not. This prompt only reorders what you already have.",
+  },
+  {
+    callout: {
+      title: "Copy-paste: skills section",
+      body: "Here is the skills section from my resume and the job description. Reorder my skills so the ones the job description asks for come first, using the job description's spelling where it is the same skill (for example \"MS Excel\" and \"Excel\"). Do not add any skill that is not already in my list or shown in my work experience. List separately any skill the job asks for that I do not have, so I can decide what to do about it.\n\nMy skills:\n[PASTE SKILLS]\n\nJob description:\n[PASTE JD]",
+    },
+  },
+  {
+    p: "FitMyCV follows the same rule. When we scored 598 CVs tailored with FitMyCV for our [tailoring study](/blog/does-tailoring-your-resume-actually-work), we first removed every skill the original CV never mentioned, so the scores would not count skills the person never claimed. FitMyCV now does that on every tailor and tells you which skills it removed. Do the same by hand: the \"skills I do not have\" list is for your cover letter or your learning plan, not your resume.",
+  },
+
+  { h2: "Worked example: one requirement through all five prompts" },
+  {
+    p: "Here is the method on one made-up application, so you can see what each prompt should give back. The outputs below are written by us to show the shape of a good answer, not pasted from a chat.",
+  },
+  {
+    p: "**The job:** Customer Success Specialist. One requirement reads: \"Experience reducing churn using CRM data (HubSpot or Salesforce).\"",
+  },
+  {
+    p: "**The resume** has a support role with these bullets: \"Handled 40+ tickets a day in Zendesk\" and \"Ran monthly check-in calls with 25 small business accounts\". Skills: Zendesk, Excel, Google Sheets.",
+  },
+  { h3: "Prompt 1 gives back the gap" },
+  {
+    table: {
+      head: ["Job requirement", "Matching evidence", "Weak or missing", "Safe edit"],
+      rows: [
+        ["Reducing churn", "Monthly check-ins with 25 accounts", "No retention numbers", "Describe the check-ins as account retention work. Add a number only if you have one."],
+        ["CRM data (HubSpot or Salesforce)", "Zendesk, Excel", "No HubSpot or Salesforce", "Do not add. Zendesk is a support tool, not the CRM they named."],
+      ],
+    },
+  },
+  { h3: "Prompt 3 rewrites the bullet" },
+  {
+    compare: {
+      title: "The check-in bullet, before and after",
+      context: "Tailored to the churn requirement, using only what the resume says.",
+      before: "Ran monthly check-in calls with 25 small business accounts.",
+      after:
+        "Ran monthly retention check-ins with 25 small business accounts, logging each account's open issues in Zendesk and following up before renewal.",
+    },
+  },
+  {
+    p: "Look at what it did not do. It did not write \"reduced churn by 15%\", because the resume has no churn figure. If you know 23 of the 25 accounts renewed, add that yourself. That one real number is worth more than any rewrite.",
+  },
+  { h3: "Prompt 4 catches the slip" },
+  {
+    p: "Say an earlier draft had written \"Used CRM data to identify at-risk accounts\". The sceptic pass should flag it: the original resume never mentions CRM data or at-risk accounts. Delete the line, or rewrite it with what you really did. The skills prompt should then keep Zendesk, Excel and Google Sheets, and list HubSpot and Salesforce as skills you do not have.",
+  },
+
+  { h2: "Which ChatGPT model should you use?" },
+  {
+    p: "Use the strongest reasoning model your plan gives you for Prompt 1 and Prompt 4. Those two need careful side-by-side comparison, which is what reasoning or thinking modes are for. The default model is fine for Prompts 2, 3 and 5, which are short rewrites.",
+  },
+  {
+    p: "On the free plan you get a lighter default model and tighter limits. On paid plans you get stronger reasoning models and more messages. We are not naming versions here because OpenAI renames and replaces them every few months. Pick whatever your plan labels as the thinking or reasoning option.",
+  },
+  {
+    p: "The model matters less than the prompt. A top model given \"improve my resume for this job\" will still invent things. A default model given the constraints above mostly will not, and the sceptic pass catches the rest.",
+  },
+
+  { h2: "Will employers know you used ChatGPT?" },
+  {
+    p: "Not from a tool. There is no reliable way to prove a piece of text was written by AI. [OpenAI withdrew its own AI text classifier](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/) in 2023 because of its low accuracy.",
+  },
+  {
+    p: "What gives people away is the writing itself. Phrases like \"results-driven professional\" and \"spearheaded cross-functional initiatives\" on every bullet. A summary that could belong to anyone. And the big one: a skill or number on the page that you cannot explain when the interviewer asks about it.",
+  },
+  {
+    p: "The method above guards against all three. You keep your own numbers, you only claim what you did, and the sceptic pass removes what you did not. If you can talk through every line in an interview, it does not matter who helped you write it.",
+  },
+
   { h2: "How to tailor a resume to a job description using Claude" },
   {
-    p: "Use the same four prompts. Two Claude-specific habits help:",
+    p: "Use the same five prompts. Two Claude-specific habits help:",
   },
   {
     ul: [
@@ -170,7 +258,8 @@ export const blocks = [
   {
     ul: [
       "Compare before you rewrite. Unsupported rows stay off the resume.",
-      "Edit the summary, skills order, and three bullets, not the whole document in one prompt.",
+      "Edit the summary, three bullets and the skills order, not the whole document in one prompt.",
+      "Never add a skill the posting names unless your resume already shows it.",
       "Keep your original numbers. If a metric is missing, you supply it; the model does not.",
       "Run the sceptic pass. Delete anything it flags.",
       "Export from a real editor and run the [ATS checker](/ats-resume-checker) against the same posting.",

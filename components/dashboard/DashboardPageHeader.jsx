@@ -1,9 +1,7 @@
 "use client";
 
-import { ENTER } from "@/lib/motion";
 import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 // The shell's top bar holds the page title (from the breadcrumb) and, on
@@ -27,20 +25,17 @@ export function DashboardPageHeader({
   meta,
   inline = false,
   className,
-  delay = 0,
 }) {
-  const reduceMotion = useReducedMotion();
   const trailing = actions ?? action;
   // The slot is part of the shell, so it exists before any page mounts. The
   // server has no DOM, so actions portal in after hydration.
   const slot = useSyncExternalStore(noopSubscribe, getSlot, getNoSlot);
 
+  // No entrance fade. Home's greeting is the largest paint on phones, and a
+  // fade from opacity 0 holds it back until the page's JS has run.
   if (inline) {
     return (
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ ...ENTER, delay }}
+      <div
         className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}
       >
         <div className="min-w-0 flex-1">
@@ -52,7 +47,7 @@ export function DashboardPageHeader({
         </div>
         {/* Side by side on phones too, so two buttons take one row, not two. */}
         {trailing && <Actions className="grid grid-cols-2 sm:flex">{trailing}</Actions>}
-      </motion.div>
+      </div>
     );
   }
 

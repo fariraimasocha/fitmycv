@@ -45,7 +45,7 @@ export const atsResumeChecker = {
       },
       {
         name: "Read the score and the gaps",
-        text: "The checker returns a weighted keyword match score plus the terms the posting leans on that your CV never mentions. Add the ones you can honestly evidence.",
+        text: "The checker returns a weighted keyword match score, the terms the posting leans on that your CV never mentions, and up to four fixes to make first. Add the terms you can honestly evidence.",
       },
     ],
   },
@@ -71,6 +71,14 @@ export const atsResumeChecker = {
       a: "As a rule of thumb, 75% and above means you are covering the posting's core vocabulary, 50 to 75% means a tailoring pass is worth the twenty minutes, and below 50% usually means either your CV is generic or the role is a genuine stretch. Treat it as a signal, not a grade.",
     },
     {
+      q: "Can ChatGPT check my resume for ATS?",
+      a: "It can list keywords if you paste in your CV and the posting, but it can give a different answer each time you ask. This checker scores the text pulled from your actual file with fixed rules, so the same CV and posting always get the same score, and you can rerun it after each edit to see what changed.",
+    },
+    {
+      q: "What file types can I check?",
+      a: "Upload a PDF or a plain text file. If your CV is a Word document, save it as a PDF first. You can paste the text instead if the file will not read.",
+    },
+    {
       q: "Should I add every missing keyword to my resume?",
       a: "Only the ones you can honestly evidence. Add each one inside a bullet that shows you used it and what happened, not as another entry in a skills list. Claiming tools you have never used simply moves the rejection to the interview.",
     },
@@ -86,16 +94,27 @@ export const atsResumeChecker = {
   blocks: [
     { h2: "What this checker actually measures" },
     {
-      p: "It extracts the terms the job description leans on: single words and two-word phrases, weighted by how often and how prominently they appear. Then it checks which of them appear anywhere in your CV text. The score is the weighted proportion covered.",
+      p: "Paste a job description and upload your CV. You get up to three readings and a short list of fixes:",
     },
     {
-      p: "That is deliberately narrow. It tells you about **vocabulary overlap**, which is the thing that determines whether a recruiter's keyword search surfaces you. It does not judge your writing, your layout, or your experience.",
+      ul: [
+        "**Keyword match.** The terms the posting leans on, single words and two-word phrases weighted by how often and how prominently they appear, and how much of that weight your CV covers. This is your main score.",
+        "**Named skills.** The tools and skills the posting names, and which of them your CV leaves out. It only shows when the posting names any.",
+        "**Experience match.** The years or seniority the posting asks for, set against what your CV states. It only shows when the posting gives a number or a level.",
+        "**What to fix first.** Up to four fixes, such as a missing skill, a term you repeat far more often than the posting does, or a gap in years.",
+      ],
+    },
+    {
+      p: "It is deliberately narrow. It tells you about **vocabulary overlap**, which is the thing that determines whether a recruiter's keyword search surfaces you. It does not judge your writing, your layout, or your experience.",
     },
     {
       callout: {
         title: "The extraction test comes free",
         body: "When we read your PDF, look at the text that comes out. If sections land out of order or content is missing, that is exactly what an applicant tracking system will extract from your file, and it is a layout problem, not a keyword problem.",
       },
+    },
+    {
+      p: "Applying through a specific system? See how [Workday](/workday-resume-format), [Greenhouse](/greenhouse-ats-resume) and [Lever](/lever-ats-resume) read a CV before anyone searches it.",
     },
 
     { h2: "What to do with a low score" },

@@ -14,6 +14,7 @@ import { saveAtsHandoff } from "@/lib/ats-handoff";
 import { textAfterLink, toUrl } from "@/lib/ats-detect";
 import { extractTerms } from "@/lib/keywords";
 import { trackEvent } from "@/lib/analytics";
+import { Format, Loupe, Riffle, Stack } from "@lucasmarkes/hairline/react";
 
 const MIN_JOB_TEXT_CHARS = 150;
 
@@ -341,8 +342,21 @@ export function JobLinkForm({
 
 export default function Hero() {
   const t = useTranslations("landing.hero");
-  return <section id="hero" className="public-hero">
-    <div className="public-container">
+  return <section id="hero" className="public-hero relative overflow-hidden">
+    {/* ponytail: Hairline has no CV or cover letter figure, so four paper
+        figures stand in: Format and Stack for the CV, Loupe and Riffle for
+        the letter. Hidden below xl, where they would sit behind the text. */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 hidden xl:block [--hairline-plate:var(--landing-bg)]"
+    >
+      {/* Hairline sets its own position on the figure, so a wrapper places it. */}
+      <div className="absolute top-16 left-6 w-56 -rotate-6 opacity-50"><Format play intensity={0.4} /></div>
+      <div className="absolute top-8 right-6 w-56 rotate-6 opacity-50"><Loupe play intensity={0.4} /></div>
+      <div className="absolute top-88 left-24 w-48 rotate-3 opacity-50"><Stack play intensity={0.4} /></div>
+      <div className="absolute top-100 right-20 w-48 -rotate-3 opacity-50"><Riffle play intensity={0.4} /></div>
+    </div>
+    <div className="public-container relative">
       <div className="public-hero-copy">
         <h1 className="public-hero-title">{t.rich("titleMain", { accent: (chunks) => <em>{chunks}</em> })}</h1>
         <p className="public-hero-description">{t("body")}</p>

@@ -1,21 +1,19 @@
 "use client";
 
-import { ENTER } from "@/lib/motion";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion } from "motion/react";
 import { FileTextIcon, LinkIcon, SparkleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics";
 
 // The home page's one main action. Tailoring needs a reference CV, so without
 // one the card sends you to upload it instead of showing a form that would fail.
-export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
+// No entrance fade: on phones its text can be the largest paint.
+export function HomeJobLinkForm({ hasCV }) {
   const t = useTranslations("dashboard.home");
   const router = useRouter();
-  const reduceMotion = useReducedMotion();
   const [url, setUrl] = useState("");
 
   const handleSubmit = (event) => {
@@ -27,10 +25,7 @@ export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
   };
 
   return (
-    <motion.section
-      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ ...ENTER, delay }}
+    <section
       aria-labelledby="home-link-title"
       className="dashboard-card dashboard-card-pad rounded-lg"
     >
@@ -88,6 +83,6 @@ export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
           </Link>
         </div>
       )}
-    </motion.section>
+    </section>
   );
 }

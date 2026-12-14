@@ -66,6 +66,14 @@ export default function OnboardingGuard({ children }) {
     }
   }, [needsOnboarding, pathname, router]);
 
+  // proxy.js sends a full page load of the tailor page here with the job
+  // link as ?url=. Park it the same way.
+  useEffect(() => {
+    if (pathname !== ONBOARDING_PATH) return;
+    const jobUrl = new URLSearchParams(window.location.search).get("url");
+    if (jobUrl) saveAtsHandoff({ jobUrl, source: "hero" });
+  }, [pathname]);
+
   // Once the refreshed JWT carries the completed state the flag has done its
   // job. Drop it so a later session in the same tab is guarded normally.
   useEffect(() => {

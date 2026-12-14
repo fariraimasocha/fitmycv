@@ -117,7 +117,8 @@ export function AppSidebar({ ...props }) {
   const pathname = usePathname() || "";
   const { data: session } = useSession();
   const user = session?.user;
-  const { isMobile, setOpenMobile } = useSidebar();
+  const { isMobile, setOpenMobile, state } = useSidebar();
+  const iconRail = state === "collapsed";
   const [loggingOut, setLoggingOut] = useState(false);
 
   const isActive = (url) => matches(pathname, url);
@@ -177,12 +178,16 @@ export function AppSidebar({ ...props }) {
 
   return (
     <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader className="h-14 justify-center border-b border-line px-5">
-        <Link href="/dashboard" aria-label="FitMyCV" className="flex w-fit min-w-0">
+      <SidebarHeader className="h-14 justify-center border-b border-line px-5 group-data-[collapsible=icon]:px-0">
+        <Link
+          href="/dashboard"
+          aria-label="FitMyCV"
+          className="flex w-fit min-w-0 group-data-[collapsible=icon]:mx-auto"
+        >
           <BrandLogo
-            size="md"
+            size={iconRail ? "sm" : "md"}
             alt=""
-            className="group-data-[collapsible=icon]:[&>span]:hidden"
+            showWordmark={!iconRail}
             wordmarkClassName="text-xl"
           />
         </Link>
@@ -197,7 +202,7 @@ export function AppSidebar({ ...props }) {
         )}
       </SidebarContent>
 
-      <SidebarFooter className="gap-2 border-t border-line p-3">
+      <SidebarFooter className="gap-2 border-t border-line p-3 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:py-2">
         {user && (
           <div className="rounded-plate border border-line bg-surface-0 p-3 group-data-[collapsible=icon]:hidden">
             <div className="flex items-center justify-between gap-2">
@@ -222,7 +227,7 @@ export function AppSidebar({ ...props }) {
             <DropdownMenuTrigger asChild>
               <button
                 type="button"
-                className="flex w-full items-center gap-2.5 rounded-control p-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dash-accent/40"
+                className="flex w-full items-center gap-2.5 rounded-control p-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dash-accent/40 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-1"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-control bg-dash-accent text-sm font-semibold text-surface-0">
                   {initials}

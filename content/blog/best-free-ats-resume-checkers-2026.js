@@ -48,7 +48,7 @@ export const faqs = [
 
 export const blocks = [
   {
-    p: "The best free ATS resume checker is the one you can run on the posting in front of you without paying or signing up. FitMyCV and ATSGrader need no account. Jobscan gives the benchmark match rate, but only a few free scans a month. Teal suits you if you already track jobs there. Resume Worded is better for writing feedback than for keyword matching. None of them can copy what one employer configured, so read [how ATS works](/blog/how-ats-works) before trusting any score.",
+    p: "The best free ATS resume checker is the one you can run on the posting in front of you without paying or signing up. FitMyCV and ATSGrader need no account. Jobscan gives the benchmark match rate, but only a few free scans a month. Teal suits you if you already track jobs there. If you want a rewrite rather than a tracker, see [a Teal alternative built for tailoring](/teal-alternative). Resume Worded is better for writing feedback than for keyword matching. None of them can copy what one employer configured, so read [how ATS works](/blog/how-ats-works) before trusting any score.",
   },
   {
     p: "“Best free” is mostly a comparison of paywalls, not of scoring science. Jobscan set the category, and most free checkers now copy its promise: paste a job description, get a match score. We make FitMyCV, so read its row with that in mind. The table compares what each tool lets you do without paying.",
@@ -130,7 +130,7 @@ export const blocks = [
     p: "**ATSGrader** is the privacy-first pattern: scan in the browser, pay once if you want the full finding list. Same category as other no-signup tools. Compare the free preview before you buy a report.",
   },
   {
-    p: "**Resume Worded** is stronger on bullet quality than on ATS simulation. Use it when the score looks fine and the writing still sounds generic.",
+    p: "**Resume Worded** is stronger on bullet quality than on ATS simulation. Use it when the score looks fine and the writing still sounds generic. If you want the rewritten CV rather than notes, see [a Resume Worded alternative that rewrites](/resume-worded-alternative).",
   },
 
   { h2: "ATS resume checker vs resume builder" },

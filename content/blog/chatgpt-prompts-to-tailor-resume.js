@@ -117,7 +117,7 @@ export const blocks = [
 
   { h2: "Prompt 3: rewrite three bullets (not the whole job)" },
   {
-    p: "ChatGPT handles five focused bullets far better than “rewrite everything”. Ask for before-and-after so you can see what changed.",
+    p: "ChatGPT handles five focused bullets far better than “rewrite everything”. Ask for before-and-after so you can see what changed. If you only have a list of duties, [turn those duties into resume bullets](/job-description-to-resume-bullets) before you run this prompt.",
   },
   {
     callout: {
@@ -139,7 +139,7 @@ export const blocks = [
 
   { h2: "Prompt 5: the skills section" },
   {
-    p: "The skills section is where invented experience slips in most easily. A model asked to match a posting can list every tool the posting names, whether you have used it or not. This prompt only reorders what you already have.",
+    p: "The skills section is where invented experience slips in most easily. A model asked to match a posting can list every tool the posting names, whether you have used it or not. This prompt only reorders what you already have. To build the section from the posting instead, the [resume skills generator](/resume-skills-generator) keeps only the skills your CV can prove.",
   },
   {
     callout: {
@@ -251,6 +251,7 @@ export const blocks = [
       body: "Upload your CV once, paste the job URL, and get a tailored resume and cover letter you can edit. Same honesty rule: nothing is invented.",
       href: "/tailor-cv-from-job-link",
       label: "Tailor my CV from a job link",
+      secondary: { href: "/resume-keywords-generator", label: "See the keywords for your job title" },
     },
   },
 

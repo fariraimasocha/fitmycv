@@ -78,7 +78,7 @@ export const blocks = [
     p: "An application letter for a job is a one page letter that names the role you want, gives two or three reasons you fit it, and asks for an interview. Keep it to 250 to 400 words. Copy the simple sample below, replace each [bracket], and send it with your CV.",
   },
   {
-    p: "This page has four samples. Pick the one closest to you: the fill-in template, a filled-in letter for someone with experience, a letter for your first job, and a general letter for any position. Then there is a short version for email.",
+    p: "This page has four samples. Pick the one closest to you: the fill-in template, a filled-in letter for someone with experience, a letter for your first job, and a general letter for any position. Then there is a short version for email. If you would rather start from the advert and your CV, the [job application letter generator](/job-application-letter-generator) drafts one from your real skills and results.",
   },
 
   { h2: "Simple application letter sample to copy" },

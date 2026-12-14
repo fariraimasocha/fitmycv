@@ -27,8 +27,10 @@
   },
   "sidebar": {
     "groups": {
+      "overview": "Overview",
       "cv": "CV tools",
-      "jobs": "Job search"
+      "jobs": "Job search",
+      "more": "More"
     },
     "items": {
       "home": "Home",
@@ -45,6 +47,11 @@
       "preferences": "Preferences",
       "tools": "All tools"
     },
+    "plan": "Plan",
+    "account": "Account",
+    "myAccount": "My account",
+    "signingOut": "Signing out…",
+    "logoutFailed": "Couldn't sign out. Try again.",
     "upgrade": "Upgrade to Pro",
     "profile": "Profile",
     "logout": "Log out",

@@ -123,7 +123,7 @@ function TagsField({ id, value, suggestions, onChange }) {
           {value.map((tag) => (
             <span
               key={tag}
-              className="inline-flex h-6 items-center gap-1 rounded-full border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] ps-2 pe-1 text-xs font-medium text-muted-foreground"
+              className="inline-flex h-6 items-center gap-1 rounded-full border border-line bg-surface-2 ps-2 pe-1 text-xs font-medium text-muted-foreground"
             >
               {tag}
               <button
@@ -253,7 +253,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application, allTags 
             type="single"
             collapsible
             defaultValue={form.jobDescription ? undefined : undefined}
-            className="rounded-md border border-dashed border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-3"
+            className="rounded-control border border-dashed border-line bg-surface-2 px-3"
           >
             <AccordionItem value="job-description" className="border-0">
               <AccordionTrigger className="py-3 hover:no-underline">
@@ -440,7 +440,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application, allTags 
           </Field>
         </div>
 
-        <SheetFooter className="flex-row justify-end gap-2 border-t border-[var(--landing-line)]">
+        <SheetFooter className="flex-row justify-end gap-2 border-t border-line">
           <button type="button" className="dashboard-secondary-btn" onClick={() => onOpenChange(false)}>
             {t("cancel")}
           </button>

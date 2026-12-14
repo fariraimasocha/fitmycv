@@ -73,12 +73,12 @@ export default function UpgradePage() {
       {checkoutFailed && (
         <div
           role="alert"
-          className="flex flex-col gap-3 rounded-lg border border-[var(--landing-accent-line)] bg-[var(--landing-accent-soft)] p-4 sm:flex-row sm:items-center"
+          className="flex flex-col gap-3 rounded-plate border border-[var(--landing-accent-line)] bg-[var(--landing-accent-soft)] p-4 sm:flex-row sm:items-center"
         >
           <WarningCircleIcon size={20} className="shrink-0 text-[var(--landing-accent-dark)]" aria-hidden="true" />
           <div className="flex-1 text-sm">
-            <p className="font-semibold text-[var(--landing-ink)]">{t("checkoutFailedTitle")}</p>
-            <p className="text-[var(--landing-ink-soft)]">{t("checkoutFailedDescription")}</p>
+            <p className="font-semibold text-ink-0">{t("checkoutFailedTitle")}</p>
+            <p className="text-ink-2">{t("checkoutFailedDescription")}</p>
           </div>
           <button type="button" onClick={openSupport} className="dashboard-secondary-btn">
             {t("contactSupport")}

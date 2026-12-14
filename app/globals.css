@@ -59,12 +59,69 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Theme reveal: new theme grows from the toggle (see lib/theme.js). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching,
+.theme-switching * {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switching,
+  .theme-switching * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @theme inline {
   /* One strong ease-out for every UI transition. This overrides the built-in
      ease-out and ease-in-out utilities, which are too weak to feel snappy. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  /* The dashboard's five colors, set on .dashboard-shell below. */
+  /* Dashboard semantic scale (set on .dashboard-shell). Same names as linkgenie-next. */
+  --color-surface-0: var(--surface-0);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink-0: var(--ink-0);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --radius-control: 6px;
+  --radius-plate: 3px;
+  --radius-panel: 12px;
+  --text-app-title: 2rem;
+  --text-app-title--line-height: 1.05;
+  --text-app-title--letter-spacing: -0.025em;
+  --text-app-title--font-weight: 500;
+  --text-app-section: 1.25rem;
+  --text-app-section--line-height: 1.2;
+  --text-app-section--letter-spacing: -0.02em;
+  --text-app-section--font-weight: 500;
+  --text-app-body: 0.9375rem;
+  --text-app-body--line-height: 1.5;
+  --text-app-body--letter-spacing: -0.0025em;
+  --text-app-label: 0.8125rem;
+  --text-app-label--line-height: 1.15;
+  --text-app-label--letter-spacing: -0.01em;
+  --text-app-label--font-weight: 500;
+  --text-app-caption: 0.75rem;
+  --text-app-caption--line-height: 1.5;
+  --text-app-eyebrow: 0.6875rem;
+  --text-app-eyebrow--line-height: 1;
+  --text-app-eyebrow--letter-spacing: 0.06em;
+  --text-app-eyebrow--font-weight: 500;
+  /* Legacy five-color aliases (set on .dashboard-shell below). */
   --color-dash-ink: var(--dash-ink);
   --color-dash-muted: var(--dash-muted);
   --color-dash-line: var(--dash-line);
@@ -261,6 +318,10 @@
   }
   html {
     scroll-behavior: smooth;
+    color-scheme: light dark;
+  }
+  html.dark {
+    color-scheme: dark;
   }
   body {
     @apply bg-background text-foreground;
@@ -393,15 +454,34 @@
       linear-gradient(135deg, oklch(0.7 0.17 35 / 0.45) 0%, oklch(0.25 0 0 / 0.75) 100%);
   }
 
-  /* Dark marketing theme, after zen-browser.app. Scoped to .landing-root, not
-     :root, because the dashboard reads the same --landing-* tokens and stays
-     light. Portaled dialogs sit outside this scope and stay light too.
-     --landing-primary turns cream here, so text on a primary fill uses
-     --landing-on-primary instead of white. Only marketing pages use
-     .landing-root, so the tokens live on it directly. Menus render in a
-     portal outside it, so they opt in with .landing-dark. */
-  .landing-root,
+  /* Marketing pages use Bricolage; dashboard keeps the system UI face. */
+  .landing-root.public-redesign {
+    --font-outfit: var(--font-bricolage);
+    --font-sn-pro: var(--font-bricolage);
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+  }
+
+  /* Portaled menus use landing tokens and follow html.dark. */
   .landing-dark {
+    --background: var(--landing-bg);
+    --foreground: var(--landing-ink);
+    --card: var(--landing-surface);
+    --card-foreground: var(--landing-ink);
+    --muted: var(--landing-paper-soft);
+    --input: var(--landing-line);
+    --primary: var(--landing-primary);
+    --primary-foreground: var(--landing-on-primary);
+    --popover: var(--landing-surface);
+    --popover-foreground: var(--landing-ink);
+    --accent: var(--landing-paper-soft);
+    --accent-foreground: var(--landing-ink);
+    --muted-foreground: var(--landing-ink-soft);
+    --border: var(--landing-line);
+  }
+
+  /* Dark marketing theme, after zen-browser.app. Light tokens live on :root;
+     dark is the current default look. Dashboard keeps its own shell tokens. */
+  .dark .landing-root {
     --landing-bg: #1f1f1f;
     --landing-paper: #1f1f1f;
     --landing-paper-strong: #262626;
@@ -427,8 +507,6 @@
     --landing-ink-deep: #262626;
     --landing-shadow: 0 18px 45px oklch(0 0 0 / 0.35), 0 4px 12px oklch(0 0 0 / 0.25);
     --landing-shadow-sm: 0 8px 20px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.2);
-    /* shadcn primitives read these, so they follow the theme too. Without
-       them cards, outline buttons and inputs on /jobs stay light. */
     --background: var(--landing-bg);
     --foreground: var(--landing-ink);
     --card: var(--landing-surface);
@@ -443,9 +521,78 @@
     --accent-foreground: var(--landing-ink);
     --muted-foreground: var(--landing-ink-soft);
     --border: var(--landing-line);
-    --font-outfit: var(--font-bricolage);
-    --font-sn-pro: var(--font-bricolage);
-    font-family: var(--font-bricolage), system-ui, sans-serif;
+  }
+
+  /* Signed-in app: portaled menus must not pull marketing grey tokens. */
+  body:has(.dashboard-shell) .landing-dark,
+  .dark body:has(.dashboard-shell) .landing-dark {
+    --background: var(--surface-1);
+    --foreground: var(--ink-0);
+    --card: var(--surface-1);
+    --card-foreground: var(--ink-0);
+    --muted: var(--surface-2);
+    --input: var(--line);
+    --primary: var(--ink-0);
+    --primary-foreground: var(--surface-0);
+    --popover: var(--surface-1);
+    --popover-foreground: var(--ink-0);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--ink-0);
+    --muted-foreground: var(--ink-2);
+    --border: var(--line);
+    --landing-bg: var(--surface-0);
+    --landing-paper: var(--surface-1);
+    --landing-paper-strong: var(--surface-3);
+    --landing-paper-soft: var(--surface-2);
+    --landing-surface: var(--surface-1);
+    --landing-surface-elevated: var(--surface-1);
+    --landing-ink: var(--ink-0);
+    --landing-ink-soft: var(--ink-2);
+    --landing-ink-faint: var(--ink-3);
+    --landing-line: var(--line);
+    --landing-primary: var(--ink-0);
+    --landing-primary-dark: var(--ink-0);
+    --landing-primary-soft: var(--surface-2);
+    --landing-on-primary: var(--surface-0);
+    --landing-accent: var(--dash-accent);
+    --landing-accent-dark: var(--dash-accent);
+    --landing-accent-soft: color-mix(in oklab, var(--dash-accent) 16%, transparent);
+    --landing-accent-line: color-mix(in oklab, var(--dash-accent) 35%, transparent);
+    --landing-coral: var(--dash-accent);
+    --landing-success: var(--dash-success);
+    --landing-success-soft: var(--dash-success-soft);
+    --landing-ink-inverse-soft: var(--ink-2);
+    --landing-ink-deep: var(--surface-0);
+    --landing-shadow: none;
+    --landing-shadow-sm: none;
+  }
+
+  .dark .landing-dark {
+    --landing-bg: #1f1f1f;
+    --landing-paper: #1f1f1f;
+    --landing-paper-strong: #262626;
+    --landing-paper-soft: #2a2a2a;
+    --landing-surface: #2b2b2b;
+    --landing-surface-elevated: #333333;
+    --landing-ink: #e8e4d9;
+    --landing-ink-soft: #a8a49a;
+    --landing-ink-faint: #8f8b81;
+    --landing-line: oklch(1 0 0 / 0.1);
+    --landing-primary: #f2f0e3;
+    --landing-primary-dark: #e8e4d9;
+    --landing-primary-soft: #333333;
+    --landing-on-primary: #1f1f1f;
+    --landing-accent: #f76f53;
+    --landing-accent-dark: #f76f53;
+    --landing-accent-soft: oklch(0.68 0.14 35 / 0.16);
+    --landing-accent-line: oklch(0.68 0.14 35 / 0.4);
+    --landing-coral: #f76f53;
+    --landing-success: #6cc28a;
+    --landing-success-soft: oklch(0.72 0.12 150 / 0.16);
+    --landing-ink-inverse-soft: #a8a49a;
+    --landing-ink-deep: #262626;
+    --landing-shadow: 0 18px 45px oklch(0 0 0 / 0.35), 0 4px 12px oklch(0 0 0 / 0.25);
+    --landing-shadow-sm: 0 8px 20px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.2);
   }
 
   .landing-section {
@@ -864,7 +1011,8 @@
     width: 100%;
     min-width: 0;
     overflow-x: clip;
-    color: var(--landing-ink);
+    color: var(--ink-0);
+    font-family: var(--font-system);
   }
 
   /* Radius scale and fonts for the shell. Redeclared (not just --radius)
@@ -911,14 +1059,30 @@
      Set as a variable on the element so it beats the bg-background utility. */
   body:has(.dashboard-shell) [data-slot="dialog-content"],
   body:has(.dashboard-shell) [data-slot="sheet-content"] {
-    --background: var(--landing-surface);
-    border-color: var(--landing-line);
+    --background: var(--surface-1);
+    border-color: var(--line);
+    border-radius: var(--radius-panel);
   }
 
   /* The backdrop dims with the warm ink, not black, so the page stays cream. */
   body:has(.dashboard-shell) [data-slot="dialog-overlay"],
   body:has(.dashboard-shell) [data-slot="sheet-overlay"] {
-    background: color-mix(in oklab, var(--dash-ink) 45%, transparent);
+    background: color-mix(in oklab, var(--ink-0) 35%, transparent);
+  }
+
+  .dark body:has(.dashboard-shell) [data-slot="dialog-overlay"],
+  .dark body:has(.dashboard-shell) [data-slot="sheet-overlay"] {
+    background: color-mix(in oklab, #0a0c19 72%, transparent);
+  }
+
+  body:has(.dashboard-shell) [data-slot="dropdown-menu-content"],
+  body:has(.dashboard-shell) [data-slot="popover-content"],
+  body:has(.dashboard-shell) [data-slot="select-content"],
+  body:has(.dashboard-shell) [data-slot="menubar-content"] {
+    border-color: var(--line);
+    border-radius: var(--radius-control);
+    background-color: var(--surface-1);
+    color: var(--ink-0);
   }
 
   /* The dashboard uses five colors and nothing else. Spacing is 4, 8, 12,
@@ -928,19 +1092,25 @@
      carries it to dialogs and menus, which portal out of the shell. */
   .dashboard-shell,
   body:has(.dashboard-shell) {
-    /* Ink and muted sit on the cream hue too, so text, dark buttons and every
-       translucent ink (hover borders, overlays) read warm, not grey.
-       Muted is 6.2:1 on the page and 5.1:1 on line-coloured fills. */
-    --dash-ink: #1f1d17;
-    --dash-muted: #5b584c;
-    /* The cream hue again, a step below the sidebar: page 0.953, sidebar
-       0.923, line 0.885. Lines and fills (tabs, chips) read as the same family. */
-    --dash-line: oklch(0.885 0.024 100);
-    /* The cream of the landing CTA. CV and cover letter previews stay white:
-       they are the paper. */
-    --dash-surface: #f2f0e3;
-    /* 5.0:1 on the cream, so it is safe for small text as well as graphics. */
+    /* Layered surfaces (linkgenie-next dashboard). Warm paper in light, navy stack in dark. */
+    --surface-0: #f7f6f3;
+    --surface-1: #ffffff;
+    --surface-2: #f0eee8;
+    --surface-3: #e4e1d8;
+    --ink-0: #1f1d17;
+    --ink-1: #3a3935;
+    --ink-2: #5b584c;
+    --ink-3: #9a958c;
+    --line: rgba(18, 18, 16, 0.1);
+
+    --dash-ink: var(--ink-0);
+    --dash-muted: var(--ink-2);
+    --dash-line: var(--line);
+    --dash-surface: var(--surface-0);
     --dash-accent: #a84a34;
+    --dash-success: #2f7a4b;
+    --dash-success-soft: color-mix(in oklab, var(--dash-success) 14%, var(--surface-1));
+    --line-strong: color-mix(in oklab, var(--dash-accent) 35%, transparent);
 
     --landing-ink: var(--dash-ink);
     --landing-ink-deep: var(--dash-ink);
@@ -949,60 +1119,138 @@
     --landing-success: var(--dash-ink);
     --landing-ink-soft: var(--dash-muted);
     --landing-ink-faint: var(--dash-muted);
-    --landing-line: var(--dash-line);
-    --landing-accent-line: var(--dash-line);
-    --landing-paper-strong: var(--dash-line);
-    --landing-primary-soft: var(--dash-line);
-    /* Tinted chips all share the line fill, so every icon chip looks the same. */
-    --landing-accent-soft: var(--dash-line);
-    --landing-success-soft: var(--dash-line);
-    --landing-bg: var(--dash-surface);
-    --landing-paper: var(--dash-surface);
-    --landing-paper-soft: var(--dash-surface);
-    --landing-surface: var(--dash-surface);
-    --landing-surface-elevated: var(--dash-surface);
+    --landing-line: var(--line);
+    --landing-accent-line: var(--line);
+    --landing-paper-strong: var(--surface-3);
+    --landing-primary-soft: var(--surface-2);
+    --landing-accent-soft: color-mix(in oklab, var(--dash-accent) 14%, transparent);
+    --landing-success-soft: var(--surface-2);
+    --landing-bg: var(--surface-0);
+    --landing-paper: var(--surface-1);
+    --landing-paper-soft: var(--surface-2);
+    --landing-surface: var(--surface-0);
+    --landing-surface-elevated: var(--surface-1);
     --landing-on-primary: var(--dash-surface);
     --landing-ink-inverse-soft: var(--dash-surface);
     --landing-accent: var(--dash-accent);
     --landing-accent-dark: var(--dash-accent);
     --landing-coral: var(--dash-accent);
 
-    --background: var(--dash-surface);
-    --foreground: var(--dash-ink);
-    --card: var(--dash-surface);
-    --card-foreground: var(--dash-ink);
-    --popover: var(--dash-surface);
-    --popover-foreground: var(--dash-ink);
-    --primary: var(--dash-ink);
-    --primary-foreground: var(--dash-surface);
-    --secondary: var(--dash-line);
-    --secondary-foreground: var(--dash-ink);
-    --muted: var(--dash-line);
-    --muted-foreground: var(--dash-muted);
-    --accent: var(--dash-line);
-    --accent-foreground: var(--dash-ink);
+    --background: var(--surface-0);
+    --foreground: var(--ink-0);
+    --card: var(--surface-1);
+    --card-foreground: var(--ink-0);
+    --popover: var(--surface-1);
+    --popover-foreground: var(--ink-0);
+    --primary: var(--ink-0);
+    --primary-foreground: var(--surface-1);
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--ink-0);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--ink-2);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--ink-0);
     --destructive: var(--dash-accent);
-    --border: var(--dash-line);
-    --input: var(--dash-line);
-    /* Focus is ink: an accent ring read as an error on a focused field. */
-    --ring: var(--dash-ink);
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--ink-0);
     --chart-1: var(--dash-accent);
     --chart-2: var(--dash-ink);
     --chart-3: var(--dash-muted);
     --chart-4: var(--dash-line);
     --chart-5: var(--dash-accent);
-    /* The page cream (oklch 0.953 0.017 100), a step darker on the same hue so
-       the two read as one family. Mixing toward the grey ink made it muddy. */
-    --sidebar: oklch(0.923 0.021 100);
-    --sidebar-foreground: var(--dash-ink);
-    --sidebar-primary: var(--dash-ink);
-    --sidebar-primary-foreground: var(--dash-surface);
-    /* The active item takes the page cream, so it reads as joined to the page. */
-    --sidebar-accent: var(--dash-surface);
-    --sidebar-accent-foreground: var(--dash-ink);
-    --sidebar-border: var(--dash-line);
-    --sidebar-ring: var(--dash-ink);
+    --sidebar: var(--surface-1);
+    --sidebar-foreground: var(--ink-0);
+    --sidebar-primary: var(--ink-0);
+    --sidebar-primary-foreground: var(--surface-1);
+    --sidebar-accent: var(--surface-2);
+    --sidebar-accent-foreground: var(--ink-0);
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--ink-0);
     /* Flat: no shadows anywhere in the shell. */
+    --landing-shadow: none;
+    --landing-shadow-sm: none;
+
+    background-color: var(--surface-0);
+    color: var(--ink-0);
+  }
+
+  .dark .dashboard-shell,
+  .dark body:has(.dashboard-shell) {
+    --surface-0: #0a0c19;
+    --surface-1: #0f111e;
+    --surface-2: #131524;
+    --surface-3: #232436;
+    --ink-0: #ffffff;
+    --ink-1: #cfcfcf;
+    --ink-2: #99a1af;
+    --ink-3: #808080;
+    --line: rgba(153, 161, 175, 0.14);
+
+    --dash-ink: var(--ink-0);
+    --dash-muted: var(--ink-2);
+    --dash-line: var(--line);
+    --dash-surface: var(--surface-0);
+    --dash-accent: #f76f53;
+    --dash-success: #6cc28a;
+    --dash-success-soft: color-mix(in oklab, var(--dash-success) 16%, transparent);
+    --line-strong: color-mix(in oklab, var(--dash-accent) 28%, transparent);
+
+    --landing-ink: var(--ink-0);
+    --landing-ink-deep: var(--surface-0);
+    --landing-primary: var(--ink-0);
+    --landing-primary-dark: var(--ink-0);
+    --landing-success: #6cc28a;
+    --landing-ink-soft: var(--ink-2);
+    --landing-ink-faint: var(--ink-3);
+    --landing-line: var(--line);
+    --landing-accent-line: color-mix(in oklab, var(--dash-accent) 35%, transparent);
+    --landing-paper-strong: var(--surface-3);
+    --landing-primary-soft: var(--surface-2);
+    --landing-accent-soft: color-mix(in oklab, var(--dash-accent) 16%, transparent);
+    --landing-success-soft: color-mix(in oklab, var(--landing-success) 16%, transparent);
+    --landing-bg: var(--surface-0);
+    --landing-paper: var(--surface-1);
+    --landing-paper-soft: var(--surface-2);
+    --landing-surface: var(--surface-0);
+    --landing-surface-elevated: var(--surface-1);
+    --landing-on-primary: var(--surface-0);
+    --landing-ink-inverse-soft: var(--ink-2);
+    --landing-accent: var(--dash-accent);
+    --landing-accent-dark: var(--dash-accent);
+    --landing-coral: var(--dash-accent);
+
+    --background: var(--surface-0);
+    --foreground: var(--ink-0);
+    --card: var(--surface-1);
+    --card-foreground: var(--ink-0);
+    --popover: var(--surface-1);
+    --popover-foreground: var(--ink-0);
+    --primary: var(--ink-0);
+    --primary-foreground: var(--surface-0);
+    --secondary: var(--surface-2);
+    --secondary-foreground: var(--ink-0);
+    --muted: var(--surface-2);
+    --muted-foreground: var(--ink-2);
+    --accent: var(--surface-2);
+    --accent-foreground: var(--ink-0);
+    --destructive: var(--dash-accent);
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--ink-0);
+    --chart-1: var(--dash-accent);
+    --chart-2: var(--dash-ink);
+    --chart-3: var(--dash-muted);
+    --chart-4: var(--dash-line);
+    --chart-5: var(--dash-accent);
+    --sidebar: var(--surface-1);
+    --sidebar-foreground: var(--ink-0);
+    --sidebar-primary: var(--ink-0);
+    --sidebar-primary-foreground: var(--surface-0);
+    --sidebar-accent: var(--surface-2);
+    --sidebar-accent-foreground: var(--ink-0);
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--ink-0);
     --landing-shadow: none;
     --landing-shadow-sm: none;
   }
@@ -1012,19 +1260,91 @@
     border-color: var(--dash-line);
   }
 
+  .dashboard-shell .dashboard-tab-pill[data-active="true"] {
+    background: var(--surface-2);
+    color: var(--ink-0);
+    font-weight: 600;
+  }
+
+  .dashboard-shell .dashboard-tab-pill[data-active="true"] > svg {
+    color: var(--dash-accent);
+  }
+
+  .dashboard-shell .dashboard-tab-pill[data-active="false"] {
+    color: var(--ink-2);
+  }
+
   .dashboard-shell .dashboard-tab-pill[data-active="false"]:hover {
-    background: transparent;
+    background: var(--surface-2);
+    color: var(--ink-0);
   }
 
   /* Doubled specificity so these beat leftover shadow-* / rounded-* utilities
      on shadcn Card bases inside dashboard pages. */
   .dashboard-page .dashboard-card,
   .dashboard-shell .dashboard-card {
-    border: 1px solid var(--landing-line);
-    border-radius: var(--radius-lg);
-    background: var(--landing-surface);
-    /* Flat: hairline border, no shadow. Hierarchy comes from type and space. */
+    border: 1px solid var(--line);
+    border-radius: var(--radius-plate);
+    background: var(--surface-1);
     box-shadow: none;
+  }
+
+  body:has(.dashboard-shell) [data-slot="card"] {
+    border-color: var(--line);
+    border-radius: var(--radius-plate);
+    background: var(--surface-1);
+    box-shadow: none;
+  }
+
+  /* linkgenie-next sidebar chrome inside the dashboard shell */
+  .dashboard-shell [data-sidebar="group-label"] {
+    height: 1.75rem;
+    padding-inline: 0.625rem;
+    font-size: var(--text-app-eyebrow);
+    line-height: var(--text-app-eyebrow--line-height);
+    letter-spacing: var(--text-app-eyebrow--letter-spacing);
+    font-weight: var(--text-app-eyebrow--font-weight);
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .dashboard-shell [data-sidebar="menu-button"] {
+    gap: 0.625rem;
+    border-radius: var(--radius-control);
+    padding-inline: 0.625rem;
+    color: var(--ink-2);
+  }
+
+  .dashboard-shell [data-sidebar="menu-button"]:hover {
+    background: var(--surface-2);
+    color: var(--ink-0);
+  }
+
+  .dashboard-shell [data-sidebar="menu-button"][data-active="true"] {
+    position: relative;
+    background: var(--surface-2);
+    font-weight: 500;
+    color: var(--ink-0);
+  }
+
+  .dashboard-shell [data-sidebar="menu-button"][data-active="true"]::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--dash-accent);
+  }
+
+  .dashboard-shell [data-sidebar="menu-button"][data-active="true"] svg {
+    color: var(--dash-accent);
+  }
+
+  .dashboard-shell [data-sidebar="menu-button"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--dash-accent) 40%, transparent);
   }
 
   /* Two padding recipes only: `card` for standalone blocks, `row` for list
@@ -1050,9 +1370,9 @@
 
   body:has(.dashboard-shell) [data-slot="input"],
   body:has(.dashboard-shell) [data-slot="textarea"] {
-    border-color: var(--landing-line);
-    background: var(--landing-surface);
-    border-radius: var(--radius-md);
+    border-color: var(--line);
+    background: var(--surface-1);
+    border-radius: var(--radius-control);
   }
 
   body:has(.dashboard-shell) [data-slot="input"]:focus-visible,
@@ -1072,7 +1392,7 @@
     /* Outer radius = inner radius + the 0.25rem padding, so the track hugs
        the active tab's corners instead of bowing away from them. */
     /* Teal-style: no track, just the tabs. The active one gets a soft fill. */
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     max-width: 100%;
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -1088,7 +1408,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     height: var(--control-height);
     padding: 0 0.875rem;
     font-size: 0.875rem;
@@ -1131,7 +1451,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
       overflow: visible;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-control);
     }
 
     .dashboard-tab-pill {
@@ -1155,7 +1475,7 @@
   .dashboard-shell .dashboard-list-row {
     border: 1px solid var(--landing-line);
     background: var(--landing-surface);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-plate);
     transition:
       border-color var(--dur) var(--ease-out-quart),
       background var(--dur) var(--ease-out-quart);
@@ -1163,8 +1483,19 @@
 
   .dashboard-page .dashboard-list-row:hover,
   .dashboard-shell .dashboard-list-row:hover {
-    border-color: var(--dash-muted);
-    background: var(--dash-surface);
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+  }
+
+  .dashboard-shell .dashboard-list-row {
+    border-color: var(--line);
+    background: var(--surface-1);
+    border-radius: var(--radius-control);
+  }
+
+  .dashboard-shell .dashboard-list-row:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-2);
   }
 
   /* Two button recipes for the shell, both one control tall so any pair
@@ -1176,7 +1507,7 @@
     justify-content: center;
     gap: 0.5rem;
     height: var(--control-height);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     padding: 0 1rem;
     font-family: var(--font-outfit), sans-serif;
     font-size: 0.875rem;
@@ -1224,6 +1555,33 @@
     background: var(--landing-paper-soft);
   }
 
+  body:has(.dashboard-shell) .dashboard-primary-btn,
+  body:has(.dashboard-shell) [data-slot="button"][data-variant="primary"] {
+    background: var(--dash-accent);
+    color: var(--surface-1);
+    border-radius: var(--radius-control);
+    box-shadow: none;
+    transform: none;
+  }
+
+  body:has(.dashboard-shell) .dashboard-primary-btn:hover:not(:disabled),
+  body:has(.dashboard-shell) [data-slot="button"][data-variant="primary"]:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--dash-accent) 88%, var(--surface-0));
+    transform: none;
+  }
+
+  body:has(.dashboard-shell) .dashboard-secondary-btn {
+    border-color: var(--line);
+    background: var(--surface-2);
+    color: var(--ink-0);
+    border-radius: var(--radius-control);
+  }
+
+  body:has(.dashboard-shell) .dashboard-secondary-btn:hover {
+    border-color: var(--line-strong);
+    background: var(--surface-3);
+  }
+
   .dashboard-primary-btn:active,
   .dashboard-secondary-btn:active,
   body:has(.dashboard-shell) [data-slot="button"][data-variant="default"]:active:not(:disabled) {
@@ -1248,20 +1606,9 @@
     outline-offset: 2px;
   }
 
-  /* Teal-style active item: a soft tint, ink text and an accent icon, not a
-     solid fill. The page content stays the loudest thing on screen. */
+  /* Nav active state follows shadcn sidebar-accent; this only bumps weight. */
   .dashboard-nav-active {
-    background: var(--landing-primary-soft) !important;
-    color: var(--landing-ink) !important;
     font-weight: 600;
-  }
-
-  .dashboard-nav-active svg {
-    color: var(--landing-ink);
-  }
-
-  .dashboard-nav-active:hover {
-    background: var(--landing-primary-soft) !important;
   }
 
   /* Layered shadow. Five stacked low-alpha layers read as one soft pool of
@@ -1771,14 +2118,59 @@ body:has(.dashboard-shell) [data-slot="dialog-content"] :is(.font-extrabold, .fo
   letter-spacing: 0;
 }
 
-/* Anything larger than a card caps at 16px, so corners stay in one family. */
-.dashboard-shell :is(.rounded-2xl, .rounded-3xl, .rounded-4xl):not([data-cv-color] *) {
-  border-radius: calc(var(--radius) + 4px);
+/* In-app radius: plate (cards/lists), control (inputs/chips), panel (dialogs). */
+.dashboard-shell
+  :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, .rounded-4xl):not(.rounded-full):not([data-cv-color] *) {
+  border-radius: var(--radius-plate);
+}
+
+.dashboard-shell .rounded-md:not(.rounded-full):not([data-cv-color] *) {
+  border-radius: var(--radius-control);
+}
+
+body:has(.dashboard-shell)
+  :is(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):not(.rounded-full):not([data-cv-color] *) {
+  border-radius: var(--radius-plate);
+}
+
+body:has(.dashboard-shell) .rounded-md:not(.rounded-full):not([data-cv-color] *) {
+  border-radius: var(--radius-control);
 }
 
 .dashboard-shell :is(h1, h2, h3):not([data-cv-color] *) {
   letter-spacing: -0.01em;
   line-height: 1.25;
+}
+
+/* In-page copy uses ink scale, not marketing muted greys. */
+.dashboard-shell .dashboard-page :is(.text-muted-foreground) {
+  color: var(--ink-2);
+}
+
+.dashboard-shell .dashboard-page :is(.text-foreground) {
+  color: var(--ink-0);
+}
+
+.dashboard-shell .dashboard-page .dashboard-card:is(.rounded-lg, .rounded-xl, .rounded-md, .rounded-plate, .rounded-control) {
+  border-radius: var(--radius-plate);
+}
+
+.dashboard-shell .dashboard-page h2:not([data-cv-color] *) {
+  font-size: var(--text-app-label);
+  line-height: var(--text-app-label--line-height);
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.dashboard-shell .dashboard-page h3:not([data-cv-color] *) {
+  font-size: var(--text-app-label);
+  line-height: var(--text-app-label--line-height);
+  font-weight: 600;
+  color: var(--ink-0);
+}
+
+.dashboard-shell .tool-skeleton {
+  background: color-mix(in oklab, var(--ink-3) 22%, var(--surface-2));
 }
 
 /* Light reading surface for long-form posts. The marketing site is dark, and

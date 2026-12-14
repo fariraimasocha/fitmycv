@@ -44,8 +44,8 @@ const DIMENSIONS = [
 // dashboard: green for strong, ink for good, muted for middling, terracotta for weak.
 function scoreTone(score) {
   if (score >= 8) return "bg-[var(--landing-success-soft)] text-[var(--landing-success)]";
-  if (score >= 6) return "bg-[var(--landing-primary-soft)] text-foreground";
-  if (score >= 4) return "bg-[var(--landing-paper-soft)] text-muted-foreground";
+  if (score >= 6) return "bg-surface-2 text-foreground";
+  if (score >= 4) return "bg-surface-2 text-muted-foreground";
   return "bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]";
 }
 
@@ -76,7 +76,7 @@ function OfferOption({ app, selected, disabled, onToggle }) {
         onClick={onToggle}
         className={cn(
           "flex min-h-16 w-full items-center gap-3 px-4 py-3 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 sm:px-4",
-          selected ? "bg-[var(--landing-primary-soft)]" : "hover:bg-[var(--landing-paper-soft)]",
+          selected ? "bg-surface-2" : "hover:bg-surface-2",
           disabled && "cursor-not-allowed opacity-40 hover:bg-transparent"
         )}
       >
@@ -85,13 +85,13 @@ function OfferOption({ app, selected, disabled, onToggle }) {
             "flex size-5 shrink-0 items-center justify-center rounded-sm border transition-colors",
             selected
               ? "border-foreground bg-foreground text-background"
-              : "border-[var(--landing-ink-faint)] bg-[var(--landing-surface)]"
+              : "border-[var(--landing-ink-faint)] bg-surface-1"
           )}
           aria-hidden="true"
         >
           {selected && <CheckIcon size={12} />}
         </span>
-        <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-surface)] font-outfit text-xs font-semibold text-foreground ring-1 ring-inset ring-[var(--landing-line)] sm:flex">
+        <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-surface-1 font-outfit text-xs font-semibold text-foreground ring-1 ring-inset ring-line sm:flex">
           {initials(app.jobCompany)}
         </span>
         <span className="min-w-0 flex-1">
@@ -103,7 +103,7 @@ function OfferOption({ app, selected, disabled, onToggle }) {
           </span>
         </span>
         {app.matchGrade && (
-          <span className="inline-flex h-6 shrink-0 items-center rounded-full border border-[var(--landing-line)] bg-[var(--landing-surface)] px-2 text-xs font-medium tabular-nums text-muted-foreground">
+          <span className="inline-flex h-6 shrink-0 items-center rounded-full border border-line bg-surface-1 px-2 text-xs font-medium tabular-nums text-muted-foreground">
             {app.matchGrade}
           </span>
         )}
@@ -116,7 +116,7 @@ function SelectionSkeleton() {
   return (
     <div className="flex flex-col gap-3">
       <div className="tool-skeleton h-5 w-40 rounded-sm" />
-      <div className="dashboard-card divide-y divide-[var(--landing-line)] overflow-hidden rounded-lg">
+      <div className="dashboard-card divide-y divide-line overflow-hidden rounded-plate">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="flex min-h-16 items-center gap-3 px-4 sm:px-4">
             <div className="tool-skeleton size-5 rounded-sm" />
@@ -127,7 +127,7 @@ function SelectionSkeleton() {
           </div>
         ))}
         <div className="flex items-center justify-end px-4 py-3 sm:px-4">
-          <div className="tool-skeleton h-control w-40 rounded-md" />
+          <div className="tool-skeleton h-control w-40 rounded-control" />
         </div>
       </div>
     </div>
@@ -206,7 +206,7 @@ function Compare() {
         <section className="flex flex-col gap-3">
           <DashboardSectionTitle title={t("selectTitle")} />
           <DashboardPanel pad={false} as="div" delay={0.05}>
-            <ul aria-label={t("selectTitle")} className="divide-y divide-[var(--landing-line)]">
+            <ul aria-label={t("selectTitle")} className="divide-y divide-line">
               {apps.map((app) => {
                 const isSelected = selectedIds.includes(app._id);
                 const disabled = !isSelected && selectedCount >= MAX_SELECTED;
@@ -222,7 +222,7 @@ function Compare() {
               })}
             </ul>
             {/* The one primary action sits under the list, next to the running count. */}
-            <div className="flex flex-col gap-3 border-t border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+            <div className="flex flex-col gap-3 border-t border-line bg-surface-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
               <p aria-live="polite" className="text-sm tabular-nums text-muted-foreground">
                 {t("selectedCount", { count: selectedCount, max: MAX_SELECTED })}
               </p>
@@ -247,7 +247,7 @@ function Compare() {
       {comparisonResult && (
         <div className="flex flex-col gap-4">
           <DashboardPanel pad={false} delay={0.05}>
-            <div className="border-b border-[var(--landing-line)] px-4 py-4 sm:px-4">
+            <div className="border-b border-line px-4 py-4 sm:px-4">
               <DashboardPanelHeader
                 title={t("matrixTitle")}
                 description={t("matrixDescription")}
@@ -256,10 +256,10 @@ function Compare() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-160 border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--landing-line)]">
+                  <tr className="border-b border-line">
                     <th
                       scope="col"
-                      className="sticky start-0 z-10 w-40 bg-[var(--landing-surface)] px-4 py-3 text-start text-xs font-medium text-muted-foreground sm:px-4"
+                      className="sticky start-0 z-10 w-40 bg-surface-1 px-4 py-3 text-start text-xs font-medium text-muted-foreground sm:px-4"
                     >
                       {t("dimension")}
                     </th>
@@ -279,12 +279,12 @@ function Compare() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--landing-line)]">
+                <tbody className="divide-y divide-line">
                   {DIMENSIONS.map((key) => (
-                    <tr key={key} className="transition-colors hover:bg-[var(--landing-paper-soft)]">
+                    <tr key={key} className="transition-colors hover:bg-surface-2">
                       <th
                         scope="row"
-                        className="sticky start-0 z-10 bg-[var(--landing-surface)] px-4 py-3 text-start text-sm font-medium text-foreground sm:px-4"
+                        className="sticky start-0 z-10 bg-surface-1 px-4 py-3 text-start text-sm font-medium text-foreground sm:px-4"
                       >
                         {t(`dimensions.${key}`)}
                       </th>
@@ -308,10 +308,10 @@ function Compare() {
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t border-[var(--landing-line)] bg-[var(--landing-paper-soft)]">
+                  <tr className="border-t border-line bg-surface-2">
                     <th
                       scope="row"
-                      className="sticky start-0 z-10 bg-[var(--landing-paper-soft)] px-4 py-3 text-start text-sm font-semibold text-foreground sm:px-4"
+                      className="sticky start-0 z-10 bg-surface-2 px-4 py-3 text-start text-sm font-semibold text-foreground sm:px-4"
                     >
                       {t("total")}
                     </th>
@@ -351,7 +351,7 @@ function Compare() {
             {comparisonResult.tradeoffs?.length > 0 && (
               <DashboardPanel delay={0.15}>
                 <div className="flex items-start gap-3">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] text-foreground">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
                     <ArrowsLeftRightIcon size={16} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">

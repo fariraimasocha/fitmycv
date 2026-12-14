@@ -30,11 +30,11 @@ function MatchRow({ job, primary }) {
   return (
     <li className="flex flex-col gap-3 py-4 last:pb-0 sm:flex-row sm:items-center sm:gap-4">
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-sm font-semibold leading-snug text-foreground">{job.title}</p>
+        <p className="line-clamp-2 text-app-label font-semibold leading-snug text-ink-0">{job.title}</p>
         {/* Free viewers get no company in the response, so there is nothing to
             show here, only a note for screen readers. */}
         {job.locked && <span className="sr-only">{t("companyHidden")}</span>}
-        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-app-caption text-ink-3">
           {!job.locked && job.company && <span>{job.company}</span>}
           {job.location && (
             <span className="flex items-center gap-1">
@@ -44,7 +44,7 @@ function MatchRow({ job, primary }) {
           )}
           <span>{t("fit", { fit: job.fit })}</span>
           {job.isNew && (
-            <span className="rounded-full bg-[var(--landing-accent-soft)] px-2 py-0.5 font-medium text-[var(--landing-accent-dark)]">
+            <span className="rounded-full bg-dash-accent/15 px-2 py-0.5 text-app-caption font-medium text-dash-accent">
               {t("new")}
             </span>
           )}
@@ -81,15 +81,15 @@ export function HomeMatchesCard({ hasCV, className, delay = 0.05 }) {
 
   let body;
   if (isError) {
-    body = <p className="mt-4 border-t border-dash-line pt-4 text-sm text-muted-foreground">{t("error")}</p>;
+    body = <p className="mt-4 border-t border-line pt-4 text-app-body text-ink-2">{t("error")}</p>;
   } else if (data && jobs.length === 0) {
     body = (
-      <div className="mt-4 flex flex-col items-start gap-4 border-t border-dash-line pt-4">
+      <div className="mt-4 flex flex-col items-start gap-4 border-t border-line pt-4">
         <div>
-          <p className="text-sm font-medium text-foreground">
+          <p className="text-app-label font-medium text-ink-0">
             {hasCV ? t("emptyTitle") : t("emptyNoCvTitle")}
           </p>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">
+          <p className="mt-1 text-app-body leading-6 text-ink-2">
             {hasCV ? t("emptyDescription") : t("emptyNoCvDescription")}
           </p>
         </div>
@@ -100,7 +100,7 @@ export function HomeMatchesCard({ hasCV, className, delay = 0.05 }) {
     );
   } else if (jobs.length > 0) {
     body = (
-      <ul className="mt-2 flex flex-col divide-y divide-dash-line">
+      <ul className="mt-2 flex flex-col divide-y divide-line">
         {jobs.map((job, index) => (
           <MatchRow key={job.id} job={job} primary={index === 0} />
         ))}

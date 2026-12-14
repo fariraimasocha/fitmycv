@@ -85,7 +85,7 @@ function AgentStart() {
             >
               <SelectTrigger
                 aria-label={t("cvSelectLabel")}
-                className="w-full min-w-0 bg-[var(--landing-surface)] shadow-none data-[size=default]:h-control sm:flex-1"
+                className="w-full min-w-0 bg-surface-1 shadow-none data-[size=default]:h-control sm:flex-1"
               >
                 <SelectValue placeholder={t("choosePlaceholder")} />
               </SelectTrigger>

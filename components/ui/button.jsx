@@ -19,6 +19,14 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
+        primary:
+          "rounded-control bg-dash-accent text-surface-1 shadow-sm hover:bg-dash-accent/90 active:bg-dash-accent/88 focus-visible:ring-2 focus-visible:ring-dash-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-0 dark:shadow-none",
+        secondary:
+          "rounded-control border border-line bg-surface-2 text-ink-0 hover:border-line-strong hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-ink-0/15 dark:focus-visible:ring-dash-accent/40",
+        tertiary:
+          "rounded-control text-ink-1 hover:bg-surface-2 hover:text-ink-0 focus-visible:ring-2 focus-visible:ring-ink-0/15 dark:focus-visible:ring-dash-accent/40",
+        danger:
+          "rounded-control border border-destructive/30 text-destructive hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-destructive/40",
       },
       size: {
         default: "h-control px-4 py-2 has-[>svg]:px-3",
@@ -29,6 +37,10 @@ const buttonVariants = cva(
         "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-control-sm",
         "icon-lg": "size-control",
+        app: "h-10 px-4",
+        "app-sm": "h-8 px-3 text-[13px]",
+        "app-lg": "h-12 px-6 text-[15px]",
+        "app-icon": "size-9",
       },
     },
     defaultVariants: {

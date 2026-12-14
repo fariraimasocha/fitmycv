@@ -72,7 +72,7 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
             <button
               type="button"
               onClick={() => setDraft(String(goal))}
-              className="tap-target shrink-0 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="tap-target shrink-0 text-xs font-medium text-ink-2 transition-colors hover:text-ink-0"
             >
               {t("change")}
             </button>
@@ -80,7 +80,7 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
         }
       />
 
-      {isError && <p className="mt-4 text-sm text-muted-foreground">{t("loadError")}</p>}
+      {isError && <p className="mt-4 text-sm text-ink-2">{t("loadError")}</p>}
 
       {data && (
         <>
@@ -88,7 +88,7 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
             {t("progress", { applied, goal })}
           </p>
           <div
-            className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--landing-paper-strong)]"
+            className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2"
             role="progressbar"
             aria-valuenow={Math.min(applied, goal)}
             aria-valuemin={0}
@@ -96,7 +96,7 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
             aria-label={t("progress", { applied, goal })}
           >
             <motion.div
-              className="h-full origin-left rounded-full bg-[var(--landing-accent)] rtl:origin-right"
+              className="h-full origin-left rounded-full bg-dash-accent rtl:origin-right"
               style={{ width: `${percent}%` }}
               initial={reduceMotion ? false : { scaleX: 0 }}
               animate={{ scaleX: 1 }}
@@ -106,16 +106,16 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
 
           {reached ? (
             <p className="mt-3 flex items-center gap-2 text-sm text-foreground">
-              <CheckCircleIcon size={16} aria-hidden="true" className="shrink-0 text-[var(--landing-success)]" />
+              <CheckCircleIcon size={16} aria-hidden="true" className="shrink-0 text-[var(--dash-success)]" />
               {t("done")}
             </p>
           ) : (
-            <p className="mt-3 text-xs leading-5 text-muted-foreground">{t("hint")}</p>
+            <p className="mt-3 text-xs leading-5 text-ink-2">{t("hint")}</p>
           )}
 
           {draft !== null && (
-            <form onSubmit={handleSubmit} className="mt-4 flex flex-wrap items-center gap-2 border-t border-dash-line pt-4">
-              <label htmlFor="weekly-goal-input" className="w-full text-xs text-muted-foreground sm:w-auto">
+            <form onSubmit={handleSubmit} className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+              <label htmlFor="weekly-goal-input" className="w-full text-xs text-ink-2 sm:w-auto">
                 {t("label")}
               </label>
               <Input
@@ -139,7 +139,7 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
               <button
                 type="button"
                 onClick={() => setDraft(null)}
-                className="tap-target text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="tap-target text-xs font-medium text-ink-2 transition-colors hover:text-ink-0"
               >
                 {t("cancel")}
               </button>

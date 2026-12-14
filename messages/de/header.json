@@ -12,5 +12,7 @@
   "signUp": "Registrieren",
   "openMenu": "Menü öffnen",
   "closeMenu": "Menü schließen",
-  "language": "Sprache ändern"
+  "language": "Sprache ändern",
+  "darkMode": "Dunkelmodus aktivieren",
+  "lightMode": "Hellmodus aktivieren"
 }

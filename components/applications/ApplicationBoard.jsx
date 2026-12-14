@@ -43,19 +43,19 @@ function Column({ stage, applications, onOpen, onEdit }) {
     <section
       aria-label={t("appComponents.board.columnLabel", { stage: label, count: applications.length })}
       className={cn(
-        "flex w-72 shrink-0 flex-col overflow-hidden rounded-lg border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] transition-colors",
-        isOver && "border-[var(--landing-ink-soft)] bg-[var(--landing-primary-soft)]"
+        "flex w-72 shrink-0 flex-col overflow-hidden rounded-plate border border-line bg-surface-2 transition-colors",
+        isOver && "border-[var(--landing-ink-soft)] bg-surface-2"
       )}
     >
       {/* One header recipe for every column, so the trays share one top edge. */}
-      <div className="flex h-11 shrink-0 items-center gap-2 border-b border-[var(--landing-line)] bg-[var(--landing-surface)] px-3">
+      <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line bg-[var(--landing-surface)] px-3">
         <span
           className="h-2 w-2 shrink-0 rounded-full"
           style={{ background: stage.color }}
           aria-hidden="true"
         />
         <span className="truncate text-sm font-semibold text-foreground">{label}</span>
-        <span className="ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] px-2 text-xs font-medium tabular-nums text-muted-foreground">
+        <span className="ms-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-surface-2 px-2 text-xs font-medium tabular-nums text-muted-foreground">
           {applications.length}
         </span>
       </div>
@@ -70,7 +70,7 @@ function Column({ stage, applications, onOpen, onEdit }) {
           <button
             type="button"
             onClick={() => setVisible((v) => v + COLUMN_PAGE_SIZE)}
-            className="h-control-sm rounded-md border border-dashed border-[var(--landing-line)] text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--landing-surface)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-control-sm rounded-control border border-dashed border-line text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--landing-surface)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
           >
             {t("appComponents.board.showMore", { count: Math.min(remaining, COLUMN_PAGE_SIZE) })}
           </button>

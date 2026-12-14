@@ -60,8 +60,8 @@ function RowAction({ label, onClick, disabled, force, className, children }) {
           onClick={onClick}
           aria-label={label}
           className={cn(
-            "relative z-10 shrink-0 rounded-md text-[var(--landing-ink-soft)] transition-opacity",
-            "hover:bg-[var(--landing-primary-soft)] hover:text-foreground",
+            "relative z-10 shrink-0 rounded-control text-ink-2 transition-opacity",
+            "hover:bg-surface-2 hover:text-foreground",
             "focus-visible:ring-2 focus-visible:ring-ring/40",
             force
               ? "opacity-100"
@@ -79,7 +79,7 @@ function RowAction({ label, onClick, disabled, force, className, children }) {
 
 function CardSkeleton() {
   return (
-    <div className="dashboard-card flex min-h-36 flex-col gap-3 rounded-lg p-4">
+    <div className="dashboard-card flex min-h-36 flex-col gap-3 rounded-plate p-4">
       <div className="tool-skeleton h-4 w-2/3 rounded-sm" />
       <div className="tool-skeleton h-3 w-1/3 rounded-sm" />
       <div className="mt-auto space-y-2">
@@ -104,13 +104,13 @@ function TailoredCVCard({ cv, index, onDownload, onDelete }) {
       transition={{ ...ENTER, delay: Math.min(index, 6) * 0.03 }}
       className="min-w-0"
     >
-      <div className="dashboard-list-row group relative flex h-full min-h-36 flex-col gap-4 rounded-lg p-4 focus-within:border-[var(--landing-ink)]">
+      <div className="dashboard-list-row group relative flex h-full min-h-36 flex-col gap-4 rounded-plate p-4 focus-within:border-[var(--landing-ink)]">
         {/* Stretched link: the whole card navigates, but the action buttons
             stay siblings rather than children of an anchor. */}
         <Link
           href={`/dashboard/tailored/${cv._id}`}
           aria-label={t("open", { title })}
-          className="absolute inset-0 z-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          className="absolute inset-0 z-0 rounded-plate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         />
         <div className="flex items-start gap-2">
           <div className="pointer-events-none relative z-10 min-w-0 flex-1">
@@ -305,8 +305,8 @@ export default function TailoredCVsPage() {
         <DashboardPageHeader title={PAGE_TITLE} description={PAGE_DESCRIPTION} />
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="tool-skeleton h-control w-56 rounded-md" />
-            <div className="tool-skeleton h-control w-full rounded-md sm:w-64" />
+            <div className="tool-skeleton h-control w-56 rounded-control" />
+            <div className="tool-skeleton h-control w-full rounded-control sm:w-64" />
           </div>
           <ul className={GRID} aria-busy="true" aria-label={t("loading")}>
             {[0, 1, 2, 3, 4, 5].map((i) => (

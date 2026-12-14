@@ -86,7 +86,7 @@ function PipelineFlow({ insights, delay }) {
       <svg
         ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
-        className="mt-4 w-full rounded-md"
+        className="mt-4 w-full rounded-control"
         style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif" }}
         role="img"
         aria-label={t("flowLabel")}

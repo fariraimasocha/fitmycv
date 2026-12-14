@@ -53,7 +53,7 @@ function ThreadRow({ thread, active, now, onNavigate, onDelete, deleting }) {
       className={cn(
         "group relative flex items-center gap-3 transition-colors",
         "dashboard-row-pad",
-        active ? "bg-[var(--landing-paper-soft)]" : "hover:bg-[var(--landing-paper-soft)]"
+        active ? "bg-surface-2" : "hover:bg-surface-2"
       )}
     >
       {/* Stretched link: the whole row navigates, the delete button stays a
@@ -70,7 +70,7 @@ function ThreadRow({ thread, active, now, onNavigate, onDelete, deleting }) {
           "flex size-9 shrink-0 items-center justify-center rounded-full",
           active
             ? "bg-[var(--landing-ink)] text-white"
-            : "bg-[var(--landing-primary-soft)] text-foreground"
+            : "bg-surface-2 text-foreground"
         )}
       >
         <ChatCircleDotsIcon size={20} aria-hidden="true" />
@@ -208,7 +208,7 @@ export function ThreadList({ activeThreadId = null, onNavigate, title, delay = 0
       />
     ) : (
       <div className="p-3">
-        <p className="rounded-md border border-dashed border-[var(--landing-line)] px-4 py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-control border border-dashed border-line px-4 py-6 text-center text-sm text-muted-foreground">
           {t("proShort")}
         </p>
       </div>
@@ -216,13 +216,13 @@ export function ThreadList({ activeThreadId = null, onNavigate, title, delay = 0
   }
 
   const list = view === "loading" ? (
-    <ul aria-label={t("loading")} className="divide-y divide-[var(--landing-line)]">
+    <ul aria-label={t("loading")} className="divide-y divide-line">
       {[0, 1, 2].map((i) => (
         <RowSkeleton key={i} />
       ))}
     </ul>
   ) : (
-    <ul className="divide-y divide-[var(--landing-line)]">
+    <ul className="divide-y divide-line">
       {(threads ?? []).map((thread) => (
         <ThreadRow
           key={thread._id}
@@ -248,7 +248,7 @@ export function ThreadList({ activeThreadId = null, onNavigate, title, delay = 0
       />
     ) : (
       <div className="p-3">
-        <p className="rounded-md border border-dashed border-[var(--landing-line)] px-4 py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-control border border-dashed border-line px-4 py-6 text-center text-sm text-muted-foreground">
           {t("emptyShort")}
         </p>
       </div>
@@ -258,7 +258,7 @@ export function ThreadList({ activeThreadId = null, onNavigate, title, delay = 0
   if (!framed) {
     return (
       <>
-        <div className="border-b border-[var(--landing-line)]">{list}</div>
+        <div className="border-b border-line">{list}</div>
         {confirmDialog}
       </>
     );
@@ -274,7 +274,7 @@ export function ThreadList({ activeThreadId = null, onNavigate, title, delay = 0
               ? t("newestFirst")
               : t("countNewestFirst", { count })
           }
-          className="dashboard-row-pad border-b border-[var(--landing-line)]"
+          className="dashboard-row-pad border-b border-line"
         />
         {list}
       </DashboardPanel>

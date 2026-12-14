@@ -51,7 +51,7 @@ function RowAction({ label, onClick, disabled, className, children }) {
           onClick={onClick}
           aria-label={label}
           className={cn(
-            "shrink-0 rounded-md text-[var(--landing-ink-soft)] hover:bg-[var(--landing-primary-soft)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40",
+            "shrink-0 rounded-control text-ink-2 hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40",
             className
           )}
         >
@@ -70,9 +70,9 @@ function SavedJobRow({ item, confirming, onRemove, removing }) {
   const title = job.title || t("untitledRole");
 
   return (
-    <li className="group flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-[var(--landing-paper-soft)] sm:flex-row sm:items-center sm:px-4">
+    <li className="group flex flex-col gap-3 px-4 py-4 transition-colors hover:bg-surface-2 sm:flex-row sm:items-center sm:px-4">
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[var(--landing-line)] bg-[var(--landing-surface)] font-outfit text-sm font-semibold text-foreground">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-control border border-line bg-surface-1 font-outfit text-sm font-semibold text-foreground">
           {job.logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={job.logo} alt="" className="h-full w-full object-contain" />
@@ -141,15 +141,15 @@ function ListSkeleton() {
   return (
     <div className="flex flex-col gap-3">
       <div className="tool-skeleton h-5 w-32 rounded-sm" />
-      <ul className="dashboard-card divide-y divide-[var(--landing-line)] overflow-hidden rounded-lg">
+      <ul className="dashboard-card divide-y divide-line overflow-hidden rounded-plate">
         {[0, 1, 2, 3].map((i) => (
           <li key={i} className="flex items-center gap-3 px-4 py-4 sm:px-4">
-            <div className="tool-skeleton h-10 w-10 rounded-md" />
+            <div className="tool-skeleton h-10 w-10 rounded-control" />
             <div className="flex flex-1 flex-col gap-2">
               <div className="tool-skeleton h-3.5 w-1/2 rounded-sm" />
               <div className="tool-skeleton h-3 w-1/3 rounded-sm" />
             </div>
-            <div className="tool-skeleton h-control w-20 rounded-md" />
+            <div className="tool-skeleton h-control w-20 rounded-control" />
           </li>
         ))}
       </ul>
@@ -257,7 +257,7 @@ function SavedJobs() {
             }
           />
           <DashboardPanel pad={false} as="div">
-            <ul className="divide-y divide-[var(--landing-line)]">
+            <ul className="divide-y divide-line">
               {items.map((item) => (
                 <SavedJobRow
                   key={item._id}

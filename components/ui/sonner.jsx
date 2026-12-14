@@ -1,12 +1,13 @@
 "use client";
 
 import { Toaster as Sonner } from "sonner";
+import { useTheme } from "@/lib/theme";
 
-// ponytail: no next-themes lookup, the app is light only. Pass theme="dark"
-// here if a theme switcher ever lands.
 function Toaster(props) {
+  const theme = useTheme();
   return (
     <Sonner
+      theme={theme}
       className="toaster group"
       style={{
         "--normal-bg": "var(--popover)",

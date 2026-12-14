@@ -93,8 +93,8 @@ export function MarkAppliedCard({ state, jobUrl, className }) {
   const { markApplied, applied, pending, followUpDate } = state;
 
   return (
-    <div className={cn("dashboard-card flex flex-col gap-3 rounded-lg p-4", className)}>
-      <p className="text-sm leading-6 text-muted-foreground" aria-live="polite">
+    <div className={cn("dashboard-card flex flex-col gap-3 rounded-plate p-4", className)}>
+      <p className="text-sm leading-6 text-ink-2" aria-live="polite">
         {applied && followUpDate
           ? t("followUp", {
               date: format.dateTime(new Date(followUpDate), { month: "long", day: "numeric" }),
@@ -110,7 +110,7 @@ export function MarkAppliedCard({ state, jobUrl, className }) {
       >
         {applied ? (
           <>
-            <CheckCircleIcon size={16} weight="fill" className="text-[var(--landing-success)]" aria-hidden="true" />
+            <CheckCircleIcon size={16} weight="fill" className="text-[var(--dash-success)]" aria-hidden="true" />
             {t("applied")}
           </>
         ) : pending ? (
@@ -142,7 +142,7 @@ export default function NextMatchCard({ excludeUrl, fallback = true, onPasteAnot
   if (isLoading) {
     return (
       <div
-        className={cn("dashboard-card flex flex-col gap-2 rounded-lg p-4", className)}
+        className={cn("dashboard-card flex flex-col gap-2 rounded-plate p-4", className)}
         aria-busy="true"
         aria-label={t("loadingAria")}
       >
@@ -163,10 +163,10 @@ export default function NextMatchCard({ excludeUrl, fallback = true, onPasteAnot
   if (!job) {
     if (!fallback) return null;
     return (
-      <div className={cn("dashboard-card flex flex-col gap-3 rounded-lg p-4 sm:flex-row sm:items-center", className)}>
+      <div className={cn("dashboard-card flex flex-col gap-3 rounded-plate p-4 sm:flex-row sm:items-center", className)}>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-foreground">{t("noMatchTitle")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t("noMatchBody")}</p>
+          <p className="mt-1 text-sm text-ink-2">{t("noMatchBody")}</p>
         </div>
         {pasteLink}
       </div>
@@ -176,11 +176,11 @@ export default function NextMatchCard({ excludeUrl, fallback = true, onPasteAnot
   const hasMeta = job.locked || job.company || job.location;
 
   return (
-    <div className={cn("dashboard-card flex flex-col gap-3 rounded-lg p-4", className)}>
-      <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+    <div className={cn("dashboard-card flex flex-col gap-3 rounded-plate p-4", className)}>
+      <p className="flex items-center gap-2 text-xs font-medium text-ink-2">
         {t("nextTitle")}
         {job.isNew && (
-          <span className="rounded-full bg-[var(--landing-success-soft)] px-2 py-0.5 text-[var(--landing-success)]">
+          <span className="rounded-full bg-[var(--dash-success-soft)] px-2 py-0.5 text-[var(--dash-success)]">
             {t("isNew")}
           </span>
         )}
@@ -188,7 +188,7 @@ export default function NextMatchCard({ excludeUrl, fallback = true, onPasteAnot
       <div className="min-w-0">
         <p className="line-clamp-2 text-sm font-semibold leading-snug text-foreground">{job.title}</p>
         {hasMeta && (
-          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-2">
             {job.locked && (
               <span className="inline-flex items-center gap-1">
                 <LockSimpleIcon size={12} aria-hidden="true" />
@@ -204,7 +204,7 @@ export default function NextMatchCard({ excludeUrl, fallback = true, onPasteAnot
             )}
           </p>
         )}
-        <p className="mt-1 text-xs tabular-nums text-muted-foreground">{t("fit", { count: job.fit })}</p>
+        <p className="mt-1 text-xs tabular-nums text-ink-2">{t("fit", { count: job.fit })}</p>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         {job.locked ? (

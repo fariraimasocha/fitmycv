@@ -27,8 +27,10 @@
   },
   "sidebar": {
     "groups": {
+      "overview": "Überblick",
       "cv": "CV-Tools",
-      "jobs": "Jobsuche"
+      "jobs": "Jobsuche",
+      "more": "Mehr"
     },
     "items": {
       "home": "Startseite",
@@ -45,6 +47,11 @@
       "preferences": "Einstellungen",
       "tools": "Alle Tools"
     },
+    "plan": "Tarif",
+    "account": "Konto",
+    "myAccount": "Mein Konto",
+    "signingOut": "Abmelden…",
+    "logoutFailed": "Abmeldung fehlgeschlagen. Versuche es erneut.",
     "upgrade": "Auf Pro upgraden",
     "profile": "Profil",
     "logout": "Abmelden",

@@ -32,19 +32,19 @@ export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...ENTER, delay }}
       aria-labelledby="home-link-title"
-      className="dashboard-card dashboard-card-pad rounded-lg"
+      className="dashboard-card dashboard-card-pad rounded-plate"
     >
       {hasCV ? (
         <>
           <h2 id="home-link-title" className="font-outfit text-base font-semibold text-foreground">
             {t("linkForm.title")}
           </h2>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">{t("linkForm.description")}</p>
+          <p className="mt-1 text-app-body leading-6 text-ink-2">{t("linkForm.description")}</p>
           <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
               <LinkIcon
                 size={16}
-                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-ink-3"
                 aria-hidden="true"
               />
               <Input
@@ -66,7 +66,7 @@ export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
           </form>
           <Link
             href="/dashboard/resume"
-            className="tap-target mt-3 inline-flex items-center gap-1.5 self-start text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="tap-target mt-3 inline-flex items-center gap-1.5 self-start text-app-caption font-medium text-ink-2 transition-colors hover:text-ink-0"
           >
             <FileTextIcon size={14} aria-hidden="true" />
             {t("myCv")}
@@ -78,7 +78,7 @@ export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
             <h2 id="home-link-title" className="font-outfit text-base font-semibold text-foreground">
               {t("linkForm.noCvTitle")}
             </h2>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+            <p className="mt-1 text-app-body leading-6 text-ink-2">
               {t("linkForm.noCvDescription")}
             </p>
           </div>

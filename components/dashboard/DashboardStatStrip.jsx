@@ -27,7 +27,7 @@ export function DashboardStatStrip({ items, columns = items.length, className, d
         className={cn(
           // Phones: a rule above each row after the first. divide-y put one
           // above the top-right cell too, so the lines did not meet.
-          "grid grid-cols-2 border-[var(--dash-line)] divide-[var(--dash-line)] max-sm:[&>*:nth-child(n+3)]:border-t sm:grid-cols-3 sm:divide-x",
+          "grid grid-cols-2 border-line divide-line max-sm:[&>*:nth-child(n+3)]:border-t sm:grid-cols-3 sm:divide-x",
           lgCols,
         )}
       >
@@ -36,20 +36,18 @@ export function DashboardStatStrip({ items, columns = items.length, className, d
             {item.icon && (
               <span
                 className={cn(
-                  "flex h-9 w-9 shrink-0 items-center justify-center rounded-md",
-                  item.tone === "accent" &&
-                    "bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]",
-                  item.tone === "success" &&
-                    "bg-[var(--landing-success-soft)] text-[var(--landing-success)]",
-                  !item.tone && "bg-[var(--landing-primary-soft)] text-foreground",
+                  "flex size-9 shrink-0 items-center justify-center rounded-control",
+                  item.tone === "accent" && "bg-dash-accent/15 text-dash-accent",
+                  item.tone === "success" && "bg-[var(--dash-success-soft)] text-[var(--dash-success)]",
+                  !item.tone && "bg-surface-2 text-ink-2",
                 )}
               >
                 <item.icon size={16} aria-hidden="true" />
               </span>
             )}
             <div className="min-w-0">
-              <dt className="text-xs text-muted-foreground">{item.label}</dt>
-              <dd className="truncate text-base font-semibold tabular-nums text-foreground">
+              <dt className="text-app-caption text-ink-3">{item.label}</dt>
+              <dd className="truncate text-app-label font-semibold tabular-nums text-ink-0">
                 {/* Numbers count to their new value, so a move to Interview
                     or Offer visibly lands. Text values (rates, "n/a") stay as is. */}
                 {typeof item.value === "number" ? <AnimatedNumber value={item.value} /> : item.value}

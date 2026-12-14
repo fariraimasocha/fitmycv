@@ -93,7 +93,7 @@ function TagChecklist({ allTags, tags, onChange }) {
       {allTags.map((tag) => (
         <label
           key={tag}
-          className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm hover:bg-[var(--landing-paper-soft)]"
+          className="flex cursor-pointer items-center gap-2 rounded-control px-2 py-2 text-sm hover:bg-surface-2"
         >
           <Checkbox
             checked={tags.includes(tag)}
@@ -114,7 +114,7 @@ function SortSelect({ sort, onChange, className }) {
         aria-label={t("sortBy")}
         className={cn(
           CONTROL,
-          "rounded-md border-[var(--landing-line)] bg-[var(--landing-surface)] shadow-none data-[size=default]:h-control",
+          "rounded-control border-line bg-surface-1 shadow-none data-[size=default]:h-control",
           className
         )}
       >
@@ -140,7 +140,7 @@ function ArchivedToggle({ archived, count, onToggle, className }) {
       onClick={onToggle}
       className={cn(
         SECONDARY_SM,
-        archived && "border-foreground bg-[var(--landing-primary-soft)]",
+        archived && "border-foreground bg-surface-2",
         className
       )}
     >
@@ -156,10 +156,10 @@ function PageSkeleton() {
   return (
     <DashboardPageShell>
       <DashboardPageHeader title={t("title")} description={t("description")} />
-      <div className="dashboard-card grid grid-cols-2 divide-y divide-[var(--landing-line)] rounded-lg sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:grid-cols-5">
+      <div className="dashboard-card grid grid-cols-2 divide-y divide-line rounded-plate sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:grid-cols-5">
         {[0, 1, 2, 3, 4].map((i) => (
           <div key={i} className="flex items-center gap-3 px-4 py-3 sm:px-4">
-            <div className="tool-skeleton h-8 w-8 rounded-md" />
+            <div className="tool-skeleton h-8 w-8 rounded-control" />
             <div className="flex flex-col gap-2">
               <div className="tool-skeleton h-3 w-16 rounded-sm" />
               <div className="tool-skeleton h-3.5 w-8 rounded-sm" />
@@ -167,10 +167,10 @@ function PageSkeleton() {
           </div>
         ))}
       </div>
-      <div className="tool-skeleton h-control w-56 rounded-md" />
+      <div className="tool-skeleton h-control w-56 rounded-control" />
       <div className="flex gap-3 overflow-hidden">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="tool-skeleton h-56 w-72 shrink-0 rounded-lg" />
+          <div key={i} className="tool-skeleton h-56 w-72 shrink-0 rounded-plate" />
         ))}
       </div>
     </DashboardPageShell>
@@ -362,7 +362,7 @@ function ApplicationsTracker() {
                           className={cn(
                             SECONDARY_SM,
                             "max-sm:hidden",
-                            tags.length > 0 && "border-foreground bg-[var(--landing-primary-soft)]"
+                            tags.length > 0 && "border-foreground bg-surface-2"
                           )}
                         >
                           <TagIcon size={16} aria-hidden="true" />
@@ -374,7 +374,7 @@ function ApplicationsTracker() {
                         {tags.length > 0 && (
                           <button
                             type="button"
-                            className="mt-1 h-control-sm w-full rounded-md text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--landing-paper-soft)] hover:text-foreground"
+                            className="mt-1 h-control-sm w-full rounded-control text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
                             onClick={() => setTags([])}
                           >
                             {t("clearTags")}

@@ -4,33 +4,14 @@ import { usePathname } from "next/navigation";
 import { LazyMotion, domAnimation } from "motion/react";
 import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Separator } from "@/components/ui/separator";
 import Link from "next/link";
 import { ArrowLeftIcon } from "@phosphor-icons/react";
 import { TOPBAR_ACTIONS_ID } from "@/components/dashboard/DashboardPageHeader";
-import { AppSidebar } from "@/components/app-sidebar";
+import { AppSidebar, getDashboardTitleKey } from "@/components/app-sidebar";
+import ThemeToggle from "@/components/ThemeToggle";
 import OnboardingGuard from "@/components/OnboardingGuard";
 import { useTranslations } from "next-intl";
 import { useBreadcrumbStore } from "@/stores/breadcrumb-store";
-
-// Values are keys under dashboard.shell.pages, translated at render.
-const PATH_LABELS = {
-  "/dashboard": "home",
-  "/dashboard/resume": "resume",
-  "/dashboard/tailor": "tailor",
-  "/dashboard/tailored": "tailored",
-  "/dashboard/profile": "profile",
-  "/dashboard/upgrade": "upgrade",
-  "/dashboard/company-research": "companyResearch",
-  "/dashboard/applications": "applications",
-  "/dashboard/story-bank": "storyBank",
-  "/dashboard/compare": "compare",
-  "/dashboard/saved": "saved",
-  "/dashboard/jobs": "jobs",
-  "/dashboard/preferences": "preferences",
-  "/dashboard/agent": "agent",
-  "/dashboard/tools": "tools",
-};
 
 // Detail pages read "Parent > item", with the item title from the breadcrumb store.
 const DETAIL_PARENTS = [
@@ -50,23 +31,26 @@ function DashboardBreadcrumb() {
   // page name everywhere else. The page body no longer repeats it.
   if (parent) {
     return (
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         <Link
           href={parent.base}
           aria-label={t("backTo", { page: t(`pages.${parent.label}`) })}
-          className="inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-[var(--landing-line)] text-[var(--landing-ink-soft)] transition-colors hover:bg-[var(--landing-paper-soft)] hover:text-[var(--landing-ink)]"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-control border border-line text-ink-2 transition-colors hover:bg-surface-2 hover:text-ink-0"
         >
           <ArrowLeftIcon size={16} aria-hidden="true" className="rtl:-scale-x-100" />
         </Link>
-        <p className="truncate font-outfit text-base font-semibold text-[var(--landing-ink)]">
+        <p className="min-w-0 flex-1 truncate pl-1 text-app-label text-ink-0">
           {detailLabel || t(`fallback.${parent.fallback}`)}
         </p>
       </div>
     );
   }
 
-  const label = PATH_LABELS[pathname] ? t(`pages.${PATH_LABELS[pathname]}`) : t("dashboard");
-  return <p className="truncate font-outfit text-base font-semibold text-[var(--landing-ink)]">{label}</p>;
+  const titleKey = getDashboardTitleKey(pathname);
+  const label = titleKey ? t(`pages.${titleKey}`) : t("dashboard");
+  return (
+    <p className="min-w-0 flex-1 truncate pl-1 text-app-label text-ink-0">{label}</p>
+  );
 }
 
 // The session provider lives once, in app/layout.js. Mounting a second one here
@@ -80,7 +64,11 @@ export default function DashboardShell({ children }) {
   const isOnboarding = pathname === "/dashboard/onboarding";
 
   if (isOnboarding) {
-    return <OnboardingGuard>{children}</OnboardingGuard>;
+    return (
+      <OnboardingGuard>
+        <div className="dashboard-shell min-h-screen bg-surface-0 text-ink-0">{children}</div>
+      </OnboardingGuard>
+    );
   }
 
   return (
@@ -89,17 +77,14 @@ export default function DashboardShell({ children }) {
         <SidebarProvider className="dashboard-shell">
           <AppSidebar />
           <SidebarInset className="min-w-0 overflow-x-clip">
-            <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b border-[var(--landing-line)] bg-[var(--landing-surface)] px-3 sm:h-16 sm:px-6">
-              {/* Desktop toggles from the sidebar header, like Teal. Phones need one here. */}
-              <SidebarTrigger className="-ms-1 shrink-0 rounded-md hover:bg-[var(--landing-primary-soft)] md:hidden" />
-              <Separator orientation="vertical" className="me-1 h-4 shrink-0 bg-[var(--landing-line)] md:hidden" />
-              <div className="min-w-0 flex-1 overflow-hidden">
-                <DashboardBreadcrumb />
-              </div>
-              {/* Page actions portal in here from DashboardPageHeader. */}
+            <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-surface-0 px-2 sm:px-4">
+              <SidebarTrigger className="shrink-0" />
+              <span className="h-5 w-px shrink-0 bg-line" aria-hidden />
+              <DashboardBreadcrumb />
+              <ThemeToggle size="sm" chrome="dashboard" />
               <div id={TOPBAR_ACTIONS_ID} className="hidden shrink-0 items-center gap-2 sm:flex" />
             </header>
-            <main className="min-w-0 flex-1 overflow-x-clip bg-[var(--landing-surface)]">
+            <main className="min-w-0 flex-1 overflow-x-clip bg-surface-0">
               {/* Lets pages use the smaller m.* components from motion/react-m. */}
               <LazyMotion features={domAnimation}>{children}</LazyMotion>
             </main>

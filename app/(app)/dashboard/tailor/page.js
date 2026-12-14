@@ -165,8 +165,8 @@ function StepRail({ current }) {
               className={cn(
                 "flex size-7 shrink-0 items-center justify-center rounded-full font-outfit text-xs font-semibold tabular-nums",
                 state === "done" && "bg-[var(--landing-success-soft)] text-[var(--landing-success)]",
-                state === "current" && "bg-[var(--landing-ink)] text-white",
-                state === "next" && "border border-[var(--landing-line)] text-muted-foreground",
+                state === "current" && "bg-ink-0 text-surface-0",
+                state === "next" && "border border-line text-muted-foreground",
               )}
             >
               {state === "done" ? <CheckIcon size={14} aria-hidden="true" /> : number}
@@ -181,7 +181,7 @@ function StepRail({ current }) {
               {t(`${step}.title`)}
             </span>
             {number < STEPS.length && (
-              <span aria-hidden="true" className="h-px min-w-4 flex-1 bg-[var(--landing-line)]" />
+              <span aria-hidden="true" className="h-px min-w-4 flex-1 bg-line" />
             )}
           </li>
         );
@@ -1095,16 +1095,16 @@ function Tailor() {
                 <ClockCounterClockwiseIcon size={16} aria-hidden="true" />
                 {t("form.recentTitle")}
               </h3>
-              <ul className="dashboard-card divide-y divide-[var(--landing-line)] overflow-hidden rounded-lg">
+              <ul className="dashboard-card divide-y divide-line overflow-hidden rounded-plate">
                 {recentUrls.map((item) => (
                   <li key={item.url}>
                     <button
                       type="button"
                       onClick={() => setUrl(item.url)}
                       title={item.url}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-[var(--landing-paper-soft)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--landing-ink)]"
+                      className="flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink-0"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] text-foreground">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
                         <BriefcaseIcon size={16} aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -1124,9 +1124,9 @@ function Tailor() {
       ) : (
         /* Rides along while you scroll so the job, its grade and the primary
            action stay in view under a long requirements list. */
-        <div className="sticky top-14 z-10 -mx-3 border-b border-[var(--landing-line)] bg-[var(--landing-bg)]/95 px-3 py-2 backdrop-blur-md sm:top-16 sm:-mx-6 sm:px-6">
+        <div className="sticky top-14 z-10 -mx-3 border-b border-line bg-surface-0/95 px-3 py-2 backdrop-blur-md sm:top-16 sm:-mx-6 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] text-foreground sm:flex">
+            <span className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground sm:flex">
               <BriefcaseIcon size={20} aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
@@ -1196,7 +1196,7 @@ function Tailor() {
           {tailorResult && (
             <DashboardPanel pad={false}>
               <div className="dashboard-row-pad flex items-center gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] text-foreground">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
                   <ListChecksIcon size={20} aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -1311,14 +1311,14 @@ function Tailor() {
             const keywords = tailorResult.keywordsInjected?.length ?? 0;
             if (!gained && !keywords) return null;
             return (
-              <div className={cn("flex flex-col gap-1 rounded-xl", gained && "peak-glow")}>
+              <div className={cn("flex flex-col gap-1 rounded-plate", gained && "peak-glow")}>
                 {gained && (
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="text-xs font-medium text-muted-foreground">{t("result.peakLabel")}</span>
                     <span className="sr-only">
                       {t.rich("result.peakScore", { preScore: preAtsScore.score, score: () => atsScore.score })}
                     </span>
-                    <span aria-hidden="true" className="flex items-baseline gap-2 text-2xl font-bold text-[var(--landing-ink)]">
+                    <span aria-hidden="true" className="flex items-baseline gap-2 text-2xl font-bold text-ink-0">
                       <span className="text-muted-foreground">{preAtsScore.score}</span>
                       <ArrowRightIcon size={18} className="self-center text-muted-foreground rtl:-scale-x-100" />
                       <AnimatedNumber from={preAtsScore.score} value={atsScore.score} className="text-[var(--landing-success)]" />
@@ -1330,7 +1330,7 @@ function Tailor() {
                 )}
                 {keywords > 0 && (
                   <Rise delay={gained ? 0.35 : 0}>
-                    <p className="flex items-center gap-2 text-sm font-medium text-[var(--landing-ink)]">
+                    <p className="flex items-center gap-2 text-sm font-medium text-ink-0">
                       <CheckCircleIcon size={20} weight="fill" className="text-[var(--landing-success)]" aria-hidden="true" />
                       {t("result.peakKeywords", { count: keywords })}
                     </p>
@@ -1442,8 +1442,8 @@ function Tailor() {
                     mobileTab === "edit" && "hidden lg:block",
                   )}
                 >
-                  <aside className="dashboard-card overflow-hidden rounded-lg lg:sticky lg:top-32">
-                    <div className="flex items-center justify-between gap-3 border-b border-[var(--landing-line)] px-3 py-3">
+                  <aside className="dashboard-card overflow-hidden rounded-plate lg:sticky lg:top-32">
+                    <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-3">
                       <div className="w-48 min-w-0 shrink-0 sm:w-56">
                         <TemplatePicker
                           value={selectedTemplate}
@@ -1475,7 +1475,7 @@ function Tailor() {
                       </PreviewUnlockGate>
                     </div>
                     {tailorResult.keywordsInjected?.length > 0 && (
-                      <div className="border-t border-[var(--landing-line)] px-4 py-3">
+                      <div className="border-t border-line px-4 py-3">
                         <p className="text-xs font-medium text-muted-foreground">
                           {t("result.keywordsAdded")}
                         </p>

@@ -107,7 +107,7 @@ function ContactsEditor({ contacts, pending, onChange }) {
     <div className="flex flex-col gap-2">
       {contacts.map((contact, i) => (
         <div key={contact._id ?? `${contact.name}-${i}`} className="group flex items-center gap-3 text-sm">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--landing-primary-soft)] font-outfit text-xs font-semibold text-foreground">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-surface-2 font-outfit text-xs font-semibold text-foreground">
             {contact.name.slice(0, 2).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
@@ -131,7 +131,7 @@ function ContactsEditor({ contacts, pending, onChange }) {
             )}
           </div>
           {contact.kind && (
-            <span className="inline-flex h-6 items-center rounded-full border border-[var(--landing-line)] px-2 text-xs font-medium text-muted-foreground">
+            <span className="inline-flex h-6 items-center rounded-full border border-line px-2 text-xs font-medium text-muted-foreground">
               {contact.kind}
             </span>
           )}
@@ -139,7 +139,7 @@ function ContactsEditor({ contacts, pending, onChange }) {
             type="button"
             aria-label={t("removeContact", { name: contact.name })}
             disabled={pending}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40"
+            className="flex h-7 w-7 items-center justify-center rounded-control text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40"
             onClick={() => onChange(contacts.filter((_, j) => j !== i))}
           >
             <XIcon size={14} aria-hidden="true" />
@@ -147,7 +147,7 @@ function ContactsEditor({ contacts, pending, onChange }) {
         </div>
       ))}
       {adding ? (
-        <div className="flex flex-col gap-2 rounded-md border border-[var(--landing-line)] p-3">
+        <div className="flex flex-col gap-2 rounded-control border border-line p-3">
           <Input
             value={draft.name}
             placeholder={t("name")}
@@ -281,7 +281,7 @@ function ApplicationTimeline({ application, pending, onAddNote, onUpdateEntry, o
             return (
               <div
                 key={entry._id}
-                className="group relative rounded-md border border-[var(--landing-line)] bg-[var(--landing-surface)] p-3 text-sm"
+                className="group relative rounded-control border border-line bg-[var(--landing-surface)] p-3 text-sm"
               >
                 <span
                   className={cn(
@@ -312,7 +312,7 @@ function ApplicationTimeline({ application, pending, onAddNote, onUpdateEntry, o
                   <div className="flex shrink-0 items-center gap-1">
                     <button
                       type="button"
-                      className="inline-flex h-control-sm items-center rounded-md border border-[var(--landing-line)] px-2 text-xs tabular-nums text-muted-foreground transition-colors hover:bg-[var(--landing-paper-soft)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                      className="inline-flex h-control-sm items-center rounded-control border border-line px-2 text-xs tabular-nums text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
                       onClick={() => {
                         setEditingDate(entry);
                         setDateDraft(dateInputValue(entry.date));
@@ -325,7 +325,7 @@ function ApplicationTimeline({ application, pending, onAddNote, onUpdateEntry, o
                         type="button"
                         aria-label={t("deleteEntry")}
                         disabled={pending}
-                        className="flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40"
+                        className="flex h-7 w-7 items-center justify-center rounded-control text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40"
                         onClick={() => onDeleteEntry(entry._id)}
                       >
                         <TrashIcon size={14} aria-hidden="true" />
@@ -519,7 +519,7 @@ export function ApplicationDetailSheet({ application, onOpenChange, onEdit }) {
                 href={`/dashboard/tailored/${current.tailoredCVId}`}
                 className="dashboard-list-row group flex items-center gap-3 px-3 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--landing-accent-soft)] font-outfit text-xs font-semibold text-[var(--landing-accent-dark)]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-[var(--landing-accent-soft)] font-outfit text-xs font-semibold text-[var(--landing-accent-dark)]">
                   CV
                 </span>
                 <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
@@ -549,7 +549,7 @@ export function ApplicationDetailSheet({ application, onOpenChange, onEdit }) {
 
           {current.followUpDate && (
             <Section title={t("followUp")}>
-              <div className="rounded-md border border-[var(--landing-accent-line)] bg-[var(--landing-accent-soft)] p-3 text-sm text-foreground">
+              <div className="rounded-control border border-[var(--landing-accent-line)] bg-[var(--landing-accent-soft)] p-3 text-sm text-foreground">
                 <span className="font-medium tabular-nums">{formatDate(current.followUpDate, locale, t("notSet"))}</span>
                 {current.followUpNote ? `: ${current.followUpNote}` : ""}
               </div>
@@ -573,12 +573,12 @@ export function ApplicationDetailSheet({ application, onOpenChange, onEdit }) {
           />
         </div>
 
-        <div className="flex items-center gap-1 border-t border-[var(--landing-line)] p-4">
+        <div className="flex items-center gap-1 border-t border-line p-4">
           {current.status !== "rejected" && (
             <Button
               size="sm"
               variant="ghost"
-              className="h-control hover:bg-[var(--landing-paper-soft)]"
+              className="h-control hover:bg-surface-2"
               disabled={update.isPending}
               onClick={() => save({ status: "rejected" })}
             >
@@ -589,7 +589,7 @@ export function ApplicationDetailSheet({ application, onOpenChange, onEdit }) {
           <Button
             size="sm"
             variant="ghost"
-            className="h-control hover:bg-[var(--landing-paper-soft)]"
+            className="h-control hover:bg-surface-2"
             onClick={() => save({ archived: !current.archived })}
           >
             {current.archived ? t("unarchive") : t("archive")}

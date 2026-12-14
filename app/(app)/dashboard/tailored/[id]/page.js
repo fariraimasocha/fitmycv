@@ -94,13 +94,13 @@ function DetailSkeleton() {
   return (
     <DashboardPageShell>
       <div className="tool-skeleton h-4 w-1/2 max-w-xs rounded-sm" aria-busy="true" />
-      <div className="tool-skeleton h-16 w-full rounded-lg" />
-      <div className="border-b border-[var(--landing-line)] pb-3">
-        <div className="tool-skeleton h-control w-80 max-w-full rounded-md" />
+      <div className="tool-skeleton h-16 w-full rounded-plate" />
+      <div className="border-b border-line pb-3">
+        <div className="tool-skeleton h-control w-80 max-w-full rounded-control" />
       </div>
       <div className="grid items-start gap-4 lg:grid-cols-12">
-        <div className="tool-skeleton h-96 rounded-lg lg:col-span-7" />
-        <div className="tool-skeleton h-96 rounded-lg lg:col-span-5" />
+        <div className="tool-skeleton h-96 rounded-plate lg:col-span-7" />
+        <div className="tool-skeleton h-96 rounded-plate lg:col-span-5" />
       </div>
     </DashboardPageShell>
   );
@@ -422,7 +422,7 @@ function TailoredCVDetail() {
       {unlocking && (
         <p
           role="status"
-          className="flex items-center gap-2 rounded-md border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-4 py-3 text-sm font-medium text-[var(--landing-ink)]"
+          className="flex items-center gap-2 rounded-control border border-line bg-surface-2 px-4 py-3 text-sm font-medium text-ink-0"
         >
           <CircleNotchIcon size={16} className="shrink-0 animate-spin" aria-hidden="true" />
           {unlockSlow ? t("unlock.slow") : t("unlock.pending")}
@@ -450,7 +450,7 @@ function TailoredCVDetail() {
       />
 
       <Rise delay={0.1} className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3 border-b border-[var(--landing-line)] pb-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-line pb-3 sm:flex-row sm:items-center sm:justify-between">
           <DashboardTabBar
             tabs={documentTabs}
             activeTab={activeTab}
@@ -497,8 +497,8 @@ function TailoredCVDetail() {
                 mobileTab === "edit" && "hidden lg:block",
               )}
             >
-              <aside className="dashboard-card overflow-hidden rounded-lg lg:sticky lg:top-20">
-                <div className="flex items-center justify-between gap-3 border-b border-[var(--landing-line)] px-4 py-3">
+              <aside className="dashboard-card overflow-hidden rounded-plate lg:sticky lg:top-20">
+                <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
                   <div className="w-48 min-w-0 shrink-0 sm:w-56">
                     <TemplatePicker
                       value={selectedTemplate}

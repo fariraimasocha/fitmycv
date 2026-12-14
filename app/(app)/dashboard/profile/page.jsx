@@ -51,7 +51,7 @@ function PlanBadge({ isPremium, status }) {
   const t = useTranslations("dashboard.profile");
   if (!isPremium) {
     return (
-      <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[var(--landing-paper-soft)] px-3 text-xs font-medium text-muted-foreground">
+      <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-surface-2 px-3 text-xs font-medium text-muted-foreground">
         {t("planFree")}
       </span>
     );
@@ -84,7 +84,7 @@ function SettingsGroup({ title, description, aside, children }) {
         </div>
         {aside}
       </div>
-      <div className="divide-y divide-[var(--landing-line)]">{children}</div>
+      <div className="divide-y divide-line">{children}</div>
     </section>
   );
 }
@@ -189,13 +189,13 @@ export default function ProfilePage() {
     <DashboardPageShell>
       <DashboardPageHeader title={t("title")} description={t("description")} />
 
-      <DashboardPanel pad={false} delay={0.05} bodyClassName="divide-y divide-[var(--landing-line)]">
+      <DashboardPanel pad={false} delay={0.05} bodyClassName="divide-y divide-line">
         <SettingsGroup title={t("account")} description={t("accountDescription")}>
           <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
-              <Avatar className="size-12 ring-1 ring-[var(--landing-line)]">
+              <Avatar className="size-12 ring-1 ring-line">
                 <AvatarImage src={user.image} alt="" />
-                <AvatarFallback className="bg-[var(--landing-primary-soft)] font-outfit text-base font-semibold text-foreground">
+                <AvatarFallback className="bg-surface-2 font-outfit text-base font-semibold text-foreground">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -208,7 +208,7 @@ export default function ProfilePage() {
                 </p>
               </div>
             </div>
-            <span className="inline-flex h-6 w-fit shrink-0 items-center gap-2 rounded-full border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-3 text-xs font-medium text-foreground">
+            <span className="inline-flex h-6 w-fit shrink-0 items-center gap-2 rounded-full border border-line bg-surface-2 px-3 text-xs font-medium text-foreground">
               <GoogleLogoIcon size={14} aria-hidden="true" />
               {t("signedInWithGoogle")}
             </span>
@@ -220,7 +220,7 @@ export default function ProfilePage() {
           description={isPremium ? t("planDescriptionPro") : t("planDescriptionFree")}
           aside={<PlanBadge isPremium={isPremium} status={subscriptionStatus} />}
         >
-          <dl className="divide-y divide-[var(--landing-line)]">
+          <dl className="divide-y divide-line">
             {isPremium && (
               <SettingsRow label={t("status")}>
                 <span className="font-medium capitalize text-[var(--landing-success)]">
@@ -316,7 +316,7 @@ export default function ProfilePage() {
           if (!open) setDeleteConfirm("");
         }}
       >
-        <DialogContent className="rounded-lg border-[var(--landing-line)] bg-card sm:max-w-md">
+        <DialogContent className="rounded-plate border-line bg-card sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-destructive">
               <TrashIcon size={20} aria-hidden="true" />
@@ -331,7 +331,7 @@ export default function ProfilePage() {
           </DialogHeader>
 
           <div className="space-y-4 py-2">
-            <div className="rounded-md border border-destructive/20 bg-destructive/5 p-3">
+            <div className="rounded-control border border-destructive/20 bg-destructive/5 p-3">
               <p className="text-sm font-medium text-destructive">{t("cannotUndo")}</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {t("dialogWarning")}
@@ -374,7 +374,7 @@ export default function ProfilePage() {
               variant="destructive"
               onClick={handleDeleteAccount}
               disabled={!isDeleteConfirmed || deleting}
-              className="h-control w-full rounded-md px-4 font-outfit text-sm font-medium sm:w-auto"
+              className="h-control w-full rounded-control px-4 font-outfit text-sm font-medium sm:w-auto"
             >
               {deleting ? t("deleting") : t("deleteAccount")}
             </Button>

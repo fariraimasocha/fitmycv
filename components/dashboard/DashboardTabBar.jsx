@@ -47,10 +47,10 @@ export function DashboardTabBar({ tabs, activeTab, onTabChange, className, ariaL
           className="pointer-events-none absolute inset-y-0 left-0"
           style={{ width: pill.track }}
         >
-          <Liquid fill="var(--landing-primary-soft)" className="h-full">
+          <Liquid fill="var(--surface-2)" className="h-full">
             <Liquid.Item effect="move">
               <div
-                className="absolute inset-y-0 left-0 rounded-md transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
+                className="absolute inset-y-0 left-0 rounded-control transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
                 style={{ width: pill.width, transform: `translateX(${pill.left}px)` }}
               />
             </Liquid.Item>

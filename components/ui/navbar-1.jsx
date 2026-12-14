@@ -6,6 +6,7 @@ import PublicNavGroups from "@/components/landing/PublicNavGroups";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import LanguagePicker from "@/components/LanguagePicker";
+import ThemeToggle from "@/components/ThemeToggle";
 import AuthLink from "@/components/landing/AuthLink";
 import { useSession, signOut } from "next-auth/react";
 import BrandLogo from "@/components/BrandLogo";
@@ -58,6 +59,7 @@ const Navbar1 = () => {
         </nav>
 
         <div className="public-nav-actions hidden items-center gap-3 xl:flex">
+          <ThemeToggle />
           <LanguagePicker menuClassName="landing-dark" />
           {session ? (
             <DropdownMenu>
@@ -144,6 +146,7 @@ const Navbar1 = () => {
             </Link>
             <PublicNavGroups mobile onNavigate={() => setIsOpen(false)} />
             <Link href="/pricing" onClick={() => setIsOpen(false)} aria-current={pathname === "/pricing" ? "page" : undefined} className="public-nav-link">{t("pricing")}</Link>
+            <ThemeToggle labeled className="self-start" />
             <LanguagePicker align="start" className="self-start" menuClassName="landing-dark" />
             {session ? (
               <Link href="/dashboard" className="landing-primary-btn landing-primary-btn-sm w-full" onClick={() => setIsOpen(false)}>

@@ -28,6 +28,7 @@ import JsonLd from "@/components/JsonLd";
 import ChatwootWidget from "@/components/ChatwootWidget";
 import { organizationSchema, websiteSchema } from "@/lib/structured-data";
 import { WebviewGateProvider } from "@/components/landing/WebviewGateProvider";
+import { THEME_BOOT } from "@/lib/theme";
 
 // The marketing and dashboard shells use Bricolage in place of DM Sans and
 // Outfit, so these three load only when a page uses them. Their preloads
@@ -146,10 +147,15 @@ const cvFontVariables = [
 // dashboard should not render a spinner while it waits for /api/auth/session.
 export default function RootShell({ locale, messages, session, children }) {
   return (
-    <html lang={locale} dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}>
+    <html
+      lang={locale}
+      dir={RTL_LOCALES.includes(locale) ? "rtl" : "ltr"}
+      suppressHydrationWarning
+    >
       <body
         className={`${dmSans.variable} ${outfit.variable} ${geistMono.variable} ${instrumentSerif.variable} ${bricolage.variable} ${cvFontVariables} antialiased`}
       >
+        <Script id="theme-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
         <NextIntlClientProvider messages={pickMessages(messages, PUBLIC_MESSAGES)}>

@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 // label. Use a row of them for the "start something" choices on a page, not
 // for content. Tones map to existing soft tokens so the palette stays ours.
 const TONES = {
-  neutral: "bg-[var(--landing-primary-soft)] text-[var(--landing-ink)]",
-  accent: "bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]",
-  success: "bg-[var(--landing-success-soft)] text-[var(--landing-success)]",
+  neutral: "bg-surface-2 text-ink-2",
+  accent: "bg-dash-accent/15 text-dash-accent",
+  success: "bg-[var(--dash-success-soft)] text-[var(--dash-success)]",
 };
 
 export function DashboardTile({ href, onClick, icon: Icon, label, description, tone = "neutral", className }) {
@@ -18,12 +18,12 @@ export function DashboardTile({ href, onClick, icon: Icon, label, description, t
       <span className={cn("flex size-12 items-center justify-center rounded-full", TONES[tone] ?? TONES.neutral)}>
         <Icon size={24} aria-hidden="true" />
       </span>
-      <span className="font-outfit text-base font-medium text-[var(--landing-ink)]">{label}</span>
-      {description && <span className="-mt-2 text-xs text-muted-foreground">{description}</span>}
+      <span className="text-app-label font-medium text-ink-0">{label}</span>
+      {description && <span className="-mt-2 text-app-caption text-ink-3">{description}</span>}
     </>
   );
   const cls = cn(
-    "dashboard-card flex min-h-40 flex-col items-center justify-center gap-4 rounded-lg p-4 text-center transition-colors hover:border-[var(--dash-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--landing-ink)]",
+    "dashboard-card flex min-h-40 flex-col items-center justify-center gap-4 rounded-plate p-4 text-center transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-accent/40",
     className,
   );
   if (href) {

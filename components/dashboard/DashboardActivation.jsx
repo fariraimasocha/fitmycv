@@ -34,22 +34,22 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...ENTER, delay }}
       aria-labelledby="activation-title"
-      className={cn("dashboard-card dashboard-card-pad rounded-lg", className)}
+      className={cn("dashboard-card dashboard-card-pad rounded-plate", className)}
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2
           id="activation-title"
-          className="font-outfit text-base font-semibold text-foreground"
+          className="text-app-label font-semibold text-ink-0"
         >
           {t("title")}
         </h2>
-        <span className="text-sm font-medium tabular-nums text-muted-foreground">
+        <span className="text-app-caption font-medium tabular-nums text-ink-3">
           {t("progress", { done: doneCount, total: steps.length })}
         </span>
       </div>
 
       <div
-        className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--landing-paper-strong)]"
+        className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2"
         role="progressbar"
         aria-valuenow={doneCount}
         aria-valuemin={0}
@@ -57,7 +57,7 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
         aria-label={t("progress", { done: doneCount, total: steps.length })}
       >
         <motion.div
-          className="h-full origin-left rounded-full bg-[var(--landing-accent)] rtl:origin-right"
+          className="h-full origin-left rounded-full bg-dash-accent rtl:origin-right"
           style={{ width: `${percent}%` }}
           initial={reduceMotion ? false : { scaleX: 0 }}
           animate={{ scaleX: 1 }}
@@ -65,7 +65,7 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
         />
       </div>
 
-      <ol className="mt-2 flex flex-col divide-y divide-[var(--landing-line)]">
+      <ol className="mt-2 flex flex-col divide-y divide-line">
         {steps.map((step, index) => {
           const isNow = index === nowIndex;
           const Icon = STEP_ICONS[step.key] ?? FileTextIcon;
@@ -81,10 +81,10 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
                   className={cn(
                     "flex size-10 shrink-0 items-center justify-center rounded-full",
                     step.done
-                      ? "bg-[var(--landing-success-soft)] text-[var(--landing-success)]"
+                      ? "bg-[var(--dash-success-soft)] text-[var(--dash-success)]"
                       : isNow
-                        ? "bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]"
-                        : "bg-[var(--landing-primary-soft)] text-[var(--landing-ink-soft)]",
+                        ? "bg-dash-accent/15 text-dash-accent"
+                        : "bg-surface-2 text-ink-3",
                   )}
                 >
                   <Icon size={20} aria-hidden="true" />
@@ -93,12 +93,12 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
                   <p
                     className={cn(
                       "text-sm font-semibold",
-                      step.done ? "text-muted-foreground" : "text-foreground",
+                      step.done ? "text-ink-3" : "text-ink-0",
                     )}
                   >
                     {t(`steps.${step.key}.title`)}
                   </p>
-                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-1 text-app-body leading-6 text-ink-2">
                     {t(`steps.${step.key}.description`)}
                   </p>
                 </div>
@@ -106,7 +106,7 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
 
               <div className="ps-13 sm:ps-0">
                 {step.done ? (
-                  <span className="inline-flex h-control-sm items-center gap-2 rounded-full bg-[var(--landing-success-soft)] px-3 text-sm font-medium text-[var(--landing-success)]">
+                  <span className="inline-flex h-control-sm items-center gap-2 rounded-full bg-[var(--dash-success-soft)] px-3 text-app-caption font-medium text-[var(--dash-success)]">
                     {t("done")}
                     <CheckIcon size={14} aria-hidden="true" />
                   </span>

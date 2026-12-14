@@ -46,7 +46,7 @@ function ToolbarButton({ label, children, ...props }) {
           size="icon-sm"
           variant="ghost"
           aria-label={label}
-          className="size-8 rounded-md text-muted-foreground hover:bg-[var(--landing-paper-soft)] hover:text-foreground"
+          className="size-8 rounded-control text-muted-foreground hover:bg-surface-2 hover:text-foreground"
           {...props}
         >
           {children}
@@ -115,8 +115,8 @@ export function ResumePane({ draft, template, style }) {
 
   return (
     <section aria-label={t("draftCv")} className="flex h-full min-h-0 flex-col bg-[var(--landing-paper-strong)]">
-      <div className="flex h-16 shrink-0 items-center gap-2 border-b border-[var(--landing-line)] bg-[var(--landing-surface)] px-3 sm:px-4">
-        <div className="flex h-control items-center rounded-md border border-[var(--landing-line)] bg-[var(--landing-surface)] px-1">
+      <div className="flex h-16 shrink-0 items-center gap-2 border-b border-line bg-[var(--landing-surface)] px-3 sm:px-4">
+        <div className="flex h-control items-center rounded-control border border-line bg-[var(--landing-surface)] px-1">
           <ToolbarButton
             label={t("zoomOut")}
             disabled={!draft || zoom <= MIN_ZOOM}
@@ -131,7 +131,7 @@ export function ResumePane({ draft, template, style }) {
                 disabled={!draft}
                 onClick={() => setUserZoom(null)}
                 aria-label={t("zoomFit", { percent: zoomPercent })}
-                className="h-8 min-w-12 rounded-md px-1 text-xs font-medium text-muted-foreground tabular-nums transition-colors hover:bg-[var(--landing-paper-soft)] hover:text-foreground disabled:opacity-50"
+                className="h-8 min-w-12 rounded-control px-1 text-xs font-medium text-muted-foreground tabular-nums transition-colors hover:bg-surface-2 hover:text-foreground disabled:opacity-50"
               >
                 {zoomPercent}%
               </button>
@@ -183,7 +183,7 @@ export function ResumePane({ draft, template, style }) {
               onUnlock={() => setShowUpgradeModal(true)}
             >
               <div
-                className="mx-auto w-fit border border-[var(--landing-line)] bg-white"
+                className="mx-auto w-fit border border-line bg-white"
                 style={{ zoom }}
               >
                 <div style={{ width: PAGE_WIDTH, minHeight: PAGE_HEIGHT }}>
@@ -195,7 +195,7 @@ export function ResumePane({ draft, template, style }) {
         ) : (
           <div className="flex h-full items-center justify-center p-6">
             <div className="flex max-w-xs flex-col items-center text-center">
-              <span className="flex size-12 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] text-foreground">
+              <span className="flex size-12 items-center justify-center rounded-full bg-surface-2 text-foreground">
                 <FileDashedIcon size={20} aria-hidden="true" />
               </span>
               <p className="mt-4 font-outfit text-base font-semibold tracking-[-0.01em] text-foreground">

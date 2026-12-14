@@ -12,5 +12,7 @@
   "signUp": "Cadastrar",
   "openMenu": "Abrir menu",
   "closeMenu": "Fechar menu",
-  "language": "Mudar idioma"
+  "language": "Mudar idioma",
+  "darkMode": "Mudar para modo escuro",
+  "lightMode": "Mudar para modo claro"
 }

@@ -27,8 +27,10 @@
   },
   "sidebar": {
     "groups": {
+      "overview": "Visão geral",
       "cv": "Ferramentas de CV",
-      "jobs": "Busca de emprego"
+      "jobs": "Busca de emprego",
+      "more": "Mais"
     },
     "items": {
       "home": "Início",
@@ -45,6 +47,11 @@
       "preferences": "Preferências",
       "tools": "Todas as ferramentas"
     },
+    "plan": "Plano",
+    "account": "Conta",
+    "myAccount": "Minha conta",
+    "signingOut": "Saindo…",
+    "logoutFailed": "Não foi possível sair. Tente de novo.",
     "upgrade": "Assine o Pro",
     "profile": "Perfil",
     "logout": "Sair",

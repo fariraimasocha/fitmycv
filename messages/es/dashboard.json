@@ -27,8 +27,10 @@
   },
   "sidebar": {
     "groups": {
+      "overview": "Resumen",
       "cv": "Herramientas de CV",
-      "jobs": "Búsqueda de empleo"
+      "jobs": "Búsqueda de empleo",
+      "more": "Más"
     },
     "items": {
       "home": "Inicio",
@@ -45,6 +47,11 @@
       "preferences": "Preferencias",
       "tools": "Todas las herramientas"
     },
+    "plan": "Plan",
+    "account": "Cuenta",
+    "myAccount": "Mi cuenta",
+    "signingOut": "Cerrando sesión…",
+    "logoutFailed": "No se pudo cerrar sesión. Inténtalo de nuevo.",
     "upgrade": "Pásate a Pro",
     "profile": "Perfil",
     "logout": "Cerrar sesión",

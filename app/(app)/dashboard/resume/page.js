@@ -121,10 +121,10 @@ function UploadPanel({ onParsed, replacing }) {
         <h2 className="font-outfit text-base font-semibold text-foreground">
           {t("title")}
         </h2>
-        <ol className="mt-2 flex flex-col divide-y divide-[var(--landing-line)]">
+        <ol className="mt-2 flex flex-col divide-y divide-line">
           {UPLOAD_STEPS.map((step) => (
             <li key={step.key} className="flex gap-3 py-4 last:pb-0">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] text-foreground">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
                 <step.icon size={20} aria-hidden="true" />
               </span>
               <div>
@@ -139,7 +139,7 @@ function UploadPanel({ onParsed, replacing }) {
           ))}
         </ol>
         {replacing && (
-          <p className="mt-4 rounded-md border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-3 py-3 text-xs leading-5 text-[var(--landing-ink-soft)]">
+          <p className="mt-4 rounded-control border border-line bg-surface-2 px-3 py-3 text-xs leading-5 text-ink-2">
             {t("replacingNote")}
           </p>
         )}
@@ -510,8 +510,8 @@ function MyResumePageInner() {
             mobileTab === "edit" && "hidden lg:block",
           )}
         >
-          <aside className="dashboard-card overflow-hidden rounded-lg lg:sticky lg:top-20">
-            <div className="flex items-center justify-between gap-3 border-b border-[var(--landing-line)] px-3 py-3">
+          <aside className="dashboard-card overflow-hidden rounded-plate lg:sticky lg:top-20">
+            <div className="flex items-center justify-between gap-3 border-b border-line px-3 py-3">
               <div className="w-48 min-w-0 shrink-0 sm:w-56">
                 <TemplatePicker
                   value={selectedTemplate}

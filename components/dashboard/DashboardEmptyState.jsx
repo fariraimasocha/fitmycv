@@ -70,7 +70,7 @@ export function DashboardEmptyState({
     >
       <div
         className={cn(
-          "dashboard-card rounded-lg",
+          "dashboard-card rounded-plate",
           compact ? "px-4 py-8" : "px-6 py-8 sm:py-8",
         )}
       >
@@ -78,19 +78,19 @@ export function DashboardEmptyState({
           {Figure ? (
             <Figure
               aria-hidden="true"
-              className="w-full max-w-48 [--hairline-plate:var(--landing-surface)]"
+              className="w-full max-w-48 [--hairline-plate:var(--surface-1)]"
             />
           ) : Icon && (
-            <span className="landing-inset-edge flex h-12 w-12 items-center justify-center rounded-md bg-[var(--landing-primary-soft)] text-foreground">
+            <span className="flex size-12 items-center justify-center rounded-control bg-surface-2 text-dash-accent">
               <Icon size={20} aria-hidden="true" />
             </span>
           )}
           <div className="flex flex-col gap-1">
-            <h3 className="font-outfit text-base font-semibold tracking-[-0.01em] text-foreground">
+            <h3 className="text-app-label font-semibold tracking-[-0.01em] text-ink-0">
               {title}
             </h3>
             {description && (
-              <p className="text-sm leading-6 text-muted-foreground">{description}</p>
+              <p className="text-app-body leading-6 text-ink-2">{description}</p>
             )}
           </div>
           {(primary || secondary) && (

@@ -48,7 +48,7 @@ import { normalizeTemplateStyle } from "@/utils/cv-templates/style";
 
 // Every control in the header bar is one control tall so the row reads as one line.
 const HEADER_ICON_BTN =
-  "size-control shrink-0 rounded-md text-[var(--landing-ink-soft)] hover:bg-[var(--landing-primary-soft)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40";
+  "size-control shrink-0 rounded-control text-ink-2 hover:bg-surface-2 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40";
 
 const DECISION_TOAST = {
   apply: "decisionApply",
@@ -196,8 +196,8 @@ export default function AgentThreadPage() {
   };
 
   return (
-    <div className="flex h-[calc(100dvh-3.5rem)] min-w-0 flex-col overflow-hidden bg-[var(--landing-bg)] sm:h-[calc(100dvh-4rem)]">
-      <header className="shrink-0 border-b border-[var(--landing-line)] bg-[var(--landing-surface)]">
+    <div className="flex h-[calc(100dvh-3.5rem)] min-w-0 flex-col overflow-hidden bg-surface-0 sm:h-[calc(100dvh-4rem)]">
+      <header className="shrink-0 border-b border-line bg-surface-1">
         <div className="flex h-16 items-center gap-2 px-3 sm:px-4">
           <button
             type="button"
@@ -219,7 +219,7 @@ export default function AgentThreadPage() {
               </span>
             </p>
           </div>
-          <label className="hidden h-control shrink-0 cursor-pointer items-center gap-2 rounded-md border border-[var(--landing-line)] bg-[var(--landing-surface)] px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:flex">
+          <label className="hidden h-control shrink-0 cursor-pointer items-center gap-2 rounded-control border border-line bg-surface-1 px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:flex">
             <Switch
               checked={thread.reviewEdits}
               disabled={review.isPending}
@@ -274,7 +274,7 @@ export default function AgentThreadPage() {
       <div className="grid min-h-0 flex-1 grid-rows-1 lg:grid-cols-[minmax(20rem,2fr)_3fr] xl:grid-cols-[30rem_1fr]">
         <div
           className={cn(
-            "min-h-0 min-w-0 lg:block lg:border-e lg:border-[var(--landing-line)]",
+            "min-h-0 min-w-0 lg:block lg:border-e lg:border-line",
             pane !== "chat" && "hidden"
           )}
         >
@@ -294,12 +294,12 @@ export default function AgentThreadPage() {
       </div>
 
       <Sheet open={threadsOpen} onOpenChange={setThreadsOpen}>
-        <SheetContent side="left" className="w-80 max-w-[85vw] gap-0 bg-[var(--landing-surface)] p-0">
-          <SheetHeader className="border-b border-[var(--landing-line)] p-4">
+        <SheetContent side="left" className="w-80 max-w-[85vw] gap-0 bg-surface-1 p-0">
+          <SheetHeader className="border-b border-line p-4">
             <SheetTitle className="font-outfit">{t("threads")}</SheetTitle>
             <SheetDescription>{t("threadsDescription")}</SheetDescription>
           </SheetHeader>
-          <div className="border-b border-[var(--landing-line)] p-3">
+          <div className="border-b border-line p-3">
             <Link
               href="/dashboard/agent"
               onClick={() => setThreadsOpen(false)}

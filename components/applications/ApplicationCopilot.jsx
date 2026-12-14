@@ -62,12 +62,12 @@ function FitRing({ score }) {
 
 function ActionRow({ icon, title, description, disabled, pending, onClick, href }) {
   const className = cn(
-    "group/row flex w-full items-center gap-3 rounded-md p-2 text-start transition-colors hover:bg-[var(--landing-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+    "group/row flex w-full items-center gap-3 rounded-control p-2 text-start transition-colors hover:bg-[var(--landing-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
     (disabled || pending) && "pointer-events-none opacity-45"
   );
   const body = (
     <>
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]">
         {pending ? <SpinnerGapIcon size={16} className="animate-spin" aria-hidden="true" /> : icon}
       </span>
       <span className="min-w-0 flex-1">
@@ -125,7 +125,7 @@ export function ApplicationCopilot({ application }) {
   };
 
   return (
-    <section className="overflow-hidden rounded-lg border border-[var(--landing-accent-line)]/50 bg-[var(--landing-accent-soft)]/40">
+    <section className="overflow-hidden rounded-plate border border-[var(--landing-accent-line)]/50 bg-[var(--landing-accent-soft)]/40">
       <header className="flex items-center gap-2 px-4 pt-3">
         <span className="flex h-5 w-5 items-center justify-center rounded-sm bg-[var(--landing-accent)] text-white">
           <SparkleIcon weight="fill" size={12} aria-hidden="true" />
@@ -135,7 +135,7 @@ export function ApplicationCopilot({ application }) {
 
       <div className="px-4 py-3">
         {!canScore ? (
-          <p className="rounded-md bg-[var(--landing-paper-soft)] p-3 text-xs leading-5 text-muted-foreground">
+          <p className="rounded-control bg-surface-2 p-3 text-xs leading-5 text-muted-foreground">
             {t("cannotScore")}
           </p>
         ) : score == null ? (
@@ -143,9 +143,9 @@ export function ApplicationCopilot({ application }) {
             type="button"
             disabled={run.isPending}
             onClick={() => run.mutate("match")}
-            className="flex w-full items-center gap-3 rounded-md border border-dashed border-[var(--landing-accent-line)] p-3 text-start transition-colors hover:bg-[var(--landing-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
+            className="flex w-full items-center gap-3 rounded-control border border-dashed border-[var(--landing-accent-line)] p-3 text-start transition-colors hover:bg-[var(--landing-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]">
               {pendingKind === "match" ? (
                 <SpinnerGapIcon size={20} className="animate-spin" aria-hidden="true" />
               ) : (
@@ -174,7 +174,7 @@ export function ApplicationCopilot({ application }) {
                   type="button"
                   disabled={run.isPending}
                   onClick={() => run.mutate("match")}
-                  className="flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-[var(--landing-accent-soft)] hover:text-foreground disabled:opacity-50"
+                  className="flex h-6 w-6 items-center justify-center rounded-control text-muted-foreground transition-colors hover:bg-[var(--landing-accent-soft)] hover:text-foreground disabled:opacity-50"
                   title={t("scoreAgain")}
                   aria-label={t("scoreAgain")}
                 >

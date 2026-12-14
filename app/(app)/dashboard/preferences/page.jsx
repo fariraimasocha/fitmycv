@@ -48,7 +48,7 @@ function SettingsGroup({ title, description, aside, children }) {
         </div>
         {aside}
       </div>
-      <div className="divide-y divide-[var(--landing-line)]">{children}</div>
+      <div className="divide-y divide-line">{children}</div>
     </section>
   );
 }
@@ -86,8 +86,8 @@ function ToggleRow({ id, checked, onChange, label, description }) {
 function LoadingPanels() {
   return (
     <div className="flex flex-col gap-4" aria-hidden="true">
-      <div className="tool-skeleton h-96 rounded-lg" />
-      <div className="tool-skeleton h-14 rounded-lg" />
+      <div className="tool-skeleton h-96 rounded-plate" />
+      <div className="tool-skeleton h-14 rounded-plate" />
     </div>
   );
 }
@@ -160,7 +160,7 @@ function PreferencesForm({ prefs }) {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <DashboardPanel pad={false} delay={0.05} bodyClassName="divide-y divide-[var(--landing-line)]">
+      <DashboardPanel pad={false} delay={0.05} bodyClassName="divide-y divide-line">
         <SettingsGroup
           title={t("targetRoles")}
           description={t("targetRolesDescription")}
@@ -205,7 +205,7 @@ function PreferencesForm({ prefs }) {
                   {titles.map((title) => (
                     <li
                       key={title}
-                      className="inline-flex h-8 items-center gap-2 rounded-full border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] ps-3 pe-1 text-sm text-foreground"
+                      className="inline-flex h-8 items-center gap-2 rounded-full border border-line bg-surface-2 ps-3 pe-1 text-sm text-foreground"
                     >
                       <span className="max-w-60 truncate">{title}</span>
                       <button
@@ -229,7 +229,7 @@ function PreferencesForm({ prefs }) {
             <Select value={country} onValueChange={setCountry}>
               <SelectTrigger
                 id="country"
-                className="h-control w-full border-[var(--landing-line)] bg-[var(--landing-surface)] data-[size=default]:h-control sm:max-w-sm"
+                className="h-control w-full border-line bg-surface-1 data-[size=default]:h-control sm:max-w-sm"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -262,7 +262,7 @@ function PreferencesForm({ prefs }) {
         </SettingsGroup>
       </DashboardPanel>
 
-      <div className="sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-lg border border-[var(--landing-line)] bg-[var(--landing-surface)]/95 px-3 py-3 backdrop-blur-md sm:bottom-4 sm:px-4">
+      <div className="sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-plate border border-line bg-surface-1/95 px-3 py-3 backdrop-blur-md sm:bottom-4 sm:px-4">
         <p
           className={cn(
             "flex items-center gap-2 text-xs font-medium",

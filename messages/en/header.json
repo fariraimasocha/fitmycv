@@ -12,5 +12,7 @@
   "signUp": "Sign up",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
-  "language": "Change language"
+  "language": "Change language",
+  "darkMode": "Switch to dark mode",
+  "lightMode": "Switch to light mode"
 }

@@ -31,7 +31,7 @@ export function DashboardPanel({
     >
       <Tag
         className={cn(
-          "dashboard-card flex h-full flex-col overflow-hidden rounded-lg",
+          "dashboard-card flex h-full flex-col overflow-hidden rounded-plate",
           pad && "dashboard-card-pad",
           bodyClassName,
         )}
@@ -68,16 +68,16 @@ export function DashboardPanelHeader({
       {...props}
     >
       <div className="min-w-0">
-        <h2 className="font-outfit text-base font-semibold text-foreground">{title}</h2>
+        <h2 className="text-app-label font-semibold text-ink-0">{title}</h2>
         {description && (
-          <p className="mt-1 text-xs text-muted-foreground">{description}</p>
+          <p className="mt-1 text-app-caption text-ink-3">{description}</p>
         )}
       </div>
       {action}
       {!action && href && (
         <Link
           href={href}
-          className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="inline-flex shrink-0 items-center gap-1 text-app-caption font-medium text-ink-2 transition-colors hover:text-ink-0"
         >
           {linkLabel ?? t("viewAll")}
           <ArrowRightIcon size={12} aria-hidden="true" />
@@ -95,11 +95,11 @@ export function DashboardSectionTitle({ title, description, action, className })
   return (
     <div className={cn("flex items-end justify-between gap-3", className)}>
       <div className="min-w-0">
-        <h2 className="font-outfit text-base font-semibold tracking-[-0.01em] text-foreground">
+        <h2 className="text-app-label font-semibold tracking-[-0.01em] text-ink-0">
           {title}
         </h2>
         {description && (
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+          <p className="mt-1 text-app-body text-ink-2">{description}</p>
         )}
       </div>
       {action}

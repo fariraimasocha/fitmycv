@@ -77,7 +77,7 @@ export function DashboardActivityChart({
         />
       </div>
 
-      <dl className="mt-6 grid grid-cols-3 divide-x divide-dash-line sm:max-w-lg">
+      <dl className="mt-6 grid grid-cols-3 divide-x divide-line sm:max-w-lg">
         {[
           [t("thisWeek"), <AnimatedNumber key="n" value={thisWeek} />],
           [t("vsLastWeek"), delta > 0 ? `+${delta}` : delta],

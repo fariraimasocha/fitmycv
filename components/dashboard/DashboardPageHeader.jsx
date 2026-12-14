@@ -44,10 +44,12 @@ export function DashboardPageHeader({
         className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}
       >
         <div className="min-w-0 flex-1">
-          {meta && <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{meta}</div>}
-          <h1 className="font-outfit text-2xl font-semibold tracking-tight text-foreground">{title}</h1>
+          {meta && <div className="mb-2 flex flex-wrap items-center gap-2 text-app-caption text-ink-3">{meta}</div>}
+          <h1 className="text-[1.625rem] font-medium leading-[1.05] tracking-[-0.025em] text-ink-0 sm:text-app-title">
+            {title}
+          </h1>
           {description && (
-            <div className="mt-1 max-w-2xl text-sm leading-6 text-pretty text-muted-foreground">{description}</div>
+            <div className="mt-2 max-w-2xl text-pretty text-app-body text-ink-2">{description}</div>
           )}
         </div>
         {/* Side by side on phones too, so two buttons take one row, not two. */}
@@ -64,9 +66,9 @@ export function DashboardPageHeader({
         <div className={cn("flex flex-col gap-3", !hasBody && "sm:hidden", className)}>
           {hasBody && (
             <div className="min-w-0">
-              {meta && <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{meta}</div>}
+              {meta && <div className="flex flex-wrap items-center gap-2 text-app-caption text-ink-3">{meta}</div>}
               {description && (
-                <div className={cn("max-w-3xl text-sm leading-6 text-pretty text-muted-foreground", meta && "mt-1")}>
+                <div className={cn("max-w-3xl text-pretty text-app-body text-ink-2", meta && "mt-1")}>
                   {description}
                 </div>
               )}

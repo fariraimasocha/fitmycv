@@ -409,7 +409,7 @@ const PRO_PERKS = [
 function ProBanner() {
   const t = useTranslations("dashboard.home.proBanner");
   return (
-    <div className="flex flex-col gap-4 rounded-lg bg-dash-ink px-4 py-4 text-dash-surface sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-4 rounded-plate bg-dash-ink px-4 py-4 text-dash-surface sm:px-8 lg:flex-row lg:items-center lg:justify-between">
       <p className="font-outfit text-base font-medium">{t("title")}</p>
       <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {PRO_PERKS.map(({ key, icon: Icon }) => (
@@ -421,7 +421,7 @@ function ProBanner() {
       </ul>
       <Link
         href="/dashboard/upgrade"
-        className="inline-flex h-10 shrink-0 items-center justify-center self-start rounded-md bg-dash-surface px-4 text-sm font-medium text-dash-ink transition-colors hover:bg-dash-line lg:self-auto"
+        className="inline-flex h-10 shrink-0 items-center justify-center self-start rounded-control bg-dash-surface px-4 text-sm font-medium text-dash-ink transition-colors hover:bg-dash-line lg:self-auto"
       >
         {t("action")}
       </Link>

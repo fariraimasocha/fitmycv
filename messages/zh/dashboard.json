@@ -27,8 +27,10 @@
   },
   "sidebar": {
     "groups": {
+      "overview": "概览",
       "cv": "简历工具",
-      "jobs": "求职"
+      "jobs": "求职",
+      "more": "更多"
     },
     "items": {
       "home": "主页",
@@ -45,6 +47,11 @@
       "preferences": "偏好设置",
       "tools": "全部工具"
     },
+    "plan": "方案",
+    "account": "账户",
+    "myAccount": "我的账户",
+    "signingOut": "正在退出…",
+    "logoutFailed": "无法退出登录，请重试。",
     "upgrade": "升级到 Pro",
     "profile": "个人资料",
     "logout": "退出登录",

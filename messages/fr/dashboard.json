@@ -27,8 +27,10 @@
   },
   "sidebar": {
     "groups": {
+      "overview": "Vue d'ensemble",
       "cv": "Outils CV",
-      "jobs": "Recherche d'emploi"
+      "jobs": "Recherche d'emploi",
+      "more": "Plus"
     },
     "items": {
       "home": "Accueil",
@@ -45,6 +47,11 @@
       "preferences": "Préférences",
       "tools": "Tous les outils"
     },
+    "plan": "Forfait",
+    "account": "Compte",
+    "myAccount": "Mon compte",
+    "signingOut": "Déconnexion…",
+    "logoutFailed": "Impossible de se déconnecter. Réessayez.",
     "upgrade": "Passer à Pro",
     "profile": "Profil",
     "logout": "Se déconnecter",

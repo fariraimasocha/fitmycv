@@ -160,7 +160,7 @@ export default function OnboardingPage() {
   }));
 
   return (
-    <div className="dashboard-shell min-h-screen bg-[var(--landing-bg)] text-[var(--landing-ink)]">
+    <div className="min-h-screen bg-surface-0 text-ink-0">
       <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-4 py-8 sm:px-8">
         <header className="flex items-center justify-between gap-3">
           <BrandLogo
@@ -171,7 +171,7 @@ export default function OnboardingPage() {
             <button
               type="button"
               onClick={skip}
-              className="shrink-0 cursor-pointer text-xs font-semibold text-[var(--landing-ink-soft)] transition-colors hover:text-[var(--landing-ink)]"
+              className="shrink-0 cursor-pointer text-xs font-semibold text-ink-2 transition-colors hover:text-ink-0"
             >
               {t("skip")}
             </button>
@@ -185,7 +185,7 @@ export default function OnboardingPage() {
             const active = index === current;
             return (
               <li key={key} aria-current={active ? "step" : undefined} className="min-w-0">
-                <span className="block h-1 overflow-hidden rounded-full bg-[var(--landing-line)]" aria-hidden="true">
+                <span className="block h-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
                   <motion.span
                     className="block h-full rounded-full bg-[var(--landing-accent)]"
                     initial={false}
@@ -196,8 +196,8 @@ export default function OnboardingPage() {
                 <span
                   className={`mt-2 flex items-center gap-1 text-xs ${
                     active
-                      ? "font-semibold text-[var(--landing-ink)]"
-                      : "text-[var(--landing-ink-soft)]"
+                      ? "font-semibold text-ink-0"
+                      : "text-ink-2"
                   }`}
                 >
                   {done && <CheckIcon size={12} weight="bold" className="shrink-0" aria-hidden="true" />}
@@ -217,11 +217,11 @@ export default function OnboardingPage() {
             revealed={onPayoff}
             type="vertical"
             source={uploadCard}
-            className="rounded-lg"
+            className="rounded-plate"
             revealedContent={
-              <div className="h-full bg-[var(--landing-bg)]">
-                <span className="inline-block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--landing-ink-soft)]">{t("payoff.eyebrow")}</span>
-                <h1 className="mt-4 font-outfit text-2xl font-semibold leading-tight tracking-tight text-[var(--landing-ink)]">
+              <div className="h-full bg-surface-0">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.12em] text-ink-2">{t("payoff.eyebrow")}</span>
+                <h1 className="mt-4 font-outfit text-2xl font-semibold leading-tight tracking-tight text-ink-0">
                   {t("payoff.title", { hasName: firstName ? "yes" : "no", name: firstName ?? "" })}
                 </h1>
 
@@ -233,7 +233,7 @@ export default function OnboardingPage() {
                         <dd className="font-outfit text-2xl font-semibold text-[var(--landing-accent)]">
                           {fact.value}
                         </dd>
-                        <p className="mt-1 text-xs text-[var(--landing-ink-soft)]">
+                        <p className="mt-1 text-xs text-ink-2">
                           {t(`payoff.facts.${fact.key}`, { count: fact.count })}
                         </p>
                       </div>
@@ -241,18 +241,18 @@ export default function OnboardingPage() {
                   </dl>
                 )}
 
-                <p className="mt-8 text-sm leading-relaxed text-[var(--landing-ink-soft)] sm:text-base">
+                <p className="mt-8 text-sm leading-relaxed text-ink-2 sm:text-base">
                   {t("payoff.intro")}
                 </p>
 
-                <ol className="mt-6 divide-y divide-[var(--landing-line)] border-y border-[var(--landing-line)]">
+                <ol className="mt-6 divide-y divide-line border-y border-line">
                   {plan.map((item, index) => (
                     <li key={item.key} className="flex gap-4 py-4">
                       <span className="pt-1">
                         {item.done ? (
                           <CheckIcon
                             size={14}
-                            className="text-[var(--landing-ink-soft)]"
+                            className="text-ink-2"
                             aria-hidden="true"
                           />
                         ) : (
@@ -265,14 +265,14 @@ export default function OnboardingPage() {
                         <span
                           className={
                             item.done
-                              ? "block text-sm font-semibold text-[var(--landing-ink-soft)] line-through"
-                              : "block text-sm font-semibold text-[var(--landing-ink)]"
+                              ? "block text-sm font-semibold text-ink-2 line-through"
+                              : "block text-sm font-semibold text-ink-0"
                           }
                         >
                           {t(`plan.${item.key}.title`)}
                         </span>
                         {!item.done && (
-                          <span className="mt-1 block text-sm text-[var(--landing-ink-soft)]">
+                          <span className="mt-1 block text-sm text-ink-2">
                             {t(`plan.${item.key}.description`)}
                           </span>
                         )}
@@ -298,7 +298,7 @@ export default function OnboardingPage() {
                   <button
                     type="button"
                     onClick={() => completeOnboarding("/dashboard")}
-                    className="cursor-pointer text-sm font-medium text-[var(--landing-ink-soft)] transition-colors hover:text-[var(--landing-ink)]"
+                    className="cursor-pointer text-sm font-medium text-ink-2 transition-colors hover:text-ink-0"
                   >
                     {t("payoff.dashboardCta")}
                   </button>
@@ -306,16 +306,16 @@ export default function OnboardingPage() {
               </div>
             }
           >
-            <div className="bg-[var(--landing-bg)]">
-                <span className="inline-block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--landing-ink-soft)]">{t("upload.eyebrow")}</span>
-                <h1 className="mt-4 font-outfit text-2xl font-semibold leading-tight tracking-tight text-[var(--landing-ink)]">
+            <div className="bg-surface-0">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.12em] text-ink-2">{t("upload.eyebrow")}</span>
+                <h1 className="mt-4 font-outfit text-2xl font-semibold leading-tight tracking-tight text-ink-0">
                   {t("upload.title", { hasName: firstName ? "yes" : "no", name: firstName ?? "" })}
                 </h1>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--landing-ink-soft)] sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-ink-2 sm:text-base">
                   {t("upload.privacy")}
                 </p>
 
-                <div ref={uploadCard} className="mt-8 rounded-lg border border-[var(--landing-line)] bg-[var(--landing-surface)] p-4 sm:p-6">
+                <div ref={uploadCard} className="mt-8 rounded-plate border border-line bg-surface-1 p-4 sm:p-6">
                   <ResumeUpload onParsed={onParsed} />
                 </div>
 
@@ -345,7 +345,7 @@ export default function OnboardingPage() {
                   </button>
                 )}
 
-                <p className="mt-4 text-xs leading-5 text-[var(--landing-ink-soft)]">
+                <p className="mt-4 text-xs leading-5 text-ink-2">
                   {t("upload.editLater")}
                 </p>
             </div>

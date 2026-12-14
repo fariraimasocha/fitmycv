@@ -32,8 +32,8 @@ const DATE_FORMAT = { day: "numeric", month: "short", year: "numeric" };
 function LoadingRows() {
   return (
     <div className="flex flex-col gap-4" aria-hidden="true">
-      <div className="tool-skeleton h-16 rounded-lg" />
-      <div className="dashboard-card divide-y divide-[var(--landing-line)] overflow-hidden rounded-lg">
+      <div className="tool-skeleton h-16 rounded-plate" />
+      <div className="dashboard-card divide-y divide-line overflow-hidden rounded-plate">
         {[0, 1, 2, 3, 4].map((i) => (
           <div key={i} className="flex items-center gap-3 px-4 py-4 sm:px-4">
             <div className="tool-skeleton size-9 rounded-full" />
@@ -61,9 +61,9 @@ function BriefRow({ brief, index }) {
     >
       <Link
         href={`/dashboard/company-research/${brief._id}`}
-        className="group flex items-center gap-3 px-4 py-4 transition-colors hover:bg-[var(--landing-paper-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 sm:px-4"
+        className="group flex items-center gap-3 px-4 py-4 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40 sm:px-4"
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] font-outfit text-sm font-semibold text-foreground">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 font-outfit text-sm font-semibold text-foreground">
           {(name[0] ?? "?").toUpperCase()}
         </span>
         <span className="min-w-0 flex-1">
@@ -194,7 +194,7 @@ function CompanyResearch() {
             ]}
           />
           <DashboardPanel pad={false} as="div" delay={0.05}>
-            <ul className="divide-y divide-[var(--landing-line)]">
+            <ul className="divide-y divide-line">
               {sorted.map((brief, index) => (
                 <BriefRow key={brief._id} brief={brief} index={index} />
               ))}

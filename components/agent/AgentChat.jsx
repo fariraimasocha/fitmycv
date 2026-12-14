@@ -102,7 +102,7 @@ const STATUS_PILL = {
   },
   reverted: {
     label: "status.reverted",
-    className: "bg-[var(--landing-paper-soft)] text-muted-foreground",
+    className: "bg-surface-2 text-muted-foreground",
   },
 };
 
@@ -131,8 +131,8 @@ function Bubble({ role, at, now, pending, children }) {
     <div className={cn("flex flex-col gap-1", isUser ? "items-end" : "items-start")}>
       <div
         className={cn(
-          "max-w-5/6 rounded-lg border border-[var(--landing-line)] px-4 py-3 text-sm leading-6 break-words whitespace-pre-wrap text-foreground",
-          isUser ? "bg-[var(--landing-paper-soft)]" : "bg-[var(--landing-surface)]",
+          "max-w-5/6 rounded-plate border border-line px-4 py-3 text-sm leading-6 break-words whitespace-pre-wrap text-foreground",
+          isUser ? "bg-surface-2" : "bg-[var(--landing-surface)]",
           pending && "opacity-70"
         )}
       >
@@ -163,7 +163,7 @@ function ProposalCard({ proposal, draft, busy, onDecide }) {
   const pill = STATUS_PILL[proposal.status];
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[var(--landing-line)] bg-[var(--landing-surface)]">
+    <div className="overflow-hidden rounded-plate border border-line bg-[var(--landing-surface)]">
       <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold text-foreground">{proposal.title}</p>
@@ -181,7 +181,7 @@ function ProposalCard({ proposal, draft, busy, onDecide }) {
         )}
       </div>
 
-      <ul className="max-h-80 space-y-3 overflow-y-auto border-t border-[var(--landing-line)] px-4 py-3">
+      <ul className="max-h-80 space-y-3 overflow-y-auto border-t border-line px-4 py-3">
         {proposal.operations.map((op, i) => {
           // Before values and entry names only hold while the draft still matches the proposal.
           const before = pending && op.op !== "add" ? getAtPath(draft, op.path) : undefined;
@@ -206,7 +206,7 @@ function ProposalCard({ proposal, draft, busy, onDecide }) {
       </ul>
 
       {pending && (
-        <div className="flex items-center gap-2 border-t border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-4 py-3">
+        <div className="flex items-center gap-2 border-t border-line bg-surface-2 px-4 py-3">
           <button
             type="button"
             disabled={busy}
@@ -227,13 +227,13 @@ function ProposalCard({ proposal, draft, busy, onDecide }) {
         </div>
       )}
       {proposal.canRestore && (
-        <div className="border-t border-[var(--landing-line)] px-2 py-2">
+        <div className="border-t border-line px-2 py-2">
           <Button
             size="sm"
             variant="ghost"
             disabled={busy}
             onClick={() => onDecide("restore")}
-            className="rounded-md text-muted-foreground hover:bg-[var(--landing-paper-soft)] hover:text-foreground"
+            className="rounded-control text-muted-foreground hover:bg-surface-2 hover:text-foreground"
           >
             <ArrowCounterClockwiseIcon size={16} aria-hidden="true" />
             {t("restore")}
@@ -247,7 +247,7 @@ function ProposalCard({ proposal, draft, busy, onDecide }) {
 function QuestionCard({ question, answer, disabled, onAnswer }) {
   const t = useTranslations("dashboard.agent.chat");
   return (
-    <div className="rounded-lg border border-[var(--landing-line)] bg-[var(--landing-surface)] p-4">
+    <div className="rounded-plate border border-line bg-[var(--landing-surface)] p-4">
       <p className="text-sm leading-6 font-medium text-foreground">{question.question}</p>
       {answer !== null ? (
         <p className="mt-2 text-sm text-muted-foreground">{t("answered", { answer })}</p>
@@ -261,7 +261,7 @@ function QuestionCard({ question, answer, disabled, onAnswer }) {
                   type="button"
                   disabled={disabled}
                   onClick={() => onAnswer(choice)}
-                  className="min-h-control rounded-md border border-[var(--landing-line)] px-3 py-2 text-start text-sm leading-5 text-foreground transition-colors outline-none hover:border-[var(--landing-ink-faint)] hover:bg-[var(--landing-paper-soft)] focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50"
+                  className="min-h-control rounded-control border border-line px-3 py-2 text-start text-sm leading-5 text-foreground transition-colors outline-none hover:border-line hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50"
                 >
                   {choice}
                 </button>
@@ -318,7 +318,7 @@ export function AgentChat({ thread, draft, sending, sendingText, onSend, decidin
   const answerAfter = (index) => messages.slice(index + 1).find((m) => m.role === "user")?.content ?? null;
 
   return (
-    <section aria-label={t("chatLabel")} className="flex h-full min-h-0 flex-col bg-[var(--landing-bg)]">
+    <section aria-label={t("chatLabel")} className="flex h-full min-h-0 flex-col bg-surface-0">
       <div ref={scrollRef} className="@container min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-4 px-4 py-4">
           {messages.length === 0 && !sending && (
@@ -345,9 +345,9 @@ export function AgentChat({ thread, draft, sending, sendingText, onSend, decidin
                         composerRef.current?.focus();
                       }
                     }}
-                    className="group flex items-start gap-3 rounded-lg border border-[var(--landing-line)] bg-[var(--landing-surface)] p-4 text-start transition-colors outline-none hover:border-[var(--landing-ink-faint)] hover:bg-[var(--landing-paper-soft)] focus-visible:ring-2 focus-visible:ring-ring/40"
+                    className="group flex items-start gap-3 rounded-plate border border-line bg-[var(--landing-surface)] p-4 text-start transition-colors outline-none hover:border-line hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] text-foreground">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 text-foreground">
                       <s.icon size={20} aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
@@ -433,10 +433,10 @@ export function AgentChat({ thread, draft, sending, sendingText, onSend, decidin
           event.preventDefault();
           submit(text);
         }}
-        className="shrink-0 border-t border-[var(--landing-line)] bg-[var(--landing-surface)] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4"
+        className="shrink-0 border-t border-line bg-[var(--landing-surface)] px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4"
       >
         <div className="mx-auto max-w-2xl">
-          <div className="flex items-end gap-2 rounded-lg border border-[var(--landing-line)] bg-[var(--landing-surface)] p-2 ps-3 transition-colors focus-within:border-[var(--landing-ink)]">
+          <div className="flex items-end gap-2 rounded-plate border border-line bg-[var(--landing-surface)] p-2 ps-3 transition-colors focus-within:border-[var(--landing-ink)]">
             <Textarea
               ref={composerRef}
               rows={1}

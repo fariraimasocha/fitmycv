@@ -41,7 +41,7 @@ const appliedOn = (app, locale, fallback) => {
 // outline recipe like every other toolbar.
 const BULK_BTN = "dashboard-secondary-btn dashboard-secondary-btn-sm";
 const AVATAR =
-  "flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--landing-primary-soft)] font-outfit text-xs font-semibold text-foreground";
+  "flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-2 font-outfit text-xs font-semibold text-foreground";
 const PAGE_BTN =
   "dashboard-secondary-btn dashboard-secondary-btn-sm size-control-sm px-0";
 
@@ -103,7 +103,7 @@ function TagList({ tags = [] }) {
       {tags.slice(0, 2).map((tag) => (
         <span
           key={tag}
-          className="inline-flex h-6 items-center rounded-full bg-[var(--landing-paper-soft)] px-2 text-xs font-medium text-muted-foreground"
+          className="inline-flex h-6 items-center rounded-full bg-surface-2 px-2 text-xs font-medium text-muted-foreground"
         >
           {tag}
         </span>
@@ -173,7 +173,7 @@ export function ApplicationTable({ applications, onOpen, onEdit }) {
   return (
     <div className="flex flex-col gap-3">
       {selected.size > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[var(--landing-line)] bg-[var(--landing-primary-soft)] px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2 rounded-plate border border-line bg-surface-2 px-3 py-2">
           <span className="text-sm font-semibold tabular-nums">{t("selected", { count: selected.size })}</span>
           <span className="mx-1 h-4 w-px bg-[var(--landing-line)]" aria-hidden="true" />
           <DropdownMenu>
@@ -216,7 +216,7 @@ export function ApplicationTable({ applications, onOpen, onEdit }) {
       )}
 
       {/* Desktop: full table. Mobile: stacked rows instead of a wide horizontal scroll. */}
-      <div className="dashboard-card overflow-auto rounded-lg max-sm:hidden">
+      <div className="dashboard-card overflow-auto rounded-plate max-sm:hidden">
         <table className="w-full min-w-225 border-collapse text-sm">
           <thead className="sticky top-0 z-10 bg-[var(--landing-surface)]">
             <tr className="[&>th]:h-11 [&>th]:px-3 [&>th]:text-start [&>th]:text-xs [&>th]:font-medium [&>th]:whitespace-nowrap [&>th]:text-muted-foreground">
@@ -239,13 +239,13 @@ export function ApplicationTable({ applications, onOpen, onEdit }) {
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--landing-line)] border-t border-[var(--landing-line)]">
+          <tbody className="divide-y divide-line border-t border-line">
             {rows.map((app) => (
               <tr
                 key={app._id}
                 className={cn(
-                  "transition-colors hover:bg-[var(--landing-paper-soft)]",
-                  selected.has(app._id) && "bg-[var(--landing-primary-soft)]"
+                  "transition-colors hover:bg-surface-2",
+                  selected.has(app._id) && "bg-surface-2"
                 )}
               >
                 <td className="px-3 py-3">
@@ -299,13 +299,13 @@ export function ApplicationTable({ applications, onOpen, onEdit }) {
         </table>
       </div>
 
-      <ul className="dashboard-card divide-y divide-[var(--landing-line)] overflow-hidden rounded-lg sm:hidden">
+      <ul className="dashboard-card divide-y divide-line overflow-hidden rounded-plate sm:hidden">
         {rows.map((app) => (
           <li
             key={app._id}
             className={cn(
               "dashboard-row-pad flex items-center gap-3",
-              selected.has(app._id) && "bg-[var(--landing-primary-soft)]"
+              selected.has(app._id) && "bg-surface-2"
             )}
           >
             <Checkbox

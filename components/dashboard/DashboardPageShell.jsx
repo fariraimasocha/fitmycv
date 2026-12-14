@@ -12,7 +12,7 @@ export function DashboardPageShell({ children, className }) {
         // space-y-6 marks chapter breaks between blocks; groups inside a block
         // use gap-3, so related things stay tighter than unrelated ones.
         // Extra bottom padding on small screens clears the Chatwoot FAB.
-        "dashboard-page mx-auto w-full max-w-6xl min-w-0 space-y-6 px-3 pt-4 pb-24 sm:px-6 sm:py-6",
+        "dashboard-page mx-auto w-full max-w-[1240px] min-w-0 space-y-6 px-4 py-6 pb-24 sm:px-6 sm:py-8",
         className
       )}
     >

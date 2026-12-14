@@ -116,7 +116,7 @@ export const blocks = [
       },
       {
         title: "Professional qualifications and skills",
-        body: "Named qualifications and tools the advert mentions: CPA (K), ICPAK membership, IHRM, EBK registration, Excel, Power BI, QuickBooks. Not computer literate.",
+        body: "Named qualifications and tools the advert mentions: CPA (K), ICPAK membership, IHRM, EBK registration, Excel, Power BI, QuickBooks. Not computer literate. The [skills section generator](/resume-skills-generator) builds this from the advert and keeps only what your CV proves.",
       },
       {
         title: "Referees",

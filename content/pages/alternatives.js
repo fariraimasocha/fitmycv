@@ -13,6 +13,10 @@ const PRICE_CHECKED_DEC = "December 2026";
 // Enhancv's plan amounts fail to render; only the "Starting from" headline shows.
 const ENHANCV_FROM = "16.50";
 const ENHANCV_CHECKED = "October 2026";
+// Evidence for the Jobscan and Huntr pages: seo/competitors/{jobscan,huntr}.md
+const SWITCH_CHECKED = "14 December 2026";
+// FitMyCV's monthly plan over a job search of n months, for the pricing math tables.
+const monthly = (n) => `$${(Number(PRICING.month.price) * n).toFixed(2)}`;
 
 export const jobscanAlternative = {
   slug: "jobscan-alternative",
@@ -33,9 +37,9 @@ export const jobscanAlternative = {
   breadcrumbName: "Jobscan alternative",
   h1: "A Jobscan alternative that does the rewrite",
   lede:
-    "Jobscan tells you your CV scores 41%. Then you go and fix it yourself, re-upload, and scan again. FitMyCV reads the job link and hands back the rewritten CV and a cover letter. One payment, no subscription running while you job hunt.",
+    `Pick Jobscan if you want LinkedIn optimization, a free job tracker, and line by line control over every AI edit. Pick FitMyCV if you want to paste a job link and get the tailored CV and cover letter back in one pass, for $${PRICING.lifetime.price} once instead of a subscription.`,
   ctas: [
-    { label: "Tailor my CV", href: "/tailor-cv-from-job-link" },
+    { label: "Tailor my Jobscan CV", href: "/dashboard/tailor" },
     { label: "Score my CV free first", href: "/ats-resume-checker", variant: "secondary" },
   ],
   faqs: [
@@ -45,15 +49,19 @@ export const jobscanAlternative = {
     },
     {
       q: "Is there a free Jobscan alternative?",
-      a: "Yes. Our ATS resume checker is free, needs no sign-up, and has no scan limit, because the matching runs in your browser rather than on a server. Jobscan's free plan is capped at a few scans per month.",
+      a: "Yes. Our ATS resume checker is free, needs no sign-up, and has no scan limit, because the matching runs in your browser rather than on a server. Jobscan adds free scans each month, unused scans stop rolling over at 5, and a rescan after an edit counts as a new scan.",
     },
     {
       q: "How much does Jobscan cost compared to FitMyCV?",
-      a: `As of ${PRICE_CHECKED}, Jobscan lists a free tier with a small monthly scan limit and paid plans billed monthly or quarterly. FitMyCV is $9.99 a month or $29.99 once for lifetime access. Check both pricing pages before you decide, since these change.`,
+      a: `Jobscan Premium is billed every month or every 3 months, and billing continues until you cancel. Its plan page only loads in a browser, so check the current amount on Jobscan's plan page at app.jobscan.co/plan. FitMyCV is $${PRICING.month.price} a month or $${PRICING.lifetime.price} once for lifetime access. Checked ${SWITCH_CHECKED}.`,
     },
     {
       q: "Does FitMyCV give a match score like Jobscan?",
-      a: "Yes. You get a keyword match with the terms the posting expects, marked as present or missing in your CV, before and after the rewrite. The difference is that the rewrite is included rather than left to you.",
+      a: "Yes. You get a keyword match with the terms the posting expects, marked as present or missing in your CV, before and after the rewrite. Both tools also rewrite. Jobscan's AI Optimize suggests edits you accept one at a time. FitMyCV rewrites the CV in one pass from the job link.",
+    },
+    {
+      q: "Does Jobscan renew automatically?",
+      a: `Yes. Jobscan's cancellation policy says billing continues on your monthly or 3-month cycle until you cancel. FitMyCV's monthly plan also renews until you cancel. The lifetime plan is one charge of $${PRICING.lifetime.price} with nothing to renew.`,
     },
     {
       q: "Can I use both?",
@@ -77,10 +85,7 @@ export const jobscanAlternative = {
 
     { h2: "The difference in one line" },
     {
-      p: "Jobscan is a diagnostic. FitMyCV is a rewrite. Jobscan hands you a percentage and a list of missing keywords, and the twenty to forty minutes of editing per application is still yours. FitMyCV reads the posting from its URL and returns the CV already rewritten, plus a matching cover letter.",
-    },
-    {
-      p: "That is the whole argument. Everything below is detail.",
+      p: "Jobscan is a scanner with an editor attached. You paste the job text, scan, then accept or reject AI suggestions inside Jobscan, and every rescan uses a scan. FitMyCV reads the posting from its URL and returns the tailored CV and a matching cover letter in one pass.",
     },
 
     { h2: "Side by side" },
@@ -90,48 +95,91 @@ export const jobscanAlternative = {
         rows: [
           ["Match score against a posting", "Yes", "Yes"],
           ["Lists missing keywords", "Yes", "Yes"],
-          ["Rewrites your CV for you", "No", "Yes"],
-          ["Writes the cover letter", "No", "Yes"],
-          ["Reads a job URL directly", "No, paste the description", "Yes"],
-          ["Pricing model", "Subscription", "Subscription or one payment"],
-          ["Free tier", "A few scans per month", "Unlimited free ATS check, no account"],
+          ["Rewrites your CV", "Yes, AI Optimize on Premium. You accept each suggestion", "Yes, in one pass"],
+          ["Writes the cover letter", "Yes, on Premium or the 7-day trial", "Yes, from the tailored CV"],
+          ["Job input", "Paste the job text", "Paste the job link"],
+          ["LinkedIn optimization", "Yes, on Premium", "No"],
+          ["Billing", "Monthly or every 3 months, until you cancel", "Monthly, or one payment"],
+          ["Free tier", "Monthly scans, up to 5 unused", "Unlimited free ATS check, no account"],
         ],
       },
     },
     {
-      p: `Prices and limits checked ${PRICE_CHECKED}. Confirm on [Jobscan's pricing page](https://www.jobscan.co/pricing) and [ours](/pricing), because both move.`,
+      p: `Checked ${SWITCH_CHECKED} on Jobscan's [AI Optimize](https://www.jobscan.co/ai-optimize), [cover letter](https://www.jobscan.co/cover-letter-generator), [LinkedIn](https://www.jobscan.co/linkedin-optimization) and [cancellation policy](https://www.jobscan.co/cancellation-policy) pages, and its [help article on free scans](https://jobscansupport.frontkb.com/en/articles/11538113).`,
     },
 
-    { h2: "Where Jobscan is genuinely better" },
+    { h2: "Why people leave Jobscan" },
     {
-      p: "It has been at this longer. The match algorithm is mature, the ATS research library is deep, and if your job is to understand applicant tracking systems rather than to apply to jobs, that library is worth reading.",
+      p: "From 1 and 2-star Trustpilot reviews of Jobscan in the 12 months to December 2026, checked against Jobscan's own policy pages. Jobscan's overall Trustpilot score is 4.3, so most users are happy. These are the patterns among the rest.",
     },
     {
-      p: "If all you want is a number to optimise against and you enjoy doing the editing yourself, Jobscan does that well and you do not need us.",
+      table: {
+        head: ["Reason", "Jobscan", "FitMyCV", "Source"],
+        rows: [
+          [
+            "Charges people did not expect",
+            "6 of 14 low reviews. Billing continues until you cancel",
+            `Lifetime is one charge of $${PRICING.lifetime.price}. Nothing renews`,
+            "[Trustpilot](https://www.trustpilot.com/review/jobscan.co?stars=1&stars=2), [policy](https://www.jobscan.co/cancellation-policy)",
+          ],
+          [
+            "Rescans use up the free plan",
+            "A rescan after an edit counts as a scan",
+            "The free ATS check has no scan limit",
+            "[Help article](https://jobscansupport.frontkb.com/en/articles/11538561)",
+          ],
+          [
+            "Copying the job text in",
+            "AI Optimize and cover letters take pasted job text",
+            "Paste the job link",
+            "[AI Optimize page](https://www.jobscan.co/ai-optimize)",
+          ],
+        ],
+      },
     },
 
-    { h2: "Where the subscription hurts" },
+    { h2: "What a job search costs" },
     {
-      p: "A job search is not a monthly habit. It is an intense two to four months, then nothing for two years. A subscription priced per month is priced for the wrong shape, which is why people forget to cancel.",
+      p: "A job search is not a monthly habit. It is an intense few months, then nothing for two years. Here is FitMyCV by length of search.",
     },
     {
-      p: "FitMyCV is $9.99 a month if you want it that way, or $29.99 once and it is yours. Most people take the one payment because the monthly plan reaches the same figure by month three.",
+      table: {
+        head: ["Length of search", "FitMyCV monthly", "FitMyCV lifetime"],
+        rows: [
+          ["1 month", monthly(1), `$${PRICING.lifetime.price}`],
+          ["3 months", monthly(3), `$${PRICING.lifetime.price}`],
+          ["6 months", monthly(6), `$${PRICING.lifetime.price}`],
+        ],
+      },
+    },
+    {
+      p: `Jobscan Premium is billed monthly or every 3 months. Its [plan page](https://app.jobscan.co/plan) only loads in a browser, so we could not check the amount on ${SWITCH_CHECKED}. Put its price for your search length next to the row above.`,
     },
 
-    { h2: "What you actually do with FitMyCV" },
+    { h2: "Where Jobscan is the better choice" },
+    {
+      ul: [
+        "**You want LinkedIn optimized too.** Jobscan drafts a LinkedIn headline and summary on Premium. We do nothing for LinkedIn.",
+        "**You want to approve every edit.** AI Optimize lets you accept or reject each suggestion line by line.",
+        "**You want a free tracker and builder.** Jobscan's job tracker is free, and its resume builder downloads PDF or Word for free.",
+        "**You want to understand ATS.** Its library of ATS research is deep and worth reading.",
+      ],
+    },
+
+    { h2: "Switch from Jobscan in three steps" },
     {
       steps: [
         {
-          title: "Upload your CV once",
-          body: "One reference CV. You never upload it again. Every application after this reuses it.",
+          title: "Download your CV from Jobscan",
+          body: "In Jobscan's resume builder, download it as a PDF. The download is free. If you uploaded your own file to Jobscan, use that.",
+        },
+        {
+          title: "Upload it to FitMyCV once",
+          body: "One reference CV. Every application after this reuses it.",
         },
         {
           title: "Paste the job link",
-          body: "The posting URL, not the description text. It reads LinkedIn, Greenhouse, Lever, Workday and most company careers pages.",
-        },
-        {
-          title: "Read the gap, then take the rewrite",
-          body: "You see the requirements pulled out of the posting and which of them your CV already proves. Then the rewritten CV and cover letter, as ATS-safe PDFs.",
+          body: "The posting URL, not the description text. You see which requirements your CV already proves, then get the tailored CV and cover letter as ATS-safe PDFs.",
         },
       ],
     },
@@ -162,11 +210,6 @@ export const jobscanAlternative = {
       label: "Best free ATS resume checkers 2026",
       href: "/blog/best-free-ats-resume-checkers-2026",
       body: "An honest look at the free checkers, including the ones we do not build.",
-    },
-    {
-      label: "The Jobscan argument, written out",
-      href: "/blog/jobscan-alternative",
-      body: "The same comparison as a blog post: score versus rewrite.",
     },
   ],
 };
@@ -424,9 +467,9 @@ export const huntrAlternative = {
   breadcrumbName: "Huntr alternative",
   h1: "A Huntr alternative that skips the tracker",
   lede:
-    "Huntr is a job tracker with a tailoring feature attached. If you want the kanban board, the autofill, and 100 applications in one place, Huntr is the better buy and this page will not talk you out of it. If you only ever wanted the tailored CV, you are paying for a workspace you do not open.",
+    `Pick Huntr if you want application autofill and a board for up to 100 jobs, both free. Pick FitMyCV if you only want the tailored CV and cover letter from a job link, for $${PRICING.lifetime.price} once instead of Huntr Pro at $40 a month.`,
   ctas: [
-    { label: "Tailor my CV", href: "/tailor-cv-from-job-link" },
+    { label: "Tailor my Huntr CV", href: "/dashboard/tailor" },
     { label: "See what it costs", href: "/pricing", variant: "secondary" },
   ],
   faqs: [
@@ -484,21 +527,42 @@ export const huntrAlternative = {
           ["Reads a job URL", "Yes", "Yes"],
           ["Tailored CVs on the free tier", "2", "0, the checker is free instead"],
           ["Rewrites the CV for you", "Yes", "Yes"],
-          ["Cover letter", "Yes", "Yes, from the tailored CV"],
+          ["Cover letter", "Pro only", "Yes, from the tailored CV"],
+          ["Free trial", "No", "The ATS check is free, no account"],
           ["One time payment option", "No", `Yes, $${PRICING.lifetime.price}`],
         ],
       },
     },
     {
-      p: `Checked ${PRICE_CHECKED}. Confirm on [Huntr's pricing page](https://huntr.co/pricing) and [ours](/pricing).`,
+      p: `Checked ${SWITCH_CHECKED}. Confirm on [Huntr's pricing page](https://huntr.co/pricing) and [ours](/pricing).`,
     },
 
-    { h2: "Where Huntr is genuinely better" },
+    { h2: "What a job search costs" },
     {
-      p: "The autofill is the part people underrate. Huntr fills application forms from your saved profile, and on a portal that asks for your entire work history in separate fields, that saves real time. We do nothing like it.",
+      table: {
+        head: ["Length of search", "Huntr Pro", "FitMyCV monthly", "FitMyCV lifetime"],
+        rows: [
+          ["1 month", "$40, monthly plan", monthly(1), `$${PRICING.lifetime.price}`],
+          ["3 months", "$90, billed every 3 months", monthly(3), `$${PRICING.lifetime.price}`],
+          ["6 months", "$160, billed every 6 months", monthly(6), `$${PRICING.lifetime.price}`],
+        ],
+      },
     },
     {
-      p: "The free tier is also generous on the tracking side: 100 jobs, unlimited contacts, unlimited autofills. If you are early in a search and want structure for nothing, start there.",
+      p: `Huntr prices from [huntr.co/pricing](https://huntr.co/pricing), checked ${SWITCH_CHECKED}. Each row uses Huntr's cheapest plan for that length. Huntr has no one time option.`,
+    },
+
+    { h2: "Where Huntr is the better choice" },
+    {
+      ul: [
+        "**You fill in long application forms.** Huntr autofills them from your saved profile, unlimited on the free plan. We do nothing like it.",
+        "**You run many applications at once.** The free board tracks up to 100 jobs with unlimited contacts.",
+        "**You save jobs as you browse.** Huntr's Chrome job clipper saves postings from any site.",
+        "**You want to leave easily.** Cancelling is self serve, and your data stays on the free plan.",
+      ],
+    },
+    {
+      p: "We checked Huntr's Trustpilot page on 14 December 2026 and found no 1 or 2-star reviews from the past year. So this page compares price and features, not complaints.",
     },
 
     { h2: "Where the subscription stops making sense" },
@@ -512,9 +576,22 @@ export const huntrAlternative = {
       },
     },
 
-    { h2: "If you want to test the difference" },
+    { h2: "Switch from Huntr in three steps" },
     {
-      p: "Run your current CV through the [free ATS resume checker](/ats-resume-checker) against a real posting. It shows the keyword gaps without an account. If the gaps look like the reason you are not hearing back, [tailoring from the job link](/tailor-cv-from-job-link) is the fix.",
+      steps: [
+        {
+          title: "Export your CV from Huntr",
+          body: "Download your base resume as a PDF. PDF export is free on every Huntr plan.",
+        },
+        {
+          title: "Upload it to FitMyCV once",
+          body: "One reference CV. Every application after this reuses it.",
+        },
+        {
+          title: "Paste the job link",
+          body: "Get the tailored CV and cover letter as PDFs. If you keep the Huntr board, attach the PDF to the job there.",
+        },
+      ],
     },
   ],
   related: [
@@ -1410,6 +1487,60 @@ export const fastapplyAlternative = {
       label: "Free ATS resume checker",
       href: "/ats-resume-checker",
       body: "Score your CV against a posting with no account and no limit.",
+    },
+  ],
+};
+
+// ponytail: hub over the pages above, one verdict line each. Every line restates
+// a claim its own page makes; change the page first, then the line.
+export const comparePage = {
+  slug: "compare",
+  seoTitle: "FitMyCV Compared: 11 Resume Tool Alternatives",
+  description:
+    "FitMyCV compared with Jobscan, Teal, Huntr, Rezi, Enhancv and six more. One line on when each tool is the better pick, and when FitMyCV is.",
+  keywords: [
+    "fitmycv alternatives",
+    "fitmycv vs",
+    "resume tool comparison",
+    "ai resume tailoring tools compared",
+  ],
+  eyebrow: "Comparison",
+  breadcrumbName: "Compare",
+  h1: "FitMyCV compared with other resume tools",
+  lede:
+    "FitMyCV does one thing: you paste a job link, and it rewrites your CV and writes the cover letter for that job. Most tools below do something else well. Each line says when to pick them instead.",
+  ctas: [
+    { label: "Tailor my CV", href: "/dashboard/tailor" },
+    { label: "See pricing", href: "/pricing", variant: "secondary" },
+  ],
+  blocks: [
+    { h2: "Pick by what you need" },
+    {
+      ul: [
+        "**[Jobscan](/jobscan-alternative):** pick it for LinkedIn optimization and approving each AI edit. Pick FitMyCV to tailor from the job link in one pass.",
+        "**[Huntr](/huntr-alternative):** pick it for free application autofill and a job board. Pick FitMyCV if you only want the tailored CV.",
+        "**[Teal](/teal-alternative):** pick it for a job tracker with AI attached. Pick FitMyCV if applications take too long, not if they are disorganised.",
+        "**[Seekario](/seekario-alternative):** closest to us on features, with a Chrome extension and a workspace. Pick FitMyCV for one price instead of credits.",
+        "**[TailoredCV](/tailoredcv-alternative):** close to the same promise. The page lists the narrow differences.",
+        "**[Rezi](/rezi-alternative):** pick it to build a first CV from scratch. Pick FitMyCV when you already have one.",
+        "**[Kickresume](/kickresume-alternative):** pick it for a template editor. Pick FitMyCV to rewrite a CV you already have for one role.",
+        "**[Enhancv](/enhancv-alternative):** pick it for a CV that looks unlike anyone else's. Pick FitMyCV for a CV that says the right thing to each employer.",
+        "**[VisualCV](/visualcv-alternative):** pick it for a hosted CV site and shareable link. Pick FitMyCV to aim the CV at each application.",
+        "**[Resume Worded](/resume-worded-alternative):** pick it for a grade on your CV and LinkedIn. Pick FitMyCV for the rewrite.",
+        "**[FastApply](/fastapply-alternative):** pick it to send hundreds of applications for you. Pick FitMyCV to send fewer that each fit the job.",
+      ],
+    },
+  ],
+  related: [
+    {
+      label: "Free ATS resume checker",
+      href: "/ats-resume-checker",
+      body: "Score your CV against a posting with no account and no limit.",
+    },
+    {
+      label: "Pricing",
+      href: "/pricing",
+      body: "Monthly, or one payment for lifetime access.",
     },
   ],
 };

@@ -41,7 +41,6 @@ import cvFormatZimbabwe from "./cv-format-zimbabwe";
 import z83Form from "./z83-form";
 import cvFormatPoland from "./cv-format-poland";
 import cvFormatGermany from "./cv-format-germany";
-import jobscanAlternative from "./jobscan-alternative";
 import howAtsWorks from "./how-ats-works";
 import howToApplyFaster from "./how-to-apply-to-jobs-faster";
 import resumeBuilderNoSub from "./resume-builder-no-subscription";
@@ -50,7 +49,6 @@ export const POSTS = [
   resumeBuilderNoSub,
   howToApplyFaster,
   howAtsWorks,
-  jobscanAlternative,
   tiredOfTailoring,
   cvFormatSouthAfrica,
   cvFormatNigeria,

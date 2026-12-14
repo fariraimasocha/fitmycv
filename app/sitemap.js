@@ -71,6 +71,7 @@ export default function sitemap() {
     "seekario-alternative",
     "visualcv-alternative",
     "fastapply-alternative",
+    "compare",
   ]);
 
   const marketingRoutes = MARKETING_PAGES.map(({ slug }) => ({

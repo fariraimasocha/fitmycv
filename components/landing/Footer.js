@@ -52,6 +52,8 @@ const columns = [
       { key: "huntr", href: "/huntr-alternative" },
       { key: "tailoredcv", href: "/tailoredcv-alternative" },
       { key: "seekario", href: "/seekario-alternative" },
+      { key: "fastapply", href: "/fastapply-alternative" },
+      { key: "all", href: "/compare" },
     ],
   },
   {

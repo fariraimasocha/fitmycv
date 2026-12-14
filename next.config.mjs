@@ -52,6 +52,8 @@ const nextConfig = {
         ["cover-letter-with-no-experience", "/ai-cover-letter-generator"],
         ["skills-to-put-on-a-resume", "/resume-skills-generator"],
       ].map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true })),
+      // Same query as /jobscan-alternative, merged into it Dec 14 2026.
+      { source: "/blog/jobscan-alternative", destination: "/jobscan-alternative", permanent: true },
     ];
   },
   async rewrites() {

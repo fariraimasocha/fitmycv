@@ -22,6 +22,7 @@ import {
   seekarioAlternative,
   visualcvAlternative,
   fastapplyAlternative,
+  comparePage,
 } from "./alternatives";
 import { RESUME_KEYWORD_PAGES } from "@/content/resume-keywords";
 import { missingResumeKeywords } from "./missing-resume-keywords";
@@ -106,6 +107,7 @@ export const MARKETING_PAGES = [
   seekarioAlternative,
   visualcvAlternative,
   fastapplyAlternative,
+  comparePage,
   workdayResumeFormat,
   greenhouseAtsResume,
   leverAtsResume,

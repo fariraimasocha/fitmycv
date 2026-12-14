@@ -252,7 +252,7 @@ export default function Footer() {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 8,
-                    background: "transparent",
+                    background: "#15170F",
                     border: "1px solid #D4D7C9",
                     borderRadius: 10,
                     padding: "8px 12px",
@@ -277,7 +277,7 @@ export default function Footer() {
                     </svg>
                   </span>
                   <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.2 }}>
-                    <span style={{ fontWeight: 700, fontSize: 12, color: "inherit" }}>Featured on launched.tools</span>
+                    <span style={{ fontWeight: 700, fontSize: 12, color: "#F5F6F0" }}>Featured on launched.tools</span>
                     <span style={{ fontSize: 10, color: "#878C79" }}>REVIEWED ✓</span>
                   </span>
                 </a>

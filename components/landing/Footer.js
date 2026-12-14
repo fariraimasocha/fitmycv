@@ -244,6 +244,43 @@ export default function Footer() {
                     loading="lazy"
                   />
                 </a>
+                <a
+                  href="https://launched.tools/tools/fitmycv"
+                  target="_blank"
+                  rel="noopener"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    background: "transparent",
+                    border: "1px solid #D4D7C9",
+                    borderRadius: 10,
+                    padding: "8px 12px",
+                    textDecoration: "none",
+                    fontFamily: "sans-serif",
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: 6,
+                      background: "#C6F94E",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <svg width="13" height="13" viewBox="128 120 264 264">
+                      <path d="M214 120 L392 120 L392 298 Z" fill="#15170F" />
+                      <path d="M156 356 L322 190" stroke="#15170F" strokeWidth={78} fill="none" />
+                    </svg>
+                  </span>
+                  <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.2 }}>
+                    <span style={{ fontWeight: 700, fontSize: 12, color: "inherit" }}>Featured on launched.tools</span>
+                    <span style={{ fontSize: 10, color: "#878C79" }}>REVIEWED ✓</span>
+                  </span>
+                </a>
               </div>
               {/* eslint-enable @next/next/no-img-element */}
             </details>

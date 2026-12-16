@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { LockSimpleIcon, MapPinIcon, SparkleIcon } from "@phosphor-icons/react";
+import { LockSimpleIcon, MapPinIcon, PenIcon } from "@phosphor-icons/react";
 import { DashboardPanel, DashboardPanelHeader } from "./DashboardPanel";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ function MatchRow({ job, primary }) {
           onClick={onClick}
           className={btn}
         >
-          <SparkleIcon size={16} aria-hidden="true" />
+          <PenIcon size={16} aria-hidden="true" />
           {t("tailor")}
         </Link>
       )}

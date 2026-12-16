@@ -23,6 +23,7 @@ import {
   UploadSimpleIcon,
   SparkleIcon,
   CheckCircleIcon,
+  PenIcon,
 } from "@phosphor-icons/react";
 import ResumeUpload from "@/components/ResumeUpload";
 import ResumeForm from "@/components/ResumeForm";
@@ -437,7 +438,7 @@ function MyResumePageInner() {
             )}
             {!isDraft && savedCV && (
               <Link href="/dashboard/tailor" className="dashboard-primary-btn">
-                <SparkleIcon size={16} aria-hidden="true" />
+                <PenIcon size={16} aria-hidden="true" />
                 {t("tailorToJob")}
               </Link>
             )}

@@ -8,13 +8,13 @@ import {
   CheckIcon,
   FileTextIcon,
   KanbanIcon,
-  SparkleIcon,
+  PenIcon,
 } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 const STEP_ICONS = {
   resume: FileTextIcon,
-  tailor: SparkleIcon,
+  tailor: PenIcon,
   applications: KanbanIcon,
 };
 

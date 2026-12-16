@@ -13,9 +13,9 @@ import {
   BriefcaseIcon,
   CaretLeftIcon,
   CaretRightIcon,
-  SparkleIcon,
   MapPinIcon,
   CurrencyDollarIcon,
+  PenIcon,
 } from "@phosphor-icons/react";
 import { Input } from "@/components/ui/input";
 import { CheckboxFieldInput } from "@/components/ui/checkbox-field-input";
@@ -233,7 +233,7 @@ function JobRow({ job, upgradeHref, now }) {
               href={`/dashboard/tailor?url=${encodeURIComponent(job.applyUrl)}&auto=1`}
               className={ROW_BTN}
             >
-              <SparkleIcon size={16} aria-hidden="true" />
+              <PenIcon size={16} aria-hidden="true" />
               Tailor my CV
             </Link>
             <a

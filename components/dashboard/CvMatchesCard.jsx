@@ -10,7 +10,7 @@ import {
   CheckCircleIcon,
   LockSimpleIcon,
   MapPinIcon,
-  SparkleIcon,
+  PenIcon,
 } from "@phosphor-icons/react";
 import { DashboardPanel, DashboardPanelHeader } from "./DashboardPanel";
 import { trackEvent } from "@/lib/analytics";
@@ -111,7 +111,7 @@ function MatchRow({ job, saved, saving, onSave }) {
                   onClick={() => trackEvent("cv_match_clicked", { action: "tailor" })}
                   className="dashboard-primary-btn dashboard-primary-btn-sm tap-target"
                 >
-                  <SparkleIcon size={16} aria-hidden="true" />
+                  <PenIcon size={16} aria-hidden="true" />
                   Tailor my CV
                 </Link>
                 <a

@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { ListIcon, SparkleIcon } from "@phosphor-icons/react";
+import { ListIcon, TargetIcon } from "@phosphor-icons/react";
 import {
   DashboardPageShell,
   DashboardPageHeader,
@@ -40,7 +40,7 @@ function JobsTabs() {
         activeTab={tab}
         onTabChange={setTab}
         tabs={[
-          { id: "for-you", label: t("tabForYou"), icon: <SparkleIcon size={16} aria-hidden="true" /> },
+          { id: "for-you", label: t("tabForYou"), icon: <TargetIcon size={16} aria-hidden="true" /> },
           { id: "all", label: t("tabAll"), icon: <ListIcon size={16} aria-hidden="true" /> },
         ]}
       />

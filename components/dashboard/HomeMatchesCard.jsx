@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { LockSimpleIcon, MapPinIcon, SparkleIcon } from "@phosphor-icons/react";
+import { LockSimpleIcon, MapPinIcon, PenIcon } from "@phosphor-icons/react";
 import { DashboardPanel, DashboardPanelHeader } from "./DashboardPanel";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -44,7 +44,7 @@ function MatchRow({ job, primary }) {
           )}
           <span>{t("fit", { fit: job.fit })}</span>
           {job.isNew && (
-            <span className="rounded-full bg-dash-accent/15 px-2 py-0.5 text-app-caption font-medium text-dash-accent">
+            <span className="status-badge status-badge-accent">
               {t("new")}
             </span>
           )}
@@ -61,7 +61,7 @@ function MatchRow({ job, primary }) {
           onClick={onClick}
           className={btn}
         >
-          <SparkleIcon size={16} aria-hidden="true" />
+          <PenIcon size={16} aria-hidden="true" />
           {t("tailor")}
         </Link>
       )}

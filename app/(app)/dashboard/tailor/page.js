@@ -21,7 +21,6 @@ import {
   CrownIcon,
   PencilSimpleIcon,
   EyeIcon,
-  SparkleIcon,
   ChatCenteredTextIcon,
   CheckIcon,
   BriefcaseIcon,
@@ -31,6 +30,7 @@ import {
   CaretDownIcon,
   CaretUpIcon,
   CheckCircleIcon,
+  PenIcon,
 } from "@phosphor-icons/react";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
 import { DownloadButton } from "@/components/ui/download-button";
@@ -1070,7 +1070,7 @@ function Tailor() {
                   </>
                 ) : (
                   <>
-                    <SparkleIcon size={16} aria-hidden="true" />
+                    <PenIcon size={16} aria-hidden="true" />
                     {t("tailorCta")}
                   </>
                 )}
@@ -1179,7 +1179,7 @@ function Tailor() {
                     </>
                   ) : (
                     <>
-                      <SparkleIcon size={14} aria-hidden="true" />
+                      <PenIcon size={14} aria-hidden="true" />
                       {t("tailorCta")}
                     </>
                   )}
@@ -1277,7 +1277,7 @@ function Tailor() {
                         </>
                       ) : (
                         <>
-                          <SparkleIcon size={16} aria-hidden="true" />
+                          <PenIcon size={16} aria-hidden="true" />
                           {t("tailorCta")}
                         </>
                       )}

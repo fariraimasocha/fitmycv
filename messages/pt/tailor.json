@@ -64,6 +64,7 @@
   },
   "resume": {
     "tailorToJob": "Adaptar para uma vaga",
+    "seeMatchingJobs": "Ver vagas para as quais você se qualifica",
     "uploadPanel": {
       "title": "Como funciona",
       "steps": {

@@ -64,6 +64,7 @@
   },
   "resume": {
     "tailorToJob": "خصصها لوظيفة",
+    "seeMatchingJobs": "اعرض الوظائف التي تناسبك",
     "uploadPanel": {
       "title": "كيف يعمل",
       "steps": {

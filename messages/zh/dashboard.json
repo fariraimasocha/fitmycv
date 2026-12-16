@@ -941,6 +941,10 @@
   },
   "jobs": {
     "title": "查找职位",
-    "description": "每天两次从公司招聘页面获取的远程职位。"
+    "description": "每天两次从公司招聘页面获取的远程职位。",
+    "tabForYou": "为你推荐",
+    "tabAll": "全部职位",
+    "forYouDescription": "按与你上传的简历的匹配程度排序的职位。",
+    "tabsLabel": "职位视图"
   }
 }

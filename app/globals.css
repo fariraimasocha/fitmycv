@@ -178,6 +178,11 @@
 
 :root {
   --control-height: 2.75rem;
+  /* Button width rules: labels change length across locales, so no fixed
+     widths. One side padding, and a floor so short labels (Save, Apply)
+     don't look stubby beside longer ones. Icon-only buttons are square. */
+  --control-pad-x: 0.875rem;
+  --control-min-width: 5.5rem;
   /* Compact controls only on wider screens. On phones every control keeps the
      full 44px touch target. */
   --control-height-sm: 2.75rem;
@@ -1045,13 +1050,14 @@
     --radius-2xl: calc(var(--radius) + 8px);
   }
 
-  /* One 40px control height on desktop. Phones keep the 44px touch target
-     from :root. */
+  /* One 36px control height on desktop, the same as the theme toggle in
+     the top bar (size-9), so every button, input and tab lines up with it.
+     32px read too thin. Phones keep the 44px touch target from :root. */
   @media (min-width: 48rem) {
     .dashboard-shell,
     body:has(.dashboard-shell) {
-      --control-height: 2.5rem;
-      --control-height-sm: 2.5rem;
+      --control-height: 2.25rem;
+      --control-height-sm: 2.25rem;
     }
   }
 
@@ -1072,7 +1078,7 @@
 
   .dark body:has(.dashboard-shell) [data-slot="dialog-overlay"],
   .dark body:has(.dashboard-shell) [data-slot="sheet-overlay"] {
-    background: color-mix(in oklab, #0a0c19 72%, transparent);
+    background: color-mix(in oklab, #1f1f1f 72%, transparent);
   }
 
   body:has(.dashboard-shell) [data-slot="dropdown-menu-content"],
@@ -1177,15 +1183,17 @@
 
   .dark .dashboard-shell,
   .dark body:has(.dashboard-shell) {
-    --surface-0: #0a0c19;
-    --surface-1: #0f111e;
-    --surface-2: #131524;
-    --surface-3: #232436;
-    --ink-0: #ffffff;
-    --ink-1: #cfcfcf;
-    --ink-2: #99a1af;
-    --ink-3: #808080;
-    --line: rgba(153, 161, 175, 0.14);
+    /* Same warm greys and cream ink as the dark landing (.dark .landing-root),
+       so the site and the app read as one product. */
+    --surface-0: #1f1f1f;
+    --surface-1: #262626;
+    --surface-2: #2a2a2a;
+    --surface-3: #333333;
+    --ink-0: #f2f0e3;
+    --ink-1: #e8e4d9;
+    --ink-2: #a8a49a;
+    --ink-3: #8f8b81;
+    --line: oklch(1 0 0 / 0.1);
 
     --dash-ink: var(--ink-0);
     --dash-muted: var(--ink-2);
@@ -1258,6 +1266,30 @@
   /* The sidebar is a shade darker than the page, split by a line edge. */
   .dashboard-shell [data-slot="sidebar-container"] {
     border-color: var(--dash-line);
+  }
+
+  /* Collapse and expand glide: the gap (which pushes the page) and the
+     fixed panel change width together on the app's ease-out curve, so the
+     content slides with the sidebar instead of jumping. The panel clips its
+     labels while it narrows. */
+  .dashboard-shell [data-slot="sidebar-gap"],
+  .dashboard-shell [data-slot="sidebar-container"] {
+    transition:
+      width var(--dur) var(--ease-out-quart),
+      left var(--dur) var(--ease-out-quart),
+      right var(--dur) var(--ease-out-quart);
+    will-change: width;
+  }
+
+  .dashboard-shell [data-slot="sidebar-inner"] {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dashboard-shell [data-slot="sidebar-gap"],
+    .dashboard-shell [data-slot="sidebar-container"] {
+      transition: none;
+    }
   }
 
   .dashboard-shell .dashboard-tab-pill[data-active="true"] {
@@ -1507,8 +1539,9 @@
     justify-content: center;
     gap: 0.5rem;
     height: var(--control-height);
+    min-width: var(--control-min-width);
     border-radius: var(--radius-control);
-    padding: 0 1rem;
+    padding: 0 var(--control-pad-x);
     font-family: var(--font-outfit), sans-serif;
     font-size: 0.875rem;
     font-weight: 600;
@@ -1524,8 +1557,14 @@
   .dashboard-primary-btn-sm,
   .dashboard-secondary-btn-sm {
     height: var(--control-height-sm);
-    padding: 0 0.875rem;
+    padding: 0 var(--control-pad-x);
     font-size: 0.8125rem;
+  }
+
+  /* Icon-only buttons (aria-label or a size-control square) stay square. */
+  .dashboard-primary-btn:is([aria-label], [class*="size-control"]),
+  .dashboard-secondary-btn:is([aria-label], [class*="size-control"]) {
+    min-width: 0;
   }
 
   /* The shadcn <Button> default variant shares this, so both kinds of
@@ -1555,10 +1594,13 @@
     background: var(--landing-paper-soft);
   }
 
+  /* Same recipe as the landing CTA: ink on paper. Near-black with paper
+     text in light, cream with grey text in dark. Coral stays for small
+     emphasis (active nav, dots, bars) so it never fights the background. */
   body:has(.dashboard-shell) .dashboard-primary-btn,
   body:has(.dashboard-shell) [data-slot="button"][data-variant="primary"] {
-    background: var(--dash-accent);
-    color: var(--surface-1);
+    background: var(--ink-0);
+    color: var(--surface-0);
     border-radius: var(--radius-control);
     box-shadow: none;
     transform: none;
@@ -1566,21 +1608,51 @@
 
   body:has(.dashboard-shell) .dashboard-primary-btn:hover:not(:disabled),
   body:has(.dashboard-shell) [data-slot="button"][data-variant="primary"]:hover:not(:disabled) {
-    background: color-mix(in oklab, var(--dash-accent) 88%, var(--surface-0));
+    background: color-mix(in oklab, var(--ink-0) 86%, var(--surface-0));
     transform: none;
   }
 
+  /* Outlined like the landing's Log in button: no fill of its own, so it
+     sits on any card surface without a muddy grey block. */
   body:has(.dashboard-shell) .dashboard-secondary-btn {
-    border-color: var(--line);
-    background: var(--surface-2);
+    border-color: color-mix(in oklab, var(--ink-0) 18%, transparent);
+    background: transparent;
     color: var(--ink-0);
     border-radius: var(--radius-control);
   }
 
   body:has(.dashboard-shell) .dashboard-secondary-btn:hover {
-    border-color: var(--line-strong);
-    background: var(--surface-3);
+    border-color: color-mix(in oklab, var(--ink-0) 32%, transparent);
+    background: color-mix(in oklab, var(--ink-0) 6%, transparent);
   }
+
+  /* Status badge: a neutral outline pill, with colour only in the dot, so
+     badges sit on grey and paper without a tinted block. */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in oklab, var(--ink-0) 16%, transparent);
+    border-radius: 999px;
+    padding: 0.125rem 0.5rem;
+    color: var(--ink-1);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+  }
+
+  .status-badge::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--badge-tone, var(--ink-2));
+  }
+
+  .status-badge-success { --badge-tone: var(--dash-success); }
+  .status-badge-accent { --badge-tone: var(--dash-accent); }
 
   .dashboard-primary-btn:active,
   .dashboard-secondary-btn:active,

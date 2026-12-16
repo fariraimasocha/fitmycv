@@ -64,6 +64,7 @@
   },
   "resume": {
     "tailorToJob": "Adapter à une offre",
+    "seeMatchingJobs": "Voir les offres qui vous correspondent",
     "uploadPanel": {
       "title": "Comment ça marche",
       "steps": {

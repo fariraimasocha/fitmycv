@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
-import { FileTextIcon, LinkIcon, SparkleIcon, UploadSimpleIcon } from "@phosphor-icons/react";
+import { FileTextIcon, LinkIcon, UploadSimpleIcon, PenIcon } from "@phosphor-icons/react";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics";
 
@@ -60,7 +60,7 @@ export function HomeJobLinkForm({ hasCV, delay = 0.05 }) {
               />
             </div>
             <button type="submit" className="dashboard-primary-btn tap-target w-full sm:w-auto">
-              <SparkleIcon size={16} aria-hidden="true" />
+              <PenIcon size={16} aria-hidden="true" />
               {t("tailorMyCv")}
             </button>
           </form>

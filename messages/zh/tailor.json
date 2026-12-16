@@ -64,6 +64,7 @@
   },
   "resume": {
     "tailorToJob": "针对职位定制",
+    "seeMatchingJobs": "查看符合条件的职位",
     "uploadPanel": {
       "title": "使用方法",
       "steps": {

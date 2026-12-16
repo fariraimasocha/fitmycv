@@ -17,6 +17,7 @@ import {
   CrownIcon,
 } from "@phosphor-icons/react";
 import Link from "next/link";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { useState } from "react";
@@ -229,9 +230,16 @@ export function AppSidebar({ ...props }) {
                 type="button"
                 className="flex w-full items-center gap-2.5 rounded-control p-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dash-accent/40 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-1"
               >
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-control bg-dash-accent text-sm font-semibold text-surface-0">
-                  {initials}
-                </span>
+                {/* Google sign-ins carry a profile photo. Initials only show
+                    when there is none or it fails to load. */}
+                <Avatar className="size-8 rounded-control">
+                  {user.image && (
+                    <AvatarImage src={user.image} alt="" referrerPolicy="no-referrer" />
+                  )}
+                  <AvatarFallback className="rounded-control border border-line bg-surface-3 text-xs font-semibold text-ink-0">
+                    {initials}
+                  </AvatarFallback>
+                </Avatar>
                 <span className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
                   <span className="block truncate text-app-label text-ink-0">
                     {user.name?.split(" ")[0] || t("account")}

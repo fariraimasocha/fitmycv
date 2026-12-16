@@ -1262,6 +1262,30 @@
     border-color: var(--dash-line);
   }
 
+  /* Collapse and expand glide: the gap (which pushes the page) and the
+     fixed panel change width together on the app's ease-out curve, so the
+     content slides with the sidebar instead of jumping. The panel clips its
+     labels while it narrows. */
+  .dashboard-shell [data-slot="sidebar-gap"],
+  .dashboard-shell [data-slot="sidebar-container"] {
+    transition:
+      width var(--dur) var(--ease-out-quart),
+      left var(--dur) var(--ease-out-quart),
+      right var(--dur) var(--ease-out-quart);
+    will-change: width;
+  }
+
+  .dashboard-shell [data-slot="sidebar-inner"] {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dashboard-shell [data-slot="sidebar-gap"],
+    .dashboard-shell [data-slot="sidebar-container"] {
+      transition: none;
+    }
+  }
+
   .dashboard-shell .dashboard-tab-pill[data-active="true"] {
     background: var(--surface-2);
     color: var(--ink-0);

@@ -1557,10 +1557,13 @@
     background: var(--landing-paper-soft);
   }
 
+  /* Same recipe as the landing CTA: ink on paper. Near-black with paper
+     text in light, cream with grey text in dark. Coral stays for small
+     emphasis (active nav, dots, bars) so it never fights the background. */
   body:has(.dashboard-shell) .dashboard-primary-btn,
   body:has(.dashboard-shell) [data-slot="button"][data-variant="primary"] {
-    background: var(--dash-accent);
-    color: var(--surface-1);
+    background: var(--ink-0);
+    color: var(--surface-0);
     border-radius: var(--radius-control);
     box-shadow: none;
     transform: none;
@@ -1568,21 +1571,51 @@
 
   body:has(.dashboard-shell) .dashboard-primary-btn:hover:not(:disabled),
   body:has(.dashboard-shell) [data-slot="button"][data-variant="primary"]:hover:not(:disabled) {
-    background: color-mix(in oklab, var(--dash-accent) 88%, var(--surface-0));
+    background: color-mix(in oklab, var(--ink-0) 86%, var(--surface-0));
     transform: none;
   }
 
+  /* Outlined like the landing's Log in button: no fill of its own, so it
+     sits on any card surface without a muddy grey block. */
   body:has(.dashboard-shell) .dashboard-secondary-btn {
-    border-color: var(--line);
-    background: var(--surface-2);
+    border-color: color-mix(in oklab, var(--ink-0) 18%, transparent);
+    background: transparent;
     color: var(--ink-0);
     border-radius: var(--radius-control);
   }
 
   body:has(.dashboard-shell) .dashboard-secondary-btn:hover {
-    border-color: var(--line-strong);
-    background: var(--surface-3);
+    border-color: color-mix(in oklab, var(--ink-0) 32%, transparent);
+    background: color-mix(in oklab, var(--ink-0) 6%, transparent);
   }
+
+  /* Status badge: a neutral outline pill, with colour only in the dot, so
+     badges sit on grey and paper without a tinted block. */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in oklab, var(--ink-0) 16%, transparent);
+    border-radius: 999px;
+    padding: 0.125rem 0.5rem;
+    color: var(--ink-1);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+  }
+
+  .status-badge::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background: var(--badge-tone, var(--ink-2));
+  }
+
+  .status-badge-success { --badge-tone: var(--dash-success); }
+  .status-badge-accent { --badge-tone: var(--dash-accent); }
 
   .dashboard-primary-btn:active,
   .dashboard-secondary-btn:active,

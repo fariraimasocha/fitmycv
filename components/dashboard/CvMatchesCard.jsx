@@ -67,7 +67,7 @@ function MatchRow({ job, saved, saving, onSave }) {
             {job.title}
           </p>
           {fitLabel && (
-            <span className="shrink-0 rounded-full bg-[var(--dash-success-soft)] px-2 py-0.5 text-app-caption font-semibold tabular-nums text-[var(--dash-success)]">
+            <span className="status-badge status-badge-success tabular-nums">
               {fitLabel}
             </span>
           )}

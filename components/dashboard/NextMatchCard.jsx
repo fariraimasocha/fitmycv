@@ -180,7 +180,7 @@ export default function NextMatchCard({ excludeUrl, fallback = true, onPasteAnot
       <p className="flex items-center gap-2 text-xs font-medium text-ink-2">
         {t("nextTitle")}
         {job.isNew && (
-          <span className="rounded-full bg-[var(--dash-success-soft)] px-2 py-0.5 text-[var(--dash-success)]">
+          <span className="status-badge status-badge-accent">
             {t("isNew")}
           </span>
         )}

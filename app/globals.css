@@ -479,25 +479,23 @@
     --border: var(--landing-line);
   }
 
-  /* Dark marketing theme on the same navy steps as the dashboard shell
-     (surface-0 to surface-3), so moving between them keeps one background.
-     Light tokens live on :root;
+  /* Dark marketing theme, after zen-browser.app. Light tokens live on :root;
      dark is the current default look. Dashboard keeps its own shell tokens. */
   .dark .landing-root {
-    --landing-bg: #0a0c19;
-    --landing-paper: #0a0c19;
-    --landing-paper-strong: #0f111e;
-    --landing-paper-soft: #131524;
-    --landing-surface: #131524;
-    --landing-surface-elevated: #232436;
+    --landing-bg: #1f1f1f;
+    --landing-paper: #1f1f1f;
+    --landing-paper-strong: #262626;
+    --landing-paper-soft: #2a2a2a;
+    --landing-surface: #2b2b2b;
+    --landing-surface-elevated: #333333;
     --landing-ink: #e8e4d9;
     --landing-ink-soft: #a8a49a;
     --landing-ink-faint: #8f8b81;
     --landing-line: oklch(1 0 0 / 0.1);
     --landing-primary: #f2f0e3;
     --landing-primary-dark: #e8e4d9;
-    --landing-primary-soft: #232436;
-    --landing-on-primary: #0a0c19;
+    --landing-primary-soft: #333333;
+    --landing-on-primary: #1f1f1f;
     --landing-accent: #f76f53;
     --landing-accent-dark: #f76f53;
     --landing-accent-soft: oklch(0.68 0.14 35 / 0.16);
@@ -506,7 +504,7 @@
     --landing-success: #6cc28a;
     --landing-success-soft: oklch(0.72 0.12 150 / 0.16);
     --landing-ink-inverse-soft: #a8a49a;
-    --landing-ink-deep: #0f111e;
+    --landing-ink-deep: #262626;
     --landing-shadow: 0 18px 45px oklch(0 0 0 / 0.35), 0 4px 12px oklch(0 0 0 / 0.25);
     --landing-shadow-sm: 0 8px 20px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.2);
     --background: var(--landing-bg);
@@ -570,20 +568,20 @@
   }
 
   .dark .landing-dark {
-    --landing-bg: #0a0c19;
-    --landing-paper: #0a0c19;
-    --landing-paper-strong: #0f111e;
-    --landing-paper-soft: #131524;
-    --landing-surface: #131524;
-    --landing-surface-elevated: #232436;
+    --landing-bg: #1f1f1f;
+    --landing-paper: #1f1f1f;
+    --landing-paper-strong: #262626;
+    --landing-paper-soft: #2a2a2a;
+    --landing-surface: #2b2b2b;
+    --landing-surface-elevated: #333333;
     --landing-ink: #e8e4d9;
     --landing-ink-soft: #a8a49a;
     --landing-ink-faint: #8f8b81;
     --landing-line: oklch(1 0 0 / 0.1);
     --landing-primary: #f2f0e3;
     --landing-primary-dark: #e8e4d9;
-    --landing-primary-soft: #232436;
-    --landing-on-primary: #0a0c19;
+    --landing-primary-soft: #333333;
+    --landing-on-primary: #1f1f1f;
     --landing-accent: #f76f53;
     --landing-accent-dark: #f76f53;
     --landing-accent-soft: oklch(0.68 0.14 35 / 0.16);
@@ -592,7 +590,7 @@
     --landing-success: #6cc28a;
     --landing-success-soft: oklch(0.72 0.12 150 / 0.16);
     --landing-ink-inverse-soft: #a8a49a;
-    --landing-ink-deep: #0f111e;
+    --landing-ink-deep: #262626;
     --landing-shadow: 0 18px 45px oklch(0 0 0 / 0.35), 0 4px 12px oklch(0 0 0 / 0.25);
     --landing-shadow-sm: 0 8px 20px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.2);
   }
@@ -1074,7 +1072,7 @@
 
   .dark body:has(.dashboard-shell) [data-slot="dialog-overlay"],
   .dark body:has(.dashboard-shell) [data-slot="sheet-overlay"] {
-    background: color-mix(in oklab, #0a0c19 72%, transparent);
+    background: color-mix(in oklab, #1f1f1f 72%, transparent);
   }
 
   body:has(.dashboard-shell) [data-slot="dropdown-menu-content"],
@@ -1179,15 +1177,17 @@
 
   .dark .dashboard-shell,
   .dark body:has(.dashboard-shell) {
-    --surface-0: #0a0c19;
-    --surface-1: #0f111e;
-    --surface-2: #131524;
-    --surface-3: #232436;
-    --ink-0: #ffffff;
-    --ink-1: #cfcfcf;
-    --ink-2: #99a1af;
-    --ink-3: #808080;
-    --line: rgba(153, 161, 175, 0.14);
+    /* Same warm greys and cream ink as the dark landing (.dark .landing-root),
+       so the site and the app read as one product. */
+    --surface-0: #1f1f1f;
+    --surface-1: #262626;
+    --surface-2: #2a2a2a;
+    --surface-3: #333333;
+    --ink-0: #f2f0e3;
+    --ink-1: #e8e4d9;
+    --ink-2: #a8a49a;
+    --ink-3: #8f8b81;
+    --line: oklch(1 0 0 / 0.1);
 
     --dash-ink: var(--ink-0);
     --dash-muted: var(--ink-2);

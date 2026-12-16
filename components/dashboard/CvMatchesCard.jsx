@@ -16,7 +16,7 @@ import { DashboardPanel, DashboardPanelHeader } from "./DashboardPanel";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
-const MATCH_COUNT = 6;
+const MATCH_COUNT = 12;
 
 async function fetchCvMatches() {
   const res = await fetch(`/api/matches/cv?n=${MATCH_COUNT}`);
@@ -32,7 +32,7 @@ function SkillChips({ matched, missing }) {
       {matched.map((skill) => (
         <span
           key={`m-${skill}`}
-          className="rounded-full bg-[var(--dash-success-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--dash-success)]"
+          className="rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-ink-1"
         >
           {skill}
         </span>
@@ -56,13 +56,22 @@ function MatchRow({ job, saved, saving, onSave }) {
       : job.fit > 0
         ? "Matches your CV"
         : null;
+  // Some postings list hundreds of offices. Show the first one.
+  const location = job.location?.split(";")[0].trim();
 
   return (
     <li className="flex flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:gap-4">
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-app-label font-semibold leading-snug text-ink-0">
-          {job.title}
-        </p>
+        <div className="flex items-start gap-2">
+          <p className="line-clamp-2 min-w-0 flex-1 text-app-label font-semibold leading-snug text-ink-0">
+            {job.title}
+          </p>
+          {fitLabel && (
+            <span className="shrink-0 rounded-full bg-[var(--dash-success-soft)] px-2 py-0.5 text-app-caption font-semibold tabular-nums text-[var(--dash-success)]">
+              {fitLabel}
+            </span>
+          )}
+        </div>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-app-caption text-ink-3">
           {job.locked ? (
             <span className="inline-flex items-center gap-1">
@@ -72,14 +81,13 @@ function MatchRow({ job, saved, saving, onSave }) {
           ) : (
             job.company && <span>{job.company}</span>
           )}
-          {job.location && (
-            <span className="flex items-center gap-1">
+          {location && (
+            <span className="flex min-w-0 max-w-full items-center gap-1" title={job.location}>
               <MapPinIcon className="size-3.5 shrink-0" aria-hidden="true" />
-              {job.location}
+              <span className="truncate">{location}</span>
             </span>
           )}
           {job.salary && <span>{job.salary}</span>}
-          {fitLabel && <span className="font-medium text-ink-2">{fitLabel}</span>}
         </p>
         <SkillChips matched={job.matched} missing={job.missing} />
       </div>
@@ -232,12 +240,20 @@ export function CvMatchesCard({ className, delay = 0.15 }) {
   return (
     <DashboardPanel delay={delay} className={className}>
       <DashboardPanelHeader
-        title="Matched to your CV"
-        description="Roles ranked against the CV you uploaded, not just the title."
+        title="Jobs we found for you"
+        description="Ranked against the roles and skills in your CV."
         href="/dashboard/resume"
         linkLabel="My CV"
       />
       {body}
+      {jobs.length > 0 && (
+        <p className="mt-4 border-t border-line pt-4 text-app-caption text-ink-3">
+          Want to browse everything?{" "}
+          <Link href="/dashboard/jobs?tab=all" className="font-medium text-ink-1 underline underline-offset-2">
+            See all jobs
+          </Link>
+        </p>
+      )}
     </DashboardPanel>
   );
 }

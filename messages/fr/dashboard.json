@@ -941,6 +941,10 @@
   },
   "jobs": {
     "title": "Trouver un emploi",
-    "description": "Des postes à distance repris des pages carrières des entreprises deux fois par jour."
+    "description": "Des postes à distance repris des pages carrières des entreprises deux fois par jour.",
+    "tabForYou": "Pour vous",
+    "tabAll": "Toutes les offres",
+    "forYouDescription": "Offres classées selon leur adéquation avec le CV que vous avez importé.",
+    "tabsLabel": "Vues des offres"
   }
 }

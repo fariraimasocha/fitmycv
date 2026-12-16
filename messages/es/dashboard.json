@@ -941,6 +941,10 @@
   },
   "jobs": {
     "title": "Buscar empleo",
-    "description": "Puestos remotos tomados de las páginas de empleo de las empresas dos veces al día."
+    "description": "Puestos remotos tomados de las páginas de empleo de las empresas dos veces al día.",
+    "tabForYou": "Para ti",
+    "tabAll": "Todos los empleos",
+    "forYouDescription": "Empleos ordenados según lo bien que encajan con el CV que subiste.",
+    "tabsLabel": "Vistas de empleos"
   }
 }

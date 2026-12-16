@@ -941,6 +941,10 @@
   },
   "jobs": {
     "title": "Encontrar vagas",
-    "description": "Vagas remotas tiradas das páginas de carreira das empresas duas vezes por dia."
+    "description": "Vagas remotas tiradas das páginas de carreira das empresas duas vezes por dia.",
+    "tabForYou": "Para você",
+    "tabAll": "Todas as vagas",
+    "forYouDescription": "Vagas ordenadas pelo quanto combinam com o CV que você enviou.",
+    "tabsLabel": "Visualizações de vagas"
   }
 }

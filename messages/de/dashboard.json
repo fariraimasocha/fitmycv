@@ -941,6 +941,10 @@
   },
   "jobs": {
     "title": "Jobs finden",
-    "description": "Remote-Stellen, zweimal täglich von den Karriereseiten der Unternehmen geholt."
+    "description": "Remote-Stellen, zweimal täglich von den Karriereseiten der Unternehmen geholt.",
+    "tabForYou": "Für dich",
+    "tabAll": "Alle Jobs",
+    "forYouDescription": "Jobs, sortiert danach, wie gut sie zu deinem hochgeladenen Lebenslauf passen.",
+    "tabsLabel": "Jobansichten"
   }
 }

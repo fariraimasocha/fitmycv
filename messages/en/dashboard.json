@@ -941,6 +941,10 @@
   },
   "jobs": {
     "title": "Find jobs",
-    "description": "Remote roles pulled from company career pages twice a day."
+    "description": "Remote roles pulled from company career pages twice a day.",
+    "tabForYou": "For you",
+    "tabAll": "All jobs",
+    "forYouDescription": "Jobs ranked by how well they fit the CV you uploaded.",
+    "tabsLabel": "Job views"
   }
 }

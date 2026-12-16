@@ -2,6 +2,7 @@ import { connectDB } from "@/utils/connect";
 import { isCronRequest } from "@/lib/sign";
 import Job from "@/models/Job";
 import { backfillStoredLogos, crawlJobs } from "@/lib/job-crawler";
+import { crawlTregJobs } from "@/lib/treg-pool";
 
 export async function GET(request) {
   if (!isCronRequest(request)) {
@@ -11,12 +12,18 @@ export async function GET(request) {
   try {
     await connectDB();
 
+    // Same pool, second source. A treg failure is reported, never fatal.
+    const treg = await crawlTregJobs().catch((error) => ({
+      error: error?.message ?? String(error),
+    }));
+
     const { jobs, seen, skipped, crossSourceDupes, staleAfterEnrich, logos, errors } =
       await crawlJobs();
 
     if (jobs.length === 0) {
       const backfill = await backfillStoredLogos(Job);
       return Response.json({
+        treg,
         seen,
         upserted: 0,
         skipped,
@@ -73,6 +80,7 @@ export async function GET(request) {
     const backfill = await backfillStoredLogos(Job);
 
     return Response.json({
+      treg,
       seen,
       parsed: jobs.length,
       upserted: result.upsertedCount ?? 0,

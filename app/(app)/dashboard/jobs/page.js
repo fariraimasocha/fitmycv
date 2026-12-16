@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { DashboardPageShell, DashboardPageHeader } from "@/components/dashboard";
+import { DashboardPageShell, DashboardPageHeader, CvMatchesCard } from "@/components/dashboard";
 import JobsBrowser from "@/app/(site)/jobs/JobsBrowser";
 
 // The same feed as the public /jobs page, inside the app shell, so Find jobs
@@ -12,6 +12,7 @@ export default function DashboardJobsPage() {
   return (
     <DashboardPageShell>
       <DashboardPageHeader title={t("title")} description={t("description")} />
+      <CvMatchesCard />
       <JobsBrowser className="flex flex-col gap-4" />
     </DashboardPageShell>
   );

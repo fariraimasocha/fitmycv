@@ -430,6 +430,12 @@ function MyResumePageInner() {
               {t("downloadPdf")}
             </button>
             {!isDraft && savedCV && (
+              <Link href="/dashboard/jobs" className="dashboard-secondary-btn">
+                <BriefcaseIcon size={16} aria-hidden="true" />
+                {t("seeMatchingJobs")}
+              </Link>
+            )}
+            {!isDraft && savedCV && (
               <Link href="/dashboard/tailor" className="dashboard-primary-btn">
                 <SparkleIcon size={16} aria-hidden="true" />
                 {t("tailorToJob")}

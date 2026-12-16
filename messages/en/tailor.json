@@ -64,6 +64,7 @@
   },
   "resume": {
     "tailorToJob": "Tailor to a job",
+    "seeMatchingJobs": "See jobs you qualify for",
     "uploadPanel": {
       "title": "How it works",
       "steps": {

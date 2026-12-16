@@ -3,7 +3,8 @@ import { isCronRequest } from "@/lib/sign";
 import User from "@/models/User";
 import ReferenceCV from "@/models/ReferenceCV";
 import JobDigestItem from "@/models/JobDigestItem";
-import { searchJobs, buildQueries, scoreJob } from "@/lib/jsearch";
+import { buildQueries, scoreJob } from "@/lib/jsearch";
+import { searchJobsForUser } from "@/lib/treg-pool";
 import { buildJobDigestEmail } from "@/lib/job-digest-email";
 import { sendEmail } from "@/lib/email";
 import { getTopMatches } from "@/lib/matches";
@@ -43,15 +44,12 @@ export async function GET(request) {
         continue;
       }
 
-      const results = await Promise.all(
-        queries.map((q) =>
-          searchJobs(q, {
-            date_posted: "week",
-            remote_jobs_only: prefs.remoteOnly !== false,
-            country: prefs.country || "us",
-          })
-        )
-      );
+      // treg first, JSearch when treg has no token, no rows or an error. The
+      // treg rows are also upserted into the shared Job pool.
+      const { results, errors: searchErrors } = await searchJobsForUser(cv, prefs);
+      for (const searchError of searchErrors) {
+        console.error(`Job digest search for ${user.email}:`, searchError);
+      }
 
       // jobIds already emailed to this user inside the dedup window.
       const sent = await JobDigestItem.find({ userId: user._id, sentAt: { $gte: since } })

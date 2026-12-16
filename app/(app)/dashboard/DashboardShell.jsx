@@ -81,7 +81,7 @@ export default function DashboardShell({ children }) {
               <SidebarTrigger className="shrink-0" />
               <span className="h-5 w-px shrink-0 bg-line" aria-hidden />
               <DashboardBreadcrumb />
-              <ThemeToggle size="sm" chrome="dashboard" />
+              <ThemeToggle chrome="dashboard" />
               <div id={TOPBAR_ACTIONS_ID} className="hidden shrink-0 items-center gap-2 sm:flex" />
             </header>
             <main className="min-w-0 flex-1 overflow-x-clip bg-surface-0">

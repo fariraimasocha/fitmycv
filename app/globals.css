@@ -1050,14 +1050,14 @@
     --radius-2xl: calc(var(--radius) + 8px);
   }
 
-  /* One 32px control height on desktop, the same as the theme toggle in
-     the top bar (size-8), so every button, input and tab lines up with it.
-     Phones keep the 44px touch target from :root. */
+  /* One 36px control height on desktop, the same as the theme toggle in
+     the top bar (size-9), so every button, input and tab lines up with it.
+     32px read too thin. Phones keep the 44px touch target from :root. */
   @media (min-width: 48rem) {
     .dashboard-shell,
     body:has(.dashboard-shell) {
-      --control-height: 2rem;
-      --control-height-sm: 2rem;
+      --control-height: 2.25rem;
+      --control-height-sm: 2.25rem;
     }
   }
 

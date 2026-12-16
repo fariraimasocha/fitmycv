@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import {
   ArrowSquareOutIcon,
@@ -146,6 +146,7 @@ function MatchRow({ job, saved, saving, onSave }) {
 // /api/matches/cv, so nothing here is made up.
 export function CvMatchesCard({ className, delay = 0.15 }) {
   const [savedUrls, setSavedUrls] = useState(() => new Set());
+  const queryClient = useQueryClient();
   const { data, isError, isLoading } = useQuery({
     queryKey: ["cv-matches", MATCH_COUNT],
     queryFn: fetchCvMatches,
@@ -164,6 +165,7 @@ export function CvMatchesCard({ className, delay = 0.15 }) {
     },
     onSuccess: (url) => {
       setSavedUrls((prev) => new Set(prev).add(url));
+      queryClient.invalidateQueries({ queryKey: ["saved-jobs"] });
       toast.success("Saved to your jobs");
     },
     onError: (error) => toast.error(error.message),

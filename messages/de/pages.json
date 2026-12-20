@@ -296,5 +296,67 @@
       "copied": "Kopiert",
       "failed": "Kopieren ist in diesem Browser blockiert. Markiere den Text und kopiere ihn."
     }
+  },
+  "forEmployers": {
+    "meta": {
+      "title": "Mit FitMyCV einstellen | Für Arbeitgeber",
+      "description": "Erreiche Kandidaten, die ihren Lebenslauf auf deine Stelle zuschneiden. FitMyCV listet deine Stelle und bringt dir Bewerbungen, die für sie geschrieben sind."
+    },
+    "eyebrow": "Für Arbeitgeber",
+    "titleStart": "Stell Leute ein, die",
+    "titleHighlight": "deine Anzeige lesen.",
+    "intro": "FitMyCV hilft Kandidaten, ihren Lebenslauf auf die Stelle zuzuschneiden, auf die sie sich bewerben. Wenn deine Stelle hier gelistet ist, sind die Bewerbungen, die ankommen, für sie geschrieben und nicht überall hingeschickt.",
+    "benefits": {
+      "reach": "Erreiche Kandidaten, die sich jetzt bewerben",
+      "fit": "Bewerbungen, die zur Anzeige passen",
+      "direct": "Eine Ansprechperson statt Portal"
+    },
+    "ctaPrimary": "Sprich mit uns über eine Stelle",
+    "example": {
+      "tag": "Beispielanzeige",
+      "title": "Senior Frontend Entwickler",
+      "meta": "Acme, Remote",
+      "skills": {
+        "react": "React",
+        "typescript": "TypeScript",
+        "design": "Design-Systeme"
+      },
+      "note": "Kandidaten bewerben sich mit einem Lebenslauf, der für diese Stelle geschrieben ist."
+    },
+    "offerTitle": "Warum eine Stelle auf FitMyCV",
+    "offerIntro": "Die Kandidaten hier suchen gerade, und das Produkt bringt sie dazu, deine Anzeige genau zu lesen.",
+    "offer": {
+      "reach": {
+        "title": "Kandidaten, die sich jetzt bewerben",
+        "body": "Deine Stelle steht im FitMyCV Jobboard neben den Stellen, für die gerade Lebensläufe zugeschnitten werden."
+      },
+      "fit": {
+        "title": "Bewerbungen, die zur Anzeige passen",
+        "body": "Kandidaten starten bei deinen Anforderungen, also spricht der gesendete Lebenslauf auf die Stelle an, die du geschrieben hast."
+      },
+      "direct": {
+        "title": "Eine Ansprechperson",
+        "body": "Schick uns die Stelle und wir antworten. Kein Arbeitgeberportal zum Einrichten."
+      }
+    },
+    "howTitle": "So funktioniert es",
+    "howIntro": "Drei Schritte, den mittleren übernehmen wir.",
+    "how": {
+      "send": {
+        "title": "Schick uns die Stelle",
+        "body": "Mail mit Titel, Firma, Ort, Gehalt wenn du es zeigst, und einem Link oder der Beschreibung."
+      },
+      "list": {
+        "title": "Wir listen sie",
+        "body": "Sie kommt ins FitMyCV Jobboard und in die Treffer, die Kandidaten sehen."
+      },
+      "apply": {
+        "title": "Kandidaten bewerben sich",
+        "body": "Ihr Lebenslauf wird auf deine Anzeige zugeschnitten, und sie bewerben sich so, wie es deine Anzeige sagt."
+      }
+    },
+    "ctaTitle": "Eine Stelle zu besetzen?",
+    "ctaBody": "Erzähl uns davon und wir melden uns mit den Optionen.",
+    "ctaButton": "Schreib uns"
   }
 }

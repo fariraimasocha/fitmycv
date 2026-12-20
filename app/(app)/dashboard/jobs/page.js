@@ -11,6 +11,7 @@ import {
   CvMatchesCard,
 } from "@/components/dashboard";
 import JobsBrowser from "@/app/(site)/jobs/JobsBrowser";
+import { AutopilotCard } from "@/components/autopilot/AutopilotCard";
 
 // Two views: jobs ranked against the user's CV, and the full feed from the
 // public /jobs page. The tab lives in ?tab= so a link can open either one.
@@ -35,6 +36,7 @@ function JobsTabs() {
         title={t("title")}
         description={tab === "all" ? t("description") : t("forYouDescription")}
       />
+      <AutopilotCard />
       <DashboardTabBar
         ariaLabel={t("tabsLabel")}
         activeTab={tab}

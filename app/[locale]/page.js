@@ -1,5 +1,6 @@
 import { FreeToolsLinks } from "@/components/landing/PublicProductSections";
 import PublicHowItWorks from "@/components/landing/PublicHowItWorks";
+import AutopilotSection from "@/components/landing/AutopilotSection";
 import Header from "@/components/Header";
 import Hero from "@/components/landing/Hero";
 import ProductPreview from "@/components/landing/ProductPreview";
@@ -73,6 +74,7 @@ export default async function Home({ params }) {
         <ProductPreview />
         <StatsStrip users={stats.users} tailored={stats.tailored} tracked={stats.tracked} />
         <PublicHowItWorks />
+        <AutopilotSection />
         <FreeToolsLinks />
         <TemplateStrip />
         <Testimonial />

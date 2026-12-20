@@ -69,6 +69,7 @@ const columns = [
   {
     key: "company",
     links: [
+      { key: "employers", href: "/for-employers" },
       { key: "support", href: "/support" },
       { key: "privacy", href: "/privacy-policy" },
       { key: "terms", href: "/terms-and-conditions" },

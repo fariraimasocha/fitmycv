@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
-// Teal's launcher tile: a hairline card with a tinted round icon over a short
-// label. Use a row of them for the "start something" choices on a page, not
-// for content. Tones map to existing soft tokens so the palette stays ours.
+// A tool launcher. Left aligned and informative, with the label and one line
+// of what it does, so the grid reads as a directory rather than a wall of
+// identical boxes. Tones map to existing soft tokens so the palette stays ours.
 const TONES = {
-  neutral: "bg-surface-2 text-ink-2",
+  neutral: "bg-surface-2 text-ink-1 group-hover:text-dash-accent",
   accent: "bg-dash-accent/15 text-dash-accent",
   success: "bg-[var(--dash-success-soft)] text-[var(--dash-success)]",
 };
@@ -15,15 +16,31 @@ const TONES = {
 export function DashboardTile({ href, onClick, icon: Icon, label, description, tone = "neutral", className }) {
   const body = (
     <>
-      <span className={cn("flex size-12 items-center justify-center rounded-full", TONES[tone] ?? TONES.neutral)}>
-        <Icon size={24} aria-hidden="true" />
+      <span className="flex w-full items-start justify-between gap-3">
+        <span
+          className={cn(
+            "flex size-9 items-center justify-center rounded-control transition-colors",
+            TONES[tone] ?? TONES.neutral,
+          )}
+        >
+          <Icon size={18} aria-hidden="true" />
+        </span>
+        <ArrowUpRightIcon
+          size={14}
+          aria-hidden="true"
+          className="mt-1 shrink-0 text-ink-3 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        />
       </span>
-      <span className="text-app-label font-medium text-ink-0">{label}</span>
-      {description && <span className="-mt-2 text-app-caption text-ink-3">{description}</span>}
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-app-label font-semibold text-ink-0">{label}</span>
+        {description && (
+          <span className="text-app-caption leading-5 text-ink-3">{description}</span>
+        )}
+      </span>
     </>
   );
   const cls = cn(
-    "dashboard-card flex min-h-40 flex-col items-center justify-center gap-4 rounded-plate p-4 text-center transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-accent/40",
+    "group flex min-h-28 flex-col justify-between gap-6 rounded-plate border border-line bg-surface-1 p-4 text-start transition-colors hover:border-line-strong hover:bg-surface-2/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-accent/40",
     className,
   );
   if (href) {
@@ -41,5 +58,5 @@ export function DashboardTile({ href, onClick, icon: Icon, label, description, t
 }
 
 export function DashboardTileGrid({ children, className }) {
-  return <div className={cn("grid grid-cols-2 gap-3 lg:grid-cols-4", className)}>{children}</div>;
+  return <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3", className)}>{children}</div>;
 }

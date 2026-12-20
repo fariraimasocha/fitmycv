@@ -1000,14 +1000,14 @@ function Tailor() {
       {showJobForm ? (
         // Teal's "start from job description": one narrow column, one question,
         // one button. The wide two-column layout only starts once a job is in.
-        <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 sm:pt-4">
+        <div className="mx-auto flex w-full max-w-xl flex-col gap-6 sm:pt-4">
           <StepRail current={currentStep} />
 
           <DashboardPanel delay={0.1} bodyClassName="sm:p-8">
-            <h2 className="font-outfit text-2xl font-semibold tracking-tight text-foreground text-balance">
+            <h2 className="font-outfit text-xl font-semibold tracking-tight text-foreground text-balance">
               {t("form.heading")}
             </h2>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">{t("form.subheading")}</p>
+            <p className="mt-1.5 text-app-body leading-6 text-ink-2">{t("form.subheading")}</p>
 
             <DashboardFilterPills
               className="mt-6 grid w-full grid-cols-2 sm:w-full [&>button]:justify-center"
@@ -1016,37 +1016,62 @@ function Tailor() {
               onChange={setJobInputMode}
             />
 
-            <form onSubmit={handleExtract} className="mt-4 flex flex-col gap-3">
-              {jobInputMode === "link" ? (
-                <div className="relative">
-                  <LinkIcon
-                    size={16}
-                    className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                    aria-hidden="true"
+            <form onSubmit={handleExtract} className="mt-4 flex flex-col gap-2">
+              <div className={cn("flex flex-col gap-2", jobInputMode === "link" && "sm:flex-row")}>
+                {jobInputMode === "link" ? (
+                  <div className="relative flex-1">
+                    <LinkIcon
+                      size={16}
+                      className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <Input
+                      type="url"
+                      placeholder="https://www.linkedin.com/jobs/view/…"
+                      value={url}
+                      onChange={(e) => setUrl(e.target.value)}
+                      aria-label={t("form.urlAria")}
+                      autoComplete="url"
+                      spellCheck={false}
+                      autoFocus
+                      className="w-full ps-9 text-base sm:text-sm"
+                    />
+                  </div>
+                ) : (
+                  <Textarea
+                    value={jobText}
+                    onChange={(e) => setJobText(e.target.value)}
+                    aria-label={t("form.textTitle")}
+                    placeholder={t("form.textPlaceholder")}
+                    rows={8}
+                    maxLength={15000}
+                    className="min-h-48 text-sm"
                   />
-                  <Input
-                    type="url"
-                    placeholder="https://www.linkedin.com/jobs/view/…"
-                    value={url}
-                    onChange={(e) => setUrl(e.target.value)}
-                    aria-label={t("form.urlAria")}
-                    autoComplete="url"
-                    spellCheck={false}
-                    autoFocus
-                    className="w-full ps-9 text-base sm:text-sm"
-                  />
-                </div>
-              ) : (
-                <Textarea
-                  value={jobText}
-                  onChange={(e) => setJobText(e.target.value)}
-                  aria-label={t("form.textTitle")}
-                  placeholder={t("form.textPlaceholder")}
-                  rows={8}
-                  maxLength={15000}
-                  className="min-h-48 text-sm"
-                />
-              )}
+                )}
+
+                <button
+                  type="submit"
+                  disabled={extractDisabled}
+                  aria-busy={extractMutation.isPending}
+                  className={cn(
+                    "dashboard-primary-btn",
+                    jobInputMode === "link" ? "shrink-0" : "w-full",
+                  )}
+                >
+                  {extractMutation.isPending ? (
+                    <>
+                      <SpinnerGapIcon size={16} className="animate-spin" aria-hidden="true" />
+                      {t("form.reading")}
+                      {elapsedBadge}
+                    </>
+                  ) : (
+                    <>
+                      <PenIcon size={16} aria-hidden="true" />
+                      {t("tailorCta")}
+                    </>
+                  )}
+                </button>
+              </div>
 
               <p className="text-xs leading-5 tabular-nums text-muted-foreground">
                 {jobInputMode === "link"
@@ -1056,31 +1081,11 @@ function Tailor() {
                     : t("form.chars", { count: jobText.trim().length })}
               </p>
 
-              <button
-                type="submit"
-                disabled={extractDisabled}
-                aria-busy={extractMutation.isPending}
-                className="dashboard-primary-btn mt-1 w-full"
-              >
-                {extractMutation.isPending ? (
-                  <>
-                    <SpinnerGapIcon size={16} className="animate-spin" aria-hidden="true" />
-                    {t("form.reading")}
-                    {elapsedBadge}
-                  </>
-                ) : (
-                  <>
-                    <PenIcon size={16} aria-hidden="true" />
-                    {t("tailorCta")}
-                  </>
-                )}
-              </button>
-
               {jobData && (
                 <button
                   type="button"
                   onClick={() => setEditingJob(false)}
-                  className="dashboard-secondary-btn w-full"
+                  className="tap-target mt-1 self-start text-app-caption font-medium text-ink-2 transition-colors hover:text-ink-0"
                 >
                   {t("form.keepJob")}
                 </button>
@@ -1339,17 +1344,6 @@ function Tailor() {
               </div>
             );
           })()}
-          {/* The end: one step to apply, one job to do next. Secondary buttons,
-              so Download stays the one primary action on this screen. */}
-          <section aria-labelledby="what-next-title" className="flex flex-col gap-2">
-            <h2 id="what-next-title" className="text-xs font-medium text-muted-foreground">
-              {tNext("title")}
-            </h2>
-            <div className="grid items-stretch gap-3 lg:grid-cols-2">
-              {savedId && <MarkAppliedCard state={markAppliedState} jobUrl={tailoredUrl} />}
-              <NextMatchCard excludeUrl={tailoredUrl} onPasteAnother={startOver} />
-            </div>
-          </section>
           {/* One row when everything fits at full width. When it does not, the
               actions wrap below the tabs instead of squeezing them. */}
           <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
@@ -1559,6 +1553,19 @@ function Tailor() {
               jobCompany={jobData?.company}
             />
           )}
+
+          {/* The ending, after the result itself: one step to apply, one job
+              to do next. Secondary buttons, so Download stays the one primary
+              action on this screen. */}
+          <section aria-labelledby="what-next-title" className="mt-2 flex flex-col gap-2">
+            <h2 id="what-next-title" className="text-xs font-medium text-muted-foreground">
+              {tNext("title")}
+            </h2>
+            <div className="grid items-stretch gap-3 lg:grid-cols-2">
+              {savedId && <MarkAppliedCard state={markAppliedState} jobUrl={tailoredUrl} />}
+              <NextMatchCard excludeUrl={tailoredUrl} onPasteAnother={startOver} />
+            </div>
+          </section>
         </Rise>
       )}
 

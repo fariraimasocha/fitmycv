@@ -296,5 +296,67 @@
       "copied": "Copiado",
       "failed": "A cópia está bloqueada neste navegador. Selecione o texto e copie."
     }
+  },
+  "forEmployers": {
+    "meta": {
+      "title": "Contratar com o FitMyCV | Para empresas",
+      "description": "Alcance candidatos que adaptam o currículo à sua vaga. O FitMyCV publica sua vaga e traz candidaturas escritas para ela."
+    },
+    "eyebrow": "Para empresas",
+    "titleStart": "Contrate pessoas que",
+    "titleHighlight": "leem a sua vaga.",
+    "intro": "O FitMyCV ajuda candidatos a adaptar o currículo à vaga em que estão se candidatando. Quando sua vaga está publicada aqui, as candidaturas que chegam são escritas para ela, não enviadas para todo lugar.",
+    "benefits": {
+      "reach": "Alcance candidatos que estão se candidatando agora",
+      "fit": "Candidaturas feitas para a vaga",
+      "direct": "Uma pessoa para conversar, sem portal"
+    },
+    "ctaPrimary": "Fale com a gente sobre uma vaga",
+    "example": {
+      "tag": "Vaga de exemplo",
+      "title": "Desenvolvedor frontend sênior",
+      "meta": "Acme, remoto",
+      "skills": {
+        "react": "React",
+        "typescript": "TypeScript",
+        "design": "Design systems"
+      },
+      "note": "Candidatos se candidatam com um currículo escrito para esta vaga."
+    },
+    "offerTitle": "Por que publicar no FitMyCV",
+    "offerIntro": "Os candidatos aqui já estão em busca, e o produto faz com que leiam sua vaga com atenção.",
+    "offer": {
+      "reach": {
+        "title": "Candidatos se candidatando agora",
+        "body": "Sua vaga aparece no mural do FitMyCV junto das vagas para as quais as pessoas adaptam currículos."
+      },
+      "fit": {
+        "title": "Candidaturas que combinam com a vaga",
+        "body": "Os candidatos partem dos seus requisitos, então o currículo enviado responde à vaga que você escreveu."
+      },
+      "direct": {
+        "title": "Uma pessoa para conversar",
+        "body": "Envie a vaga e respondemos. Sem portal de empresas para configurar."
+      }
+    },
+    "howTitle": "Como funciona",
+    "howIntro": "Três passos, e o do meio é nosso.",
+    "how": {
+      "send": {
+        "title": "Envie a vaga",
+        "body": "E-mail com título, empresa, local, salário se mostrar, e um link ou a descrição."
+      },
+      "list": {
+        "title": "Publicamos",
+        "body": "Ela entra no mural do FitMyCV e nas correspondências que os candidatos veem."
+      },
+      "apply": {
+        "title": "Os candidatos se candidatam",
+        "body": "O currículo deles é adaptado à sua vaga, e eles se candidatam como o anúncio indica."
+      }
+    },
+    "ctaTitle": "Tem uma vaga para preencher?",
+    "ctaBody": "Conte para a gente e responderemos com as opções.",
+    "ctaButton": "Envie um e-mail"
   }
 }

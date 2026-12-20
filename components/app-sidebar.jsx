@@ -8,6 +8,7 @@ import {
   BinocularsIcon,
   MagnifyingGlassIcon,
   KanbanIcon,
+  LightningIcon,
   DotsNineIcon,
   SlidersHorizontalIcon,
   RobotIcon,
@@ -68,6 +69,7 @@ const menuGroups = [
     labelKey: "jobs",
     items: [
       { title: "findJobs", url: "/dashboard/jobs", icon: MagnifyingGlassIcon },
+      { title: "autopilot", url: "/dashboard/autopilot", icon: LightningIcon },
       { title: "applications", url: "/dashboard/applications", icon: KanbanIcon },
       { title: "companyResearch", url: "/dashboard/company-research", icon: BinocularsIcon },
     ],
@@ -94,6 +96,7 @@ const SHELL_TITLE_KEYS = {
   "/dashboard/compare": "compare",
   "/dashboard/saved": "saved",
   "/dashboard/jobs": "jobs",
+  "/dashboard/autopilot": "autopilot",
   "/dashboard/preferences": "preferences",
   "/dashboard/agent": "agent",
   "/dashboard/tools": "tools",

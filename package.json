@@ -35,7 +35,8 @@
     "check:names": "node scripts/check-names.mjs",
     "check:preview": "node scripts/check-tailored-preview.mjs",
     "check:handoff": "node scripts/check-handoff.mjs",
-    "check:polar-revoke": "node scripts/check-polar-revoke.mjs"
+    "check:polar-revoke": "node scripts/check-polar-revoke.mjs",
+    "check:autopilot": "node scripts/check-autopilot.mjs"
   },
   "dependencies": {
     "@auth/mongodb-adapter": "^3.11.3",
@@ -60,6 +61,7 @@
     "next": "16.2.4",
     "next-auth": "5.0.0-beta.30",
     "next-intl": "^4.14.8",
+    "pdf-lib": "^1.17.1",
     "posthog-js": "^1.430.3",
     "radix-ui": "^1.4.3",
     "react": "19.2.3",

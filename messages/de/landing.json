@@ -175,7 +175,8 @@
       "icims": "Lebenslauf-Format für iCIMS",
       "support": "Support",
       "privacy": "Datenschutzerklärung",
-      "terms": "AGB"
+      "terms": "AGB",
+      "employers": "Für Arbeitgeber"
     }
   },
   "webview": {
@@ -335,5 +336,43 @@
     "previewLabel": "FitMyCV in Aktion ansehen",
     "tailorAlt": "Vorschau eines angepassten CV mit Beispieldaten",
     "atsChecker": "ATS-Check"
+  },
+  "autopilot": {
+    "eyebrow": "Autopilot",
+    "title": "Deine Jobsuche läuft, während du etwas anderes machst.",
+    "body": "Schalte Autopilot ein und FitMyCV arbeitet weiter. Es wählt Stellen, die zu deinem Lebenslauf passen, passt jede Bewerbung an und verfolgt deinen Posteingang, damit dein Tracker aktuell bleibt.",
+    "points": {
+      "matched": "Passende Stellen werden für dich zugeschnitten, mit Anschreiben.",
+      "prepared": "Bewerbungsmails können über dein eigenes Gmail rausgehen.",
+      "replies": "Antworten bringen deine Bewerbungen voran, von der Vorauswahl bis zum Angebot."
+    },
+    "cta": "Jobs mit Autopilot finden",
+    "note": "Teil von Pro. Du legst Trefferquote, Tageslimit und ausgeschlossene Firmen fest.",
+    "demo": {
+      "title": "Autopilot",
+      "on": "An",
+      "rows": {
+        "matched": {
+          "title": "Senior Frontend Entwickler",
+          "meta": "Acme, 92 % Treffer",
+          "tag": "Gefunden"
+        },
+        "prepared": {
+          "title": "Lebenslauf und Anschreiben bereit",
+          "meta": "Auf die Stelle zugeschnitten",
+          "tag": "Vorbereitet"
+        },
+        "applied": {
+          "title": "Bewerbung gesendet",
+          "meta": "careers@acme.com",
+          "tag": "Gesendet"
+        },
+        "inbox": {
+          "title": "Einladung zum Interview",
+          "meta": "Acme hat dich auf Interview gesetzt",
+          "tag": "Antwort"
+        }
+      }
+    }
   }
 }

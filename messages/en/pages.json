@@ -296,5 +296,67 @@
       "copied": "Copied",
       "failed": "Copy is blocked in this browser. Select the text and copy it."
     }
+  },
+  "forEmployers": {
+    "meta": {
+      "title": "Hire with FitMyCV | For employers",
+      "description": "Reach candidates who tailor their CV to your role. FitMyCV lists your job and brings you applications written for it."
+    },
+    "eyebrow": "For employers",
+    "titleStart": "Hire people who",
+    "titleHighlight": "read your posting.",
+    "intro": "FitMyCV helps candidates tailor their CV to the job they are applying for. When your role is listed here, the applications that arrive are written for it, not sent everywhere.",
+    "benefits": {
+      "reach": "Reach candidates who are applying now",
+      "fit": "Applications made for your role",
+      "direct": "One person to talk to, no portal"
+    },
+    "ctaPrimary": "Talk to us about a role",
+    "example": {
+      "tag": "Example listing",
+      "title": "Senior Frontend Engineer",
+      "meta": "Acme, Remote",
+      "skills": {
+        "react": "React",
+        "typescript": "TypeScript",
+        "design": "Design systems"
+      },
+      "note": "Candidates apply with a CV written for this role."
+    },
+    "offerTitle": "Why list a role on FitMyCV",
+    "offerIntro": "The candidates here are already job hunting, and the product makes them read your posting closely.",
+    "offer": {
+      "reach": {
+        "title": "Candidates who are applying now",
+        "body": "Your role sits on the FitMyCV job board next to the roles people are actively tailoring for."
+      },
+      "fit": {
+        "title": "Applications that fit the posting",
+        "body": "Candidates start from your requirements, so the CV they send speaks to the job you wrote."
+      },
+      "direct": {
+        "title": "One person to talk to",
+        "body": "Send us the role and we reply. No employer portal to set up."
+      }
+    },
+    "howTitle": "How it works",
+    "howIntro": "Three steps, and we handle the middle one.",
+    "how": {
+      "send": {
+        "title": "Send us the role",
+        "body": "Email the title, company, location, salary if you show one, and a link or the description."
+      },
+      "list": {
+        "title": "We list it",
+        "body": "It goes on the FitMyCV job board and into the matches candidates see."
+      },
+      "apply": {
+        "title": "Candidates apply",
+        "body": "Their CV is tailored to your posting, and they apply the way your listing says."
+      }
+    },
+    "ctaTitle": "Have a role to fill?",
+    "ctaBody": "Tell us about it and we will get back to you with the options.",
+    "ctaButton": "Email us"
   }
 }

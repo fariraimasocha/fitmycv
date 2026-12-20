@@ -175,7 +175,8 @@
       "icims": "iCIMS resume format",
       "support": "Support",
       "privacy": "Privacy Policy",
-      "terms": "Terms & Conditions"
+      "terms": "Terms & Conditions",
+      "employers": "For employers"
     }
   },
   "webview": {
@@ -335,5 +336,43 @@
     "previewLabel": "See FitMyCV in action",
     "tailorAlt": "FitMyCV tailored CV preview using sample details",
     "atsChecker": "ATS checker"
+  },
+  "autopilot": {
+    "eyebrow": "Autopilot",
+    "title": "Your job search, running while you do something else.",
+    "body": "Turn on Autopilot and FitMyCV keeps working. It picks roles that match your CV, tailors each application, and follows your inbox so your tracker stays current.",
+    "points": {
+      "matched": "Matched roles are tailored for you, cover letter included.",
+      "prepared": "Application emails can go out from your own Gmail.",
+      "replies": "Replies move your applications forward, from screening to offer."
+    },
+    "cta": "Find jobs with Autopilot",
+    "note": "Part of Pro. You set the match score, the daily limit and the companies to skip.",
+    "demo": {
+      "title": "Autopilot",
+      "on": "On",
+      "rows": {
+        "matched": {
+          "title": "Senior Frontend Engineer",
+          "meta": "Acme, 92% match",
+          "tag": "Matched"
+        },
+        "prepared": {
+          "title": "CV and cover letter ready",
+          "meta": "Tailored to the role",
+          "tag": "Prepared"
+        },
+        "applied": {
+          "title": "Application sent",
+          "meta": "careers@acme.com",
+          "tag": "Applied"
+        },
+        "inbox": {
+          "title": "Interview invite",
+          "meta": "Acme moved you to Interview",
+          "tag": "Inbox"
+        }
+      }
+    }
   }
 }

@@ -458,7 +458,6 @@ export default function DashboardHome() {
 
   return (
     <DashboardPageShell>
-      {session?.user && !isPremium && <ProBanner />}
       <DashboardPageHeader inline
         title={
           <span suppressHydrationWarning>
@@ -467,12 +466,10 @@ export default function DashboardHome() {
               : t(`greetingNoName.${greeting}`)}
           </span>
         }
-        description={formattedDate}
+        meta={formattedDate}
       />
 
       <HomeJobLinkForm hasCV={hasCV} />
-
-      {showChecklist && <DashboardActivation steps={activationSteps} />}
 
       {/* What to apply to next, and how this week is going. */}
       <div className="grid items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
@@ -480,7 +477,13 @@ export default function DashboardHome() {
         <HomeWeeklyGoal className="lg:col-span-5" delay={0.15} />
       </div>
 
+      {showChecklist && <DashboardActivation steps={activationSteps} />}
+
       <DashboardContent data={data} today={today} isPremium={isPremium} />
+
+      {/* The upsell closes the page. It used to open it, which put a dark ad
+          above the one action this page is for. */}
+      {session?.user && !isPremium && <ProBanner />}
     </DashboardPageShell>
   );
 }

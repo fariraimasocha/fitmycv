@@ -15,7 +15,8 @@
       "preferences": "偏好设置",
       "agent": "简历助手",
       "jobs": "查找职位",
-      "tools": "全部工具"
+      "tools": "全部工具",
+      "autopilot": "Autopilot"
     },
     "fallback": {
       "detail": "详情",
@@ -45,7 +46,8 @@
       "companyResearch": "公司调研",
       "compare": "比较录用通知",
       "preferences": "偏好设置",
-      "tools": "全部工具"
+      "tools": "全部工具",
+      "autopilot": "Autopilot"
     },
     "plan": "方案",
     "account": "账户",
@@ -160,7 +162,8 @@
       "cancel": "取消",
       "saved": "每周目标已保存",
       "saveError": "无法保存你的目标。请重试。",
-      "loadError": "无法加载你的每周目标。请刷新页面。"
+      "loadError": "无法加载你的每周目标。请刷新页面。",
+      "weekLabel": "本周"
     }
   },
   "activation": {
@@ -275,7 +278,8 @@
     },
     "card": {
       "needsFollowUp": "需要跟进",
-      "cvLinked": "已关联简历"
+      "cvLinked": "已关联简历",
+      "readyToApply": "可以投递"
     },
     "actions": {
       "deleted": "申请已删除",
@@ -472,6 +476,28 @@
       "cancel": "取消",
       "saveChanges": "保存更改",
       "addToPipeline": "添加到流程"
+    },
+    "pack": {
+      "title": "可以投递",
+      "description": "这份职位的简历和求职信已准备好。完成表单后，把状态移到已投递。",
+      "ats": {
+        "generic": "表单会要求你的简历和一些信息。附上简历，粘贴求职信，然后提交。",
+        "greenhouse": "Greenhouse 需要简历和求职信字段。附上简历并粘贴求职信。",
+        "lever": "Lever 需要简历，通常还有求职信。附上简历并粘贴求职信。",
+        "workday": "Workday 需要先创建账号。保持此页面打开，完成后回来把状态移到已投递。",
+        "ashby": "Ashby 需要简历和求职信。附上简历并粘贴求职信。"
+      },
+      "openPosting": "打开职位",
+      "downloadCv": "下载简历",
+      "copyLetter": "复制求职信",
+      "copyDetails": "复制联系方式",
+      "letterCopied": "求职信已复制",
+      "detailsCopied": "联系方式已复制",
+      "copyFailed": "复制失败。请选中文本后手动复制。",
+      "popupBlocked": "请允许弹窗，才能下载简历。",
+      "storageFailed": "浏览器阻止了下载。请用普通窗口再试。",
+      "loadError": "无法加载这份申请的简历。请打开定制简历。",
+      "trackNote": "雇主回复后，确认邮件会自动推进这份申请。"
     }
   },
   "agent": {
@@ -922,6 +948,10 @@
     "agent": {
       "title": "简历助手是 Pro 功能",
       "description": "升级后可通过与助手聊天来编辑你的简历。"
+    },
+    "autopilot": {
+      "title": "Autopilot 属于 Pro 功能",
+      "description": "升级后可自动准备申请，并从收件箱保持进度更新。"
     }
   },
   "loadError": {
@@ -946,5 +976,138 @@
     "tabAll": "全部职位",
     "forYouDescription": "按与你上传的简历的匹配程度排序的职位。",
     "tabsLabel": "职位视图"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "description": "让 FitMyCV 找到匹配的职位、为你的简历做定制，并让你的申请记录保持最新。",
+    "runHint": "Autopilot 每天检查一次。它会读取已连接 Gmail 中的申请邮件，并在后台准备匹配的职位。",
+    "card": {
+      "title": "Autopilot",
+      "description": "匹配的职位会为你准备好，收件箱会帮你更新申请进度。",
+      "lockedTitle": "Autopilot 属于 Pro 功能",
+      "lockedDescription": "升级后，FitMyCV 可以自动准备申请并跟踪你的收件箱。",
+      "lockedAction": "查看 Pro 方案",
+      "connectHint": "连接 Gmail，Autopilot 才能跟踪你的申请。",
+      "connectGmail": "连接 Gmail",
+      "connectedAs": "Gmail：{email}",
+      "connected": "Gmail 已连接",
+      "manage": "打开 Autopilot",
+      "toggleLabel": "开启或关闭 Autopilot",
+      "toggleOn": "Autopilot 已开启，每天检查一次。",
+      "toggleOff": "Autopilot 已关闭。",
+      "todayPrepared": "今天已准备 {count} 份",
+      "todayEmailed": "今天已发送 {count} 份",
+      "needsReview": "{count} 条收件箱更新待处理",
+      "statusOn": "已开启。每天检查一次，最多准备 {cap} 份申请。",
+      "statusOff": "已关闭。开启后会准备匹配的职位。"
+    },
+    "gmail": {
+      "title": "Gmail",
+      "description": "Autopilot 读取申请邮件；在邮件模式下，也会用这个地址发送申请。",
+      "connectHint": "连接你用于求职申请的 Gmail 账号。",
+      "connect": "连接 Gmail",
+      "connectedAs": "已连接：{email}",
+      "connected": "Gmail 已连接",
+      "disconnect": "断开连接",
+      "disconnectConfirm": "确认断开",
+      "cancel": "取消",
+      "canRead": "读取申请邮件",
+      "canSend": "发送申请",
+      "noRead": "没有读取权限。重新连接后才能跟踪收件箱。",
+      "noSend": "没有发送权限，邮件模式不可用。",
+      "disconnected": "Gmail 已断开"
+    },
+    "settings": {
+      "title": "设置",
+      "description": "选择 Autopilot 可以自动做什么。",
+      "enabled": "开启 Autopilot",
+      "enabledHint": "每天检查一次达到分数的匹配职位。",
+      "needsCv": "请先上传简历，再开启 Autopilot。",
+      "mode": "职位匹配时",
+      "modePrepare": "为我准备好",
+      "modeEmail": "替我发送邮件",
+      "modePrepareHint": "定制简历并把申请记为已保存，由你发送。",
+      "modeEmailHint": "职位页面有邮箱地址时，也会替你发送申请邮件。",
+      "minScore": "最低匹配分",
+      "minScoreHint": "只处理达到该分数的职位，0 到 100。",
+      "dailyCap": "每天申请数量",
+      "dailyCapHint": "1 到 10。每份都会消耗模型额度。",
+      "excludedCompanies": "跳过的公司",
+      "excludedPlaceholder": "公司 A，公司 B",
+      "excludedCompaniesHint": "用逗号分隔。Autopilot 不会向这些公司投递。",
+      "save": "保存设置",
+      "saved": "Autopilot 设置已保存"
+    },
+    "activity": {
+      "title": "动态",
+      "description": "Autopilot 最近做了什么。",
+      "runNow": "立即运行",
+      "running": "运行中...",
+      "ran": "Autopilot 已运行",
+      "emptyTitle": "还没有记录",
+      "emptyDescription": "开启 Autopilot 后，准备好的申请会出现在这里。",
+      "untitled": "一个职位",
+      "kindClaimed": "正在处理 {title}",
+      "kindPrepared": "已准备 {title}",
+      "kindEmailed": "已申请 {title}",
+      "kindSkipped": "已跳过 {title}",
+      "kindFailed": "无法完成 {title}",
+      "viewApplication": "打开",
+      "lastCheck": "上次检查：{date}",
+      "neverRun": "尚未检查"
+    },
+    "inbox": {
+      "title": "收件箱更新",
+      "description": "无法匹配到具体申请的邮件。",
+      "emptyTitle": "没有待处理更新",
+      "emptyDescription": "雇主邮件不明确时，会在这里等待处理。",
+      "noSubject": "无主题邮件",
+      "chooseApplication": "选择申请",
+      "link": "关联",
+      "ignore": "忽略",
+      "linked": "邮件已关联到申请",
+      "ignored": "邮件已忽略",
+      "kind": {
+        "confirmation": "已收到申请",
+        "screening": "筛选",
+        "interview": "面试",
+        "offer": "录用",
+        "rejection": "拒绝",
+        "other": "其他"
+      }
+    },
+    "howItWorks": {
+      "title": "Autopilot 如何工作",
+      "matches": {
+        "title": "找到匹配职位",
+        "body": "与你的简历匹配并达到最低分数的职位。"
+      },
+      "tailor": {
+        "title": "为每份申请做定制",
+        "body": "为该职位生成简历和求职信，并在申请页面标记为可以投递。"
+      },
+      "track": {
+        "title": "持续跟踪进度",
+        "body": "连接 Gmail 后，可以代发申请，并在雇主回复时推进状态。"
+      },
+      "dismiss": "关闭"
+    }
+  },
+  "tools": {
+    "title": "全部工具",
+    "description": "FitMyCV 的所有功能都在这里。",
+    "descriptions": {
+      "resume": "你的基础简历和模板。",
+      "tailor": "为职位定制简历和求职信。",
+      "tailored": "你定制过的所有简历。",
+      "agent": "通过聊天修改简历。",
+      "storyBank": "面试可复用的回答。",
+      "findJobs": "匹配的远程职位。",
+      "autopilot": "准备申请并跟踪回复。",
+      "applications": "跟踪每一份申请。",
+      "saved": "稍后再看的职位。",
+      "companyResearch": "每家公司的调研简报。",
+      "compare": "并排比较两份录用。"
+    }
   }
 }

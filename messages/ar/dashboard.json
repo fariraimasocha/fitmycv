@@ -15,7 +15,8 @@
       "preferences": "التفضيلات",
       "agent": "وكيل السيرة الذاتية",
       "jobs": "ابحث عن وظائف",
-      "tools": "كل الأدوات"
+      "tools": "كل الأدوات",
+      "autopilot": "Autopilot"
     },
     "fallback": {
       "detail": "التفاصيل",
@@ -45,7 +46,8 @@
       "companyResearch": "البحث عن الشركات",
       "compare": "مقارنة العروض",
       "preferences": "التفضيلات",
-      "tools": "كل الأدوات"
+      "tools": "كل الأدوات",
+      "autopilot": "Autopilot"
     },
     "plan": "الخطة",
     "account": "الحساب",
@@ -160,7 +162,8 @@
       "cancel": "إلغاء",
       "saved": "تم حفظ الهدف الأسبوعي",
       "saveError": "تعذر حفظ هدفك. حاول مرة أخرى.",
-      "loadError": "تعذر تحميل هدفك الأسبوعي. أعد تحميل الصفحة."
+      "loadError": "تعذر تحميل هدفك الأسبوعي. أعد تحميل الصفحة.",
+      "weekLabel": "هذا الأسبوع"
     }
   },
   "activation": {
@@ -275,7 +278,8 @@
     },
     "card": {
       "needsFollowUp": "تحتاج إلى متابعة",
-      "cvLinked": "السيرة الذاتية مرتبطة"
+      "cvLinked": "السيرة الذاتية مرتبطة",
+      "readyToApply": "جاهزة للإرسال"
     },
     "actions": {
       "deleted": "حُذف الطلب",
@@ -472,6 +476,28 @@
       "cancel": "إلغاء",
       "saveChanges": "احفظ التغييرات",
       "addToPipeline": "أضف إلى مسار الطلبات"
+    },
+    "pack": {
+      "title": "جاهزة للإرسال",
+      "description": "سيرتك وخطابك جاهزان لهذه الوظيفة. أكمل النموذج ثم انقلها إلى مرسلة.",
+      "ats": {
+        "generic": "سيطلب النموذج سيرتك وبعض البيانات. أرفق السيرة وألصق الخطاب ثم أرسل.",
+        "greenhouse": "يطلب Greenhouse سيرتك وحقل خطاب التقديم. أرفق السيرة وألصق الخطاب.",
+        "lever": "يطلب Lever سيرتك وغالبًا خطاب التقديم. أرفق السيرة وألصق الخطاب.",
+        "workday": "يتطلب Workday إنشاء حساب أولًا. أبقِ هذه الصفحة مفتوحة وعُد لتنقلها إلى مرسلة.",
+        "ashby": "يطلب Ashby سيرتك وخطاب التقديم. أرفق السيرة وألصق الخطاب."
+      },
+      "openPosting": "فتح الوظيفة",
+      "downloadCv": "تنزيل السيرة",
+      "copyLetter": "نسخ خطاب التقديم",
+      "copyDetails": "نسخ بيانات التواصل",
+      "letterCopied": "تم نسخ الخطاب",
+      "detailsCopied": "تم نسخ البيانات",
+      "copyFailed": "تعذّر النسخ. حدّد النص وانسخه بنفسك.",
+      "popupBlocked": "اسمح بالنوافذ المنبثقة لتنزيل سيرتك.",
+      "storageFailed": "منع متصفحك التنزيل. جرّب نافذة عادية.",
+      "loadError": "تعذّر تحميل السيرة لهذا الطلب. افتح السيرة المخصّصة.",
+      "trackNote": "عندما يرد صاحب العمل، تنقل رسالة التأكيد هذا الطلب إلى الأمام تلقائيًا."
     }
   },
   "agent": {
@@ -922,6 +948,10 @@
     "agent": {
       "title": "وكيل السيرة الذاتية متاح في Pro",
       "description": "قم بالترقية لتعديل سيرتك الذاتية بالدردشة مع الوكيل."
+    },
+    "autopilot": {
+      "title": "Autopilot ضمن Pro",
+      "description": "قم بالترقية لتجهيز الطلبات تلقائيًا ومتابعتها من بريدك الوارد."
     }
   },
   "loadError": {
@@ -946,5 +976,138 @@
     "tabAll": "كل الوظائف",
     "forYouDescription": "وظائف مرتبة حسب مدى ملاءمتها للسيرة الذاتية التي رفعتها.",
     "tabsLabel": "عرض الوظائف"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "description": "دع FitMyCV يجد الوظائف المناسبة، ويخصّص سيرتك الذاتية، ويبقي طلباتك محدّثة.",
+    "runHint": "يتحقق Autopilot مرة كل يوم. يقرأ رسائل التقديم من Gmail المتصل ويجهّز الوظائف المطابقة في الخلفية.",
+    "card": {
+      "title": "Autopilot",
+      "description": "تُجهَّز الوظائف المناسبة لك، ويُبقي بريدك الوارد طلباتك محدّثة.",
+      "lockedTitle": "Autopilot ضمن Pro",
+      "lockedDescription": "قم بالترقية ليتولى FitMyCV تجهيز الطلبات ومتابعة بريدك الوارد.",
+      "lockedAction": "عرض خطط Pro",
+      "connectHint": "اربط Gmail ليتمكن Autopilot من متابعة طلباتك.",
+      "connectGmail": "ربط Gmail",
+      "connectedAs": "Gmail: {email}",
+      "connected": "تم ربط Gmail",
+      "manage": "فتح Autopilot",
+      "toggleLabel": "تشغيل أو إيقاف Autopilot",
+      "toggleOn": "Autopilot مفعّل. يتحقق مرة كل يوم.",
+      "toggleOff": "تم إيقاف Autopilot.",
+      "todayPrepared": "{count} جاهزة اليوم",
+      "todayEmailed": "{count} مرسلة اليوم",
+      "needsReview": "{count, plural, one {# تحديث بريد بحاجة إلى مراجعة} other {# تحديثات بريد بحاجة إلى مراجعة}}",
+      "statusOn": "مفعّل. يتحقق مرة كل يوم ويجهّز حتى {cap} طلبات.",
+      "statusOff": "متوقف. فعّله لتجهيز الوظائف المطابقة."
+    },
+    "gmail": {
+      "title": "Gmail",
+      "description": "يقرأ Autopilot رسائل التقديم، وفي وضع البريد يرسل الطلبات من هذا العنوان.",
+      "connectHint": "اربط حساب Gmail الذي تستخدمه للتقديم على الوظائف.",
+      "connect": "ربط Gmail",
+      "connectedAs": "متصل باسم {email}",
+      "connected": "تم ربط Gmail",
+      "disconnect": "قطع الاتصال",
+      "disconnectConfirm": "نعم، اقطع الاتصال",
+      "cancel": "إلغاء",
+      "canRead": "يقرأ رسائل التقديم",
+      "canSend": "يرسل الطلبات",
+      "noRead": "لا يوجد إذن قراءة. أعد الربط لمتابعة بريدك.",
+      "noSend": "لا يوجد إذن إرسال. وضع البريد يبقى مغلقًا.",
+      "disconnected": "تم قطع اتصال Gmail"
+    },
+    "settings": {
+      "title": "الإعدادات",
+      "description": "اختر ما يمكن أن يفعله Autopilot تلقائيًا.",
+      "enabled": "تفعيل Autopilot",
+      "enabledHint": "يتحقق مرة كل يوم من الوظائف المطابقة فوق نتيجتك.",
+      "needsCv": "ارفع سيرتك الذاتية أولًا ثم فعّل Autopilot.",
+      "mode": "عندما تناسبك وظيفة",
+      "modePrepare": "جهّزها لي",
+      "modeEmail": "أرسل البريد نيابة عني",
+      "modePrepareHint": "يخصّص السيرة ويضيف الطلب كمحفوظ. أنت ترسله.",
+      "modeEmailHint": "يرسل الطلب أيضًا عندما تذكر الوظيفة عنوان بريد.",
+      "minScore": "الحد الأدنى للتطابق",
+      "minScoreHint": "الوظائف بهذه النتيجة أو أعلى فقط، من 0 إلى 100.",
+      "dailyCap": "الطلبات يوميًا",
+      "dailyCapHint": "من 1 إلى 10. كل طلب يستهلك رصيد النموذج.",
+      "excludedCompanies": "شركات للتخطي",
+      "excludedPlaceholder": "شركة أ، شركة ب",
+      "excludedCompaniesHint": "مفصولة بفواصل. لا يتقدم Autopilot إليها أبدًا.",
+      "save": "حفظ الإعدادات",
+      "saved": "تم حفظ إعدادات Autopilot"
+    },
+    "activity": {
+      "title": "النشاط",
+      "description": "ما فعله Autopilot مؤخرًا.",
+      "runNow": "تشغيل الآن",
+      "running": "جارٍ التشغيل...",
+      "ran": "تم تشغيل Autopilot",
+      "emptyTitle": "لا شيء بعد",
+      "emptyDescription": "فعّل Autopilot وستظهر الطلبات الجاهزة هنا.",
+      "untitled": "وظيفة",
+      "kindClaimed": "يعمل على {title}",
+      "kindPrepared": "تم تجهيز {title}",
+      "kindEmailed": "تم التقديم إلى {title}",
+      "kindSkipped": "تم تخطي {title}",
+      "kindFailed": "تعذّر إكمال {title}",
+      "viewApplication": "فتح",
+      "lastCheck": "آخر تحقق: {date}",
+      "neverRun": "لم يتم التحقق بعد"
+    },
+    "inbox": {
+      "title": "تحديثات البريد",
+      "description": "رسائل تقديم لم نتمكن من ربطها بوظيفة.",
+      "emptyTitle": "لا تحديثات للمراجعة",
+      "emptyDescription": "عندما تكون رسالة صاحب العمل غير واضحة، تنتظر هنا.",
+      "noSubject": "رسالة بدون موضوع",
+      "chooseApplication": "اختر طلبًا",
+      "link": "ربط",
+      "ignore": "تجاهل",
+      "linked": "تم ربط الرسالة بالطلب",
+      "ignored": "تم تجاهل الرسالة",
+      "kind": {
+        "confirmation": "تم استلام الطلب",
+        "screening": "فرز",
+        "interview": "مقابلة",
+        "offer": "عرض",
+        "rejection": "رفض",
+        "other": "أخرى"
+      }
+    },
+    "howItWorks": {
+      "title": "كيف يعمل Autopilot",
+      "matches": {
+        "title": "يجد الوظائف المطابقة",
+        "body": "وظائف تناسب سيرتك وتحقق الحد الأدنى لنتيجتك."
+      },
+      "tailor": {
+        "title": "يخصّص كل واحدة",
+        "body": "سيرة وخطاب لهذه الوظيفة، محفوظان في الطلبات كجاهزين للإرسال."
+      },
+      "track": {
+        "title": "يُبقيها في حركة",
+        "body": "مع ربط Gmail، يمكنه إرسال الطلب وتحريكه عندما يرد صاحب العمل."
+      },
+      "dismiss": "إغلاق"
+    }
+  },
+  "tools": {
+    "title": "كل الأدوات",
+    "description": "كل ما في FitMyCV في مكان واحد.",
+    "descriptions": {
+      "resume": "سيرتك الأساسية وقالبها.",
+      "tailor": "خصّص السيرة وخطاب التقديم لوظيفة.",
+      "tailored": "كل السير التي خصّصتها.",
+      "agent": "عدّل سيرتك عبر المحادثة.",
+      "storyBank": "إجابات جاهزة للمقابلات.",
+      "findJobs": "وظائف عن بُعد تناسبك.",
+      "autopilot": "جهّز الطلبات وتابع الردود.",
+      "applications": "تابع كل طلب.",
+      "saved": "وظائف حفظتها لاحقًا.",
+      "companyResearch": "ملخص عن كل شركة.",
+      "compare": "قارن عرضين جنبًا إلى جنب."
+    }
   }
 }

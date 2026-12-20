@@ -120,6 +120,18 @@ const userSchema = new mongoose.Schema(
       remoteOnly: { type: Boolean, default: true },
       emailDigest: { type: Boolean, default: true }, // the real unsubscribe toggle
     },
+    // Off by default. The Gmail connection itself lives in the Auth.js
+    // `accounts` collection, not here, so disconnecting Gmail is one delete.
+    autopilot: {
+      enabled: { type: Boolean, default: false },
+      // prepare: tailor and queue the application. email: also send it when
+      // the posting lists an application email.
+      mode: { type: String, enum: ["prepare", "email"], default: "prepare" },
+      minScore: { type: Number, default: 60, min: 0, max: 100 },
+      dailyCap: { type: Number, default: 3, min: 1, max: 10 },
+      excludedCompanies: { type: [String], default: [] },
+      lastRunAt: { type: Date, default: null },
+    },
   },
   { timestamps: true },
 );

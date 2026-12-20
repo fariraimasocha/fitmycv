@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 export const metadata = {
   title: "Privacy Policy: How We Handle Your CV Data",
   description:
-    "How FitMyCV collects, uses, and protects your data, including your CV content, Google account details, and payment information.",
+    "How FitMyCV collects, uses, and protects your data, including your CV content, Google account details, Gmail data if you connect Autopilot, and payment information.",
   alternates: {
     canonical: "/privacy-policy",
   },
@@ -15,19 +15,19 @@ export const metadata = {
     siteName: "FitMyCV",
     title: "Privacy Policy | FitMyCV",
     description:
-      "How FitMyCV collects, uses, and protects your data, including your CV content, Google account details, and payment information.",
+      "How FitMyCV collects, uses, and protects your data, including your CV content, Google account details, Gmail data if you connect Autopilot, and payment information.",
     images: [{ url: "/social-preview.jpg?v=2", width: 1200, height: 630, alt: "FitMyCV" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Privacy Policy | FitMyCV",
     description:
-      "How FitMyCV collects, uses, and protects your data, including your CV content, Google account details, and payment information.",
+      "How FitMyCV collects, uses, and protects your data, including your CV content, Google account details, Gmail data if you connect Autopilot, and payment information.",
     images: ["/social-preview.jpg?v=2"],
   },
 };
 
-const LAST_UPDATED = "November 12, 2026";
+const LAST_UPDATED = "December 20, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -83,6 +83,12 @@ export default function PrivacyPolicyPage() {
                   full card details.
                 </Bullet>
                 <Bullet>
+                  <strong>Gmail data (only if you connect Gmail).</strong> With
+                  your permission, we read application-related emails and, if
+                  you turn on email mode, send applications from your address.
+                  See the Gmail and Autopilot section below.
+                </Bullet>
+                <Bullet>
                   <strong>Usage data.</strong> Basic analytics about how you use
                   the app, collected via PostHog and Vercel Analytics, to help us
                   improve the product.
@@ -96,6 +102,10 @@ export default function PrivacyPolicyPage() {
                 <Bullet>
                   To generate tailored CVs and cover letters from your reference
                   CV and the job links you provide.
+                </Bullet>
+                <Bullet>
+                  To prepare job applications and keep their status up to date
+                  when you turn on Autopilot.
                 </Bullet>
                 <Bullet>
                   To manage your account, subscription, and billing.
@@ -135,12 +145,63 @@ export default function PrivacyPolicyPage() {
                 work, including:
               </p>
               <ul className="mt-3 flex list-disc flex-col gap-2 ps-5">
-                <Bullet>Google (authentication).</Bullet>
+                <Bullet>Google (authentication and, if you connect it, Gmail).</Bullet>
                 <Bullet>OpenAI, Groq, and Exa.ai (AI processing and scraping).</Bullet>
                 <Bullet>Polar (payments and subscriptions).</Bullet>
                 <Bullet>MongoDB (database hosting) and Vercel (app hosting).</Bullet>
                 <Bullet>PostHog and Vercel Analytics (product analytics).</Bullet>
               </ul>
+            </Section>
+
+            <Section title="Gmail and Autopilot">
+              <p className="landing-copy text-base leading-7">
+                Autopilot is optional, and it only works with Gmail if you
+                connect it. When you press Connect Gmail, Google asks you to
+                approve access to your Gmail account. You can revoke that access
+                at any time from the Autopilot page or from your Google account
+                permissions, and you can keep using FitMyCV without it.
+              </p>
+              <ul className="mt-3 flex list-disc flex-col gap-2 ps-5">
+                <Bullet>
+                  We use the access to read emails sent by job application
+                  systems, so we can move your tracked applications to the right
+                  stage, and, only in email mode, to send application emails you
+                  asked us to send.
+                </Bullet>
+                <Bullet>
+                  We store OAuth tokens securely on our servers, plus the sender,
+                  subject, a short preview and our classification of each
+                  application email. We do not store the full body of your
+                  emails.
+                </Bullet>
+                <Bullet>
+                  We use Groq&apos;s AI model to classify application emails
+                  from their sender, subject and a short preview. We do not send
+                  full email bodies, and we do not sell Gmail data, use it for
+                  advertising, or use it to train AI models. We do not let
+                  humans read it except when you ask us to help with a specific
+                  email, when we need it for security, or when the law requires
+                  it.
+                </Bullet>
+                <Bullet>
+                  Disconnecting Gmail revokes the tokens, deletes the
+                  application email records we stored, and stops all inbox
+                  reading and sending. Autopilot then switches to prepare mode.
+                </Bullet>
+              </ul>
+              <p className="landing-copy text-base leading-7">
+                FitMyCV&apos;s use and transfer to any other app of information
+                received from Google APIs will adhere to the{" "}
+                <a
+                  href="https://developers.google.com/terms/api-services-user-data-policy"
+                  className="font-semibold text-[var(--landing-primary-dark)] underline"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  Google API Services User Data Policy
+                </a>
+                , including the Limited Use requirements.
+              </p>
             </Section>
 
             <Section title="Data retention">

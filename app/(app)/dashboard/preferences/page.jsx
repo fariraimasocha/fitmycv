@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import {
   XIcon,
   CrownIcon,
+  CheckIcon,
   FloppyDiskIcon,
   SpinnerGapIcon,
   WarningCircleIcon,
@@ -34,51 +35,37 @@ import { cn } from "@/lib/utils";
 
 const MAX_TITLES = 10;
 
-// Teal settings pattern: one panel, a titled group per topic, and rows with
-// the label on the left and the control on the right from sm up. Phones stack.
-function SettingsGroup({ title, description, aside, children }) {
+// One settings card, divided into titled sections. Rows put the label on the
+// left and the control on the right from sm up; phones stack them.
+function Section({ id, title, description, aside, children }) {
   return (
-    <section>
-      <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-1 sm:px-6">
+    <section aria-labelledby={`${id}-title`} className="flex flex-col border-t border-line first:border-t-0">
+      <div className="flex items-start justify-between gap-4 px-4 pt-5 pb-4 sm:px-6">
         <div className="min-w-0">
-          <h2 className="font-outfit text-base font-semibold text-foreground">{title}</h2>
+          <h2 id={`${id}-title`} className="font-outfit">
+            <span className="text-base font-semibold text-foreground">{title}</span>
+          </h2>
           {description && (
-            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+            <p className="mt-1 text-sm leading-5 text-muted-foreground">{description}</p>
           )}
         </div>
         {aside}
       </div>
-      <div className="divide-y divide-line">{children}</div>
+      <div className="flex flex-col divide-y divide-line border-t border-line">{children}</div>
     </section>
   );
 }
 
-function SettingsRow({ label, htmlFor, hint, children }) {
+function Row({ label, htmlFor, hint, children }) {
   return (
-    <div className="grid gap-2 px-4 py-4 sm:grid-cols-3 sm:gap-6 sm:px-6">
-      <div className="min-w-0 sm:pt-3">
+    <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+      <div className="min-w-0">
         <Label htmlFor={htmlFor} className="text-sm font-medium">
           {label}
         </Label>
-        {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+        {hint && <p className="mt-1 text-xs leading-5 text-muted-foreground">{hint}</p>}
       </div>
-      <div className="min-w-0 sm:col-span-2">{children}</div>
-    </div>
-  );
-}
-
-function ToggleRow({ id, checked, onChange, label, description }) {
-  return (
-    <div className="flex min-h-16 items-center justify-between gap-4 px-4 py-4 sm:px-6">
-      <div className="min-w-0">
-        <Label htmlFor={id} className="cursor-pointer text-sm font-medium">
-          {label}
-        </Label>
-        {description && (
-          <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-        )}
-      </div>
-      <Switch id={id} checked={checked} onCheckedChange={onChange} />
+      <div className="flex shrink-0 items-center">{children}</div>
     </div>
   );
 }
@@ -159,77 +146,76 @@ function PreferencesForm({ prefs }) {
   const atLimit = titles.length >= MAX_TITLES;
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-      <DashboardPanel pad={false} delay={0.05} bodyClassName="divide-y divide-line">
-        <SettingsGroup
+    <form onSubmit={handleSubmit} className="flex w-full max-w-3xl flex-col gap-4">
+      <DashboardPanel pad={false} delay={0.05}>
+        <Section
+          id="target-roles"
           title={t("targetRoles")}
           description={t("targetRolesDescription")}
           aside={
-            <span className="shrink-0 pt-1 text-xs tabular-nums text-muted-foreground">
+            <span className="shrink-0 pt-0.5 text-xs tabular-nums text-muted-foreground">
               {t("titleCount", { count: titles.length, max: MAX_TITLES })}
             </span>
           }
         >
-          <SettingsRow
-            label={t("jobTitle")}
-            htmlFor="title-input"
-            hint={atLimit ? t("limitReached") : t("addTitleHint")}
-          >
-            <div className="flex flex-col gap-3">
-              <div className="flex gap-2">
-                <Input
-                  id="title-input"
-                  value={titleInput}
-                  onChange={(e) => setTitleInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      addTitle();
-                    }
-                  }}
-                  placeholder={t("jobTitlePlaceholder")}
-                  disabled={atLimit}
-                  className="h-control"
-                />
-                <button
-                  type="button"
-                  onClick={addTitle}
-                  disabled={atLimit || !titleInput.trim()}
-                  className="dashboard-secondary-btn shrink-0"
-                >
-                  {t("addTitle")}
-                </button>
-              </div>
-              {titles.length > 0 && (
-                <ul className="flex flex-wrap gap-2">
-                  {titles.map((title) => (
-                    <li
-                      key={title}
-                      className="inline-flex h-8 items-center gap-2 rounded-full border border-line bg-surface-2 ps-3 pe-1 text-sm text-foreground"
+          <div className="px-4 py-4 sm:px-6">
+            {titles.length > 0 && (
+              <ul className="mb-3 flex flex-wrap gap-2">
+                {titles.map((title) => (
+                  <li
+                    key={title}
+                    className="inline-flex h-7 items-center gap-1 rounded-full border border-line bg-surface-2 ps-2.5 pe-0.5 text-xs text-foreground"
+                  >
+                    <span className="max-w-60 truncate">{title}</span>
+                    <button
+                      type="button"
+                      onClick={() => setTitles(titles.filter((x) => x !== title))}
+                      className="inline-flex size-5 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                      aria-label={t("removeTitle", { title })}
                     >
-                      <span className="max-w-60 truncate">{title}</span>
-                      <button
-                        type="button"
-                        onClick={() => setTitles(titles.filter((x) => x !== title))}
-                        className="inline-flex size-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
-                        aria-label={t("removeTitle", { title })}
-                      >
-                        <XIcon size={12} aria-hidden="true" />
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                      <XIcon size={10} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Input
+                id="title-input"
+                value={titleInput}
+                onChange={(e) => setTitleInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addTitle();
+                  }
+                }}
+                placeholder={t("jobTitlePlaceholder")}
+                aria-label={t("jobTitle")}
+                disabled={atLimit}
+                className="h-control flex-1"
+              />
+              <button
+                type="button"
+                onClick={addTitle}
+                disabled={atLimit || !titleInput.trim()}
+                className="dashboard-secondary-btn shrink-0"
+              >
+                {t("addTitle")}
+              </button>
             </div>
-          </SettingsRow>
-        </SettingsGroup>
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">
+              {atLimit ? t("limitReached") : t("addTitleHint")}
+            </p>
+          </div>
+        </Section>
 
-        <SettingsGroup title={t("jobMarket")} description={t("jobMarketDescription")}>
-          <SettingsRow label={t("country")} htmlFor="country" hint={t("countryHint")}>
+        <Section id="job-market" title={t("jobMarket")} description={t("jobMarketDescription")}>
+          <Row label={t("country")} htmlFor="country" hint={t("countryHint")}>
             <Select value={country} onValueChange={setCountry}>
               <SelectTrigger
                 id="country"
-                className="h-control w-full border-line bg-surface-1 data-[size=default]:h-control sm:max-w-sm"
+                className="h-control w-full border-line bg-surface-1 data-[size=default]:h-control sm:w-56"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -241,25 +227,17 @@ function PreferencesForm({ prefs }) {
                 ))}
               </SelectContent>
             </Select>
-          </SettingsRow>
-        </SettingsGroup>
+          </Row>
+          <Row label={t("remoteOnly")} htmlFor="remoteOnly" hint={t("remoteOnlyDescription")}>
+            <Switch id="remoteOnly" checked={remoteOnly} onCheckedChange={setRemoteOnly} />
+          </Row>
+        </Section>
 
-        <SettingsGroup title={t("email")} description={t("emailDescription")}>
-          <ToggleRow
-            id="emailDigest"
-            checked={emailDigest}
-            onChange={setEmailDigest}
-            label={t("emailDigest")}
-            description={t("emailDigestDescription")}
-          />
-          <ToggleRow
-            id="remoteOnly"
-            checked={remoteOnly}
-            onChange={setRemoteOnly}
-            label={t("remoteOnly")}
-            description={t("remoteOnlyDescription")}
-          />
-        </SettingsGroup>
+        <Section id="email" title={t("email")} description={t("emailDescription")}>
+          <Row label={t("emailDigest")} htmlFor="emailDigest" hint={t("emailDigestDescription")}>
+            <Switch id="emailDigest" checked={emailDigest} onCheckedChange={setEmailDigest} />
+          </Row>
+        </Section>
       </DashboardPanel>
 
       <div className="sticky bottom-3 z-10 flex items-center justify-between gap-3 rounded-plate border border-line bg-surface-1/95 px-3 py-3 backdrop-blur-md sm:bottom-4 sm:px-4">
@@ -279,12 +257,15 @@ function PreferencesForm({ prefs }) {
               {t("unsaved")}
             </>
           ) : (
-            t("allSaved")
+            <>
+              <CheckIcon size={14} aria-hidden="true" />
+              {t("allSaved")}
+            </>
           )}
         </p>
         <button
           type="submit"
-          disabled={mutation.isPending}
+          disabled={!isDirty || mutation.isPending}
           className="dashboard-primary-btn"
         >
           {mutation.isPending ? (

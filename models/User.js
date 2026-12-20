@@ -130,6 +130,9 @@ const userSchema = new mongoose.Schema(
       minScore: { type: Number, default: 60, min: 0, max: 100 },
       dailyCap: { type: Number, default: 3, min: 1, max: 10 },
       excludedCompanies: { type: [String], default: [] },
+      // The "How Autopilot works" explainer is for the first visit. Kept on
+      // the user so it stays dismissed on every device.
+      hideHowItWorks: { type: Boolean, default: false },
       lastRunAt: { type: Date, default: null },
     },
   },

@@ -87,6 +87,7 @@ assert.deepEqual(readAutopilotSettings(undefined), {
   minScore: 60,
   dailyCap: 3,
   excludedCompanies: [],
+  hideHowItWorks: false,
 });
 
 // The daily cap window is the calendar day, or a 9:00 run would still count

@@ -35,20 +35,9 @@ import {
 import { AutopilotActivity } from "./AutopilotActivity";
 import { useAutopilot, useDisconnectGmail, useUpdateAutopilot } from "./hooks";
 
-const HOW_IT_WORKS_KEY = "fitmycv:autopilot-how-it-works-dismissed";
-
-function HowItWorks({ lastRunAt }) {
+function HowItWorks({ lastRunAt, hidden }) {
   const t = useTranslations("dashboard.autopilot");
-  // Dismissed once, gone for good in this browser. The explainer is for the
-  // first visit, not a permanent block above the settings.
-  const [dismissed, setDismissed] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return window.localStorage.getItem(HOW_IT_WORKS_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
+  const update = useUpdateAutopilot();
   const steps = [
     { key: "matches", icon: MagnifyingGlassIcon },
     { key: "tailor", icon: PenIcon },
@@ -65,14 +54,9 @@ function HowItWorks({ lastRunAt }) {
       })
     : t("activity.neverRun");
 
-  if (dismissed) return null;
-
-  const dismiss = () => {
-    setDismissed(true);
-    try {
-      window.localStorage.setItem(HOW_IT_WORKS_KEY, "1");
-    } catch {}
-  };
+  // Dismissed once, gone for good on every device. The explainer is for the
+  // first visit, not a permanent block above the settings.
+  if (hidden) return null;
 
   return (
     <DashboardPanel>
@@ -83,7 +67,8 @@ function HowItWorks({ lastRunAt }) {
             <span className="text-app-caption text-ink-3">{lastCheck}</span>
             <button
               type="button"
-              onClick={dismiss}
+              onClick={() => update.mutate({ hideHowItWorks: true })}
+              disabled={update.isPending}
               aria-label={t("howItWorks.dismiss")}
               className="flex size-7 items-center justify-center rounded-control text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
             >
@@ -199,9 +184,9 @@ function SettingsForm({ settings, gmail, hasCv }) {
   const update = useUpdateAutopilot();
   const [enabled, setEnabled] = useState(Boolean(settings.enabled));
   const [mode, setMode] = useState(settings.mode);
-  const [minScore, setMinScore] = useState(String(settings.minScore));
-  const [dailyCap, setDailyCap] = useState(String(settings.dailyCap));
-  const [excluded, setExcluded] = useState(settings.excludedCompanies.join(", "));
+  const [minScore, setMinScore] = useState(() => String(settings.minScore));
+  const [dailyCap, setDailyCap] = useState(() => String(settings.dailyCap));
+  const [excluded, setExcluded] = useState(() => settings.excludedCompanies.join(", "));
 
   const submit = (event) => {
     event.preventDefault();
@@ -336,7 +321,7 @@ export function AutopilotPanel() {
   return (
     <DashboardPageShell>
       <DashboardPageHeader title={t("title")} description={t("description")} />
-      <HowItWorks lastRunAt={settings.lastRunAt} />
+      <HowItWorks lastRunAt={settings.lastRunAt} hidden={settings.hideHowItWorks} />
       <GmailPanel gmail={gmail} />
       <SettingsForm
         key={`${settings.enabled}-${settings.mode}-${settings.minScore}-${settings.dailyCap}-${settings.excludedCompanies.join(",")}`}

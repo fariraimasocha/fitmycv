@@ -88,6 +88,7 @@ export async function PUT(request) {
       }
       next.dailyCap = clamp(value, 1, 10);
     }
+    if (typeof body.hideHowItWorks === "boolean") next.hideHowItWorks = body.hideHowItWorks;
     if (Array.isArray(body.excludedCompanies)) {
       next.excludedCompanies = [...new Set(body.excludedCompanies.map((c) => String(c).trim().slice(0, 100)).filter(Boolean))].slice(0, 20);
     }

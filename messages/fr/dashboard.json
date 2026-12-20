@@ -15,7 +15,8 @@
       "preferences": "Préférences",
       "agent": "Agent CV",
       "jobs": "Trouver un emploi",
-      "tools": "Tous les outils"
+      "tools": "Tous les outils",
+      "autopilot": "Autopilot"
     },
     "fallback": {
       "detail": "Détail",
@@ -45,7 +46,8 @@
       "companyResearch": "Recherche d'entreprise",
       "compare": "Comparer les offres",
       "preferences": "Préférences",
-      "tools": "Tous les outils"
+      "tools": "Tous les outils",
+      "autopilot": "Autopilot"
     },
     "plan": "Forfait",
     "account": "Compte",
@@ -160,7 +162,8 @@
       "cancel": "Annuler",
       "saved": "Objectif enregistré",
       "saveError": "Impossible d'enregistrer votre objectif. Réessayez.",
-      "loadError": "Impossible de charger votre objectif. Actualisez la page."
+      "loadError": "Impossible de charger votre objectif. Actualisez la page.",
+      "weekLabel": "Cette semaine"
     }
   },
   "activation": {
@@ -275,7 +278,8 @@
     },
     "card": {
       "needsFollowUp": "Relance à faire",
-      "cvLinked": "CV lié"
+      "cvLinked": "CV lié",
+      "readyToApply": "Prête à envoyer"
     },
     "actions": {
       "deleted": "Candidature supprimée",
@@ -472,6 +476,28 @@
       "cancel": "Annuler",
       "saveChanges": "Enregistrer les modifications",
       "addToPipeline": "Ajouter au suivi"
+    },
+    "pack": {
+      "title": "Prête à envoyer",
+      "description": "Votre CV et votre lettre sont prêts pour cette offre. Terminez le formulaire, puis passez-la en Envoyée.",
+      "ats": {
+        "generic": "Le formulaire demandera votre CV et quelques informations. Joignez le CV, collez la lettre, puis envoyez.",
+        "greenhouse": "Greenhouse demande votre CV et un champ lettre de motivation. Joignez le CV et collez la lettre.",
+        "lever": "Lever demande votre CV et souvent une lettre. Joignez le CV et collez la lettre.",
+        "workday": "Workday vous oblige à créer un compte d'abord. Gardez cette page ouverte et revenez la passer en Envoyée.",
+        "ashby": "Ashby demande votre CV et une lettre. Joignez le CV et collez la lettre."
+      },
+      "openPosting": "Ouvrir l'offre",
+      "downloadCv": "Télécharger le CV",
+      "copyLetter": "Copier la lettre",
+      "copyDetails": "Copier mes coordonnées",
+      "letterCopied": "Lettre copiée",
+      "detailsCopied": "Coordonnées copiées",
+      "copyFailed": "Impossible de copier. Sélectionnez le texte et copiez-le.",
+      "popupBlocked": "Autorisez les pop-ups pour télécharger votre CV.",
+      "storageFailed": "Votre navigateur a bloqué le téléchargement. Essayez une fenêtre normale.",
+      "loadError": "Impossible de charger le CV de cette candidature. Ouvrez le CV adapté.",
+      "trackNote": "Quand l'employeur répond, l'e-mail de confirmation fait avancer cette candidature tout seul."
     }
   },
   "agent": {
@@ -922,6 +948,10 @@
     "agent": {
       "title": "L'agent CV fait partie de Pro",
       "description": "Passez à Pro pour modifier votre CV en discutant avec l'agent."
+    },
+    "autopilot": {
+      "title": "Autopilot est inclus dans Pro",
+      "description": "Passez à Pro pour préparer vos candidatures automatiquement et les suivre depuis votre boîte de réception."
     }
   },
   "loadError": {
@@ -946,5 +976,138 @@
     "tabAll": "Toutes les offres",
     "forYouDescription": "Offres classées selon leur adéquation avec le CV que vous avez importé.",
     "tabsLabel": "Vues des offres"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "description": "Laissez FitMyCV trouver des offres adaptées, adapter votre CV et garder vos candidatures à jour.",
+    "runHint": "Autopilot vérifie une fois par jour. Il lit les e-mails de candidature dans votre Gmail connecté et prépare les offres adaptées en arrière-plan.",
+    "card": {
+      "title": "Autopilot",
+      "description": "Les offres adaptées sont préparées pour vous, et votre boîte de réception garde vos candidatures à jour.",
+      "lockedTitle": "Autopilot est inclus dans Pro",
+      "lockedDescription": "Passez à Pro pour laisser FitMyCV préparer vos candidatures et suivre votre boîte de réception.",
+      "lockedAction": "Voir les offres Pro",
+      "connectHint": "Connectez Gmail pour qu'Autopilot suive vos candidatures.",
+      "connectGmail": "Connecter Gmail",
+      "connectedAs": "Gmail : {email}",
+      "connected": "Gmail connecté",
+      "manage": "Ouvrir Autopilot",
+      "toggleLabel": "Activer ou désactiver Autopilot",
+      "toggleOn": "Autopilot activé. Il vérifie une fois par jour.",
+      "toggleOff": "Autopilot désactivé.",
+      "todayPrepared": "{count} préparées aujourd'hui",
+      "todayEmailed": "{count} envoyées aujourd'hui",
+      "needsReview": "{count, plural, one {# mise à jour de boîte de réception à vérifier} other {# mises à jour de boîte de réception à vérifier}}",
+      "statusOn": "Activé. Vérifie une fois par jour et prépare jusqu'à {cap} candidatures.",
+      "statusOff": "Désactivé. Activez-le pour préparer les offres correspondantes."
+    },
+    "gmail": {
+      "title": "Gmail",
+      "description": "Autopilot lit les e-mails de candidature et, en mode e-mail, envoie les candidatures depuis cette adresse.",
+      "connectHint": "Connectez le compte Gmail que vous utilisez pour vos candidatures.",
+      "connect": "Connecter Gmail",
+      "connectedAs": "Connecté en tant que {email}",
+      "connected": "Gmail connecté",
+      "disconnect": "Déconnecter",
+      "disconnectConfirm": "Oui, déconnecter",
+      "cancel": "Annuler",
+      "canRead": "Lit les e-mails de candidature",
+      "canSend": "Envoie les candidatures",
+      "noRead": "Pas d'accès en lecture. Reconnectez pour suivre votre boîte.",
+      "noSend": "Pas d'accès en envoi. Le mode e-mail reste désactivé.",
+      "disconnected": "Gmail déconnecté"
+    },
+    "settings": {
+      "title": "Réglages",
+      "description": "Choisissez ce qu'Autopilot peut faire seul.",
+      "enabled": "Activer Autopilot",
+      "enabledHint": "Il vérifie une fois par jour les offres correspondantes au-dessus de votre score.",
+      "needsCv": "Téléversez d'abord votre CV, puis activez Autopilot.",
+      "mode": "Quand une offre correspond",
+      "modePrepare": "La préparer pour moi",
+      "modeEmail": "Envoyer l'e-mail pour moi",
+      "modePrepareHint": "Adapte le CV et ajoute la candidature comme Enregistrée. C'est vous qui envoyez.",
+      "modeEmailHint": "Envoie aussi la candidature par e-mail quand l'offre indique une adresse.",
+      "minScore": "Score de correspondance minimum",
+      "minScoreHint": "Seulement les offres à ce score ou plus, de 0 à 100.",
+      "dailyCap": "Candidatures par jour",
+      "dailyCapHint": "De 1 à 10. Chacune utilise des crédits de modèle.",
+      "excludedCompanies": "Entreprises à éviter",
+      "excludedPlaceholder": "Entreprise A, Entreprise B",
+      "excludedCompaniesHint": "Séparées par des virgules. Autopilot ne postule jamais chez elles.",
+      "save": "Enregistrer",
+      "saved": "Réglages d'Autopilot enregistrés"
+    },
+    "activity": {
+      "title": "Activité",
+      "description": "Ce qu'Autopilot a fait récemment.",
+      "runNow": "Lancer maintenant",
+      "running": "En cours...",
+      "ran": "Autopilot a tourné",
+      "emptyTitle": "Rien pour l'instant",
+      "emptyDescription": "Activez Autopilot et les candidatures préparées apparaîtront ici.",
+      "untitled": "une offre",
+      "kindClaimed": "Traitement de {title}",
+      "kindPrepared": "{title} préparée",
+      "kindEmailed": "Candidature envoyée à {title}",
+      "kindSkipped": "{title} ignorée",
+      "kindFailed": "Impossible de terminer {title}",
+      "viewApplication": "Ouvrir",
+      "lastCheck": "Dernière vérification : {date}",
+      "neverRun": "Pas encore vérifié"
+    },
+    "inbox": {
+      "title": "Mises à jour de la boîte",
+      "description": "E-mails de candidature que nous n'avons pas pu associer à une offre.",
+      "emptyTitle": "Aucune mise à jour à vérifier",
+      "emptyDescription": "Quand un e-mail d'employeur est ambigu, il attend ici.",
+      "noSubject": "E-mail sans objet",
+      "chooseApplication": "Choisir une candidature",
+      "link": "Associer",
+      "ignore": "Ignorer",
+      "linked": "E-mail associé à la candidature",
+      "ignored": "E-mail écarté",
+      "kind": {
+        "confirmation": "Candidature reçue",
+        "screening": "Présélection",
+        "interview": "Entretien",
+        "offer": "Offre",
+        "rejection": "Refus",
+        "other": "Autre"
+      }
+    },
+    "howItWorks": {
+      "title": "Comment fonctionne Autopilot",
+      "matches": {
+        "title": "Il trouve les offres qui correspondent",
+        "body": "Des postes adaptés à votre CV avec au moins votre score minimum."
+      },
+      "tailor": {
+        "title": "Il adapte chacune",
+        "body": "Un CV et une lettre pour ce poste, enregistrés dans Candidatures comme Prêtes à envoyer."
+      },
+      "track": {
+        "title": "Il les fait avancer",
+        "body": "Avec Gmail connecté, il peut envoyer la candidature et l'avancer quand l'employeur répond."
+      },
+      "dismiss": "Fermer"
+    }
+  },
+  "tools": {
+    "title": "Tous les outils",
+    "description": "Tout FitMyCV au même endroit.",
+    "descriptions": {
+      "resume": "Votre CV de base et son modèle.",
+      "tailor": "Adaptez un CV et une lettre à une offre.",
+      "tailored": "Tous les CV que vous avez adaptés.",
+      "agent": "Modifiez votre CV en discutant.",
+      "storyBank": "Des réponses réutilisables pour les entretiens.",
+      "findJobs": "Des postes à distance qui vous correspondent.",
+      "autopilot": "Préparez des candidatures et suivez les réponses.",
+      "applications": "Suivez chaque candidature.",
+      "saved": "Les offres mises de côté.",
+      "companyResearch": "Une fiche sur chaque entreprise.",
+      "compare": "Comparez deux offres côte à côte."
+    }
   }
 }

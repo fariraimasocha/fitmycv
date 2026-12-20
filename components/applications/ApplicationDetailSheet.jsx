@@ -17,6 +17,7 @@ import {
   XIcon,
 } from "@phosphor-icons/react";
 import { ApplicationCopilot } from "@/components/applications/ApplicationCopilot";
+import { SubmissionPack } from "@/components/applications/SubmissionPack";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -489,6 +490,10 @@ export function ApplicationDetailSheet({ application, onOpenChange, onEdit }) {
         </SheetHeader>
 
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 py-4 [&>*]:shrink-0">
+          {current.status === "evaluated" && current.tailoredCVId && current.jobUrl && (
+            <SubmissionPack application={current} />
+          )}
+
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
             <Fact label={t("salary")} value={current.salary} />
             <Fact label={t("source")} value={current.source} />

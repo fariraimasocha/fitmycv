@@ -84,11 +84,23 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
 
       {data && (
         <>
-          <p className="mt-4 text-sm font-medium tabular-nums text-foreground" aria-live="polite">
-            {t("progress", { applied, goal })}
-          </p>
+          <div className="mt-4 flex items-end justify-between gap-3">
+            <p className="flex items-baseline gap-1.5" aria-live="polite">
+              <span
+                aria-hidden="true"
+                className="font-outfit text-3xl font-semibold leading-none tabular-nums text-ink-0"
+              >
+                {applied}
+              </span>
+              <span aria-hidden="true" className="text-sm tabular-nums text-ink-3">
+                / {goal}
+              </span>
+              <span className="sr-only">{t("progress", { applied, goal })}</span>
+            </p>
+            <span className="pb-0.5 text-xs font-medium text-ink-3">{t("weekLabel")}</span>
+          </div>
           <div
-            className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2"
+            className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-2"
             role="progressbar"
             aria-valuenow={Math.min(applied, goal)}
             aria-valuemin={0}

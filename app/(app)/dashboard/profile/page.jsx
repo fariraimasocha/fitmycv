@@ -47,61 +47,27 @@ function formatDate(dateStr, locale) {
   });
 }
 
+// Small pill, not a headline. The plan name is already in the card's copy.
 function PlanBadge({ isPremium, status }) {
   const t = useTranslations("dashboard.profile");
   if (!isPremium) {
     return (
-      <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-surface-2 px-3 text-xs font-medium text-muted-foreground">
+      <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-surface-2 px-2.5 text-xs font-medium text-muted-foreground">
         {t("planFree")}
       </span>
     );
   }
   if (status === "canceled") {
     return (
-      <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[var(--landing-accent-soft)] px-3 text-xs font-medium text-[var(--landing-accent-dark)]">
+      <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[var(--landing-accent-soft)] px-2.5 text-xs font-medium text-[var(--landing-accent-dark)]">
         {t("planCancelling")}
       </span>
     );
   }
   return (
-    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[var(--landing-success-soft)] px-3 text-xs font-medium text-[var(--landing-success)]">
+    <span className="inline-flex h-6 shrink-0 items-center rounded-full bg-[var(--landing-success-soft)] px-2.5 text-xs font-medium text-[var(--landing-success)]">
       {t("planPro")}
     </span>
-  );
-}
-
-// Teal settings pattern: one panel, a titled group per topic, and rows with
-// the label on the left and the value or control on the right from sm up.
-function SettingsGroup({ title, description, aside, children }) {
-  return (
-    <section>
-      <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-1 sm:px-6">
-        <div className="min-w-0">
-          <h2 className="font-outfit text-base font-semibold text-foreground">{title}</h2>
-          {description && (
-            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
-          )}
-        </div>
-        {aside}
-      </div>
-      <div className="divide-y divide-line">{children}</div>
-    </section>
-  );
-}
-
-function SettingsRow({ label, children, className }) {
-  return (
-    <div className={cn("grid gap-2 px-4 py-4 sm:grid-cols-3 sm:gap-6 sm:px-6", className)}>
-      <dt className="text-sm font-medium text-foreground">{label}</dt>
-      <dd className="min-w-0 text-sm text-foreground sm:col-span-2">{children}</dd>
-    </div>
-  );
-}
-
-// The row that holds a group's one action, aligned with the value column.
-function ActionRow({ children }) {
-  return (
-    <div className="flex px-4 py-4 sm:justify-end sm:px-6">{children}</div>
   );
 }
 
@@ -151,6 +117,25 @@ export default function ProfilePage() {
     ? formatDate(user.subscriptionCurrentPeriodEnd, locale)
     : null;
 
+  const statusLabel = !subscriptionStatus
+    ? t("statuses.active")
+    : KNOWN_STATUSES.includes(subscriptionStatus)
+      ? t(`statuses.${subscriptionStatus}`)
+      : subscriptionStatus;
+  const statusDot =
+    subscriptionStatus === "canceled"
+      ? "bg-[var(--landing-accent)]"
+      : ["past_due", "unpaid", "incomplete"].includes(subscriptionStatus)
+        ? "bg-destructive"
+        : "bg-[var(--landing-success)]";
+
+  const deletedItems = [
+    t("deletedItems.profile"),
+    t("deletedItems.cvs"),
+    t("deletedItems.applications"),
+    t("deletedItems.subscription"),
+  ];
+
   const isDeleteConfirmed =
     deleteConfirm.trim().toLowerCase() ===
     String(user.email ?? "")
@@ -189,74 +174,64 @@ export default function ProfilePage() {
     <DashboardPageShell>
       <DashboardPageHeader title={t("title")} description={t("description")} />
 
-      <DashboardPanel pad={false} delay={0.05} bodyClassName="divide-y divide-line">
-        <SettingsGroup title={t("account")} description={t("accountDescription")}>
-          <div className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex min-w-0 items-center gap-3">
-              <Avatar className="size-12 ring-1 ring-line">
-                <AvatarImage src={user.image} alt="" />
-                <AvatarFallback className="bg-surface-2 font-outfit text-base font-semibold text-foreground">
-                  {initials}
-                </AvatarFallback>
-              </Avatar>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-foreground">
-                  {user.name ?? t("notSet")}
-                </p>
-                <p className="truncate text-sm text-muted-foreground">
-                  {user.email ?? t("notSet")}
-                </p>
-              </div>
+      <div className="grid items-start gap-4 lg:grid-cols-5">
+        {/* The plan is the only thing here with actions, so it gets the room. */}
+        <DashboardPanel className="lg:col-span-3" delay={0.05}>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2>
+                <span className="text-base font-semibold text-foreground">{t("plan")}</span>
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {isPremium ? t("planDescriptionPro") : t("planDescriptionFree")}
+              </p>
             </div>
-            <span className="inline-flex h-6 w-fit shrink-0 items-center gap-2 rounded-full border border-line bg-surface-2 px-3 text-xs font-medium text-foreground">
-              <GoogleLogoIcon size={14} aria-hidden="true" />
-              {t("signedInWithGoogle")}
-            </span>
+            <PlanBadge isPremium={isPremium} status={subscriptionStatus} />
           </div>
-        </SettingsGroup>
 
-        <SettingsGroup
-          title={t("plan")}
-          description={isPremium ? t("planDescriptionPro") : t("planDescriptionFree")}
-          aside={<PlanBadge isPremium={isPremium} status={subscriptionStatus} />}
-        >
-          <dl className="divide-y divide-line">
-            {isPremium && (
-              <SettingsRow label={t("status")}>
-                <span className="font-medium capitalize text-[var(--landing-success)]">
-                  {!subscriptionStatus
-                    ? t("statuses.active")
-                    : KNOWN_STATUSES.includes(subscriptionStatus)
-                      ? t(`statuses.${subscriptionStatus}`)
-                      : subscriptionStatus}
+          {isPremium && (
+            <div className="mt-5 rounded-control bg-surface-2 px-4 py-3">
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <span className="flex items-center gap-2 text-muted-foreground">
+                  <span className={cn("size-1.5 rounded-full", statusDot)} aria-hidden="true" />
+                  {t("status")}
                 </span>
-              </SettingsRow>
-            )}
-            {isPremium && periodEnd && (
-              <SettingsRow label={subscriptionStatus === "canceled" ? t("accessUntil") : t("renewsOn")}>
-                <span className="font-medium tabular-nums">{periodEnd}</span>
-              </SettingsRow>
-            )}
-            <SettingsRow label={isPremium ? t("includedInPlan") : t("includedInPro")}>
-              <ul className="flex flex-col gap-2">
-                {PRO_FEATURES.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2 text-muted-foreground">
-                    <CheckCircleIcon
-                      size={16}
-                      weight={isPremium ? "fill" : "regular"}
-                      className={cn(
-                        "shrink-0",
-                        isPremium ? "text-[var(--landing-success)]" : "text-muted-foreground",
-                      )}
-                      aria-hidden="true"
-                    />
-                    {t(`features.${feature}`)}
-                  </li>
-                ))}
-              </ul>
-            </SettingsRow>
-          </dl>
-          <ActionRow>
+                <span className="font-medium text-foreground">{statusLabel}</span>
+              </div>
+              {periodEnd && (
+                <div className="mt-2 flex items-center justify-between gap-3 text-sm">
+                  <span className="text-muted-foreground">
+                    {subscriptionStatus === "canceled" ? t("accessUntil") : t("renewsOn")}
+                  </span>
+                  <span className="font-medium tabular-nums text-foreground">{periodEnd}</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          <p className="mt-5 text-xs font-medium text-ink-3">
+            {isPremium ? t("includedInPlan") : t("includedInPro")}
+          </p>
+          <ul className="mt-1 flex flex-col divide-y divide-line">
+            {PRO_FEATURES.map((feature) => (
+              <li key={feature} className="flex items-center gap-2.5 py-3 text-sm">
+                <CheckCircleIcon
+                  size={16}
+                  weight={isPremium ? "fill" : "regular"}
+                  className={cn(
+                    "shrink-0",
+                    isPremium ? "text-[var(--landing-success)]" : "text-ink-3",
+                  )}
+                  aria-hidden="true"
+                />
+                <span className={isPremium ? "text-ink-1" : "text-ink-3"}>
+                  {t(`features.${feature}`)}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 flex">
             {isPremium ? (
               <Link href="/api/polar/portal" className="dashboard-secondary-btn w-full sm:w-auto">
                 <ArrowSquareOutIcon size={16} aria-hidden="true" />
@@ -268,46 +243,71 @@ export default function ProfilePage() {
                 {t("upgrade")}
               </Link>
             )}
-          </ActionRow>
-        </SettingsGroup>
+          </div>
+        </DashboardPanel>
 
-        <SettingsGroup
-          title={
-            <span className="inline-flex items-center gap-2 text-destructive">
-              <WarningCircleIcon size={16} weight="fill" aria-hidden="true" />
-              {t("deleteAccount")}
-            </span>
-          }
-          description={t("deleteDescription")}
-        >
-          <dl>
-            <SettingsRow label={t("whatGetsDeleted")}>
-              <ul className="list-disc space-y-1 ps-4 text-muted-foreground">
-                <li>{t("deletedItems.profile")}</li>
-                <li>{t("deletedItems.cvs")}</li>
-                <li>{t("deletedItems.applications")}</li>
-                <li>{t("deletedItems.subscription")}</li>
-              </ul>
-              {isPremium && (
-                <p className="mt-3 font-medium text-destructive">{t("activePlanWarning")}</p>
-              )}
-            </SettingsRow>
-          </dl>
-          <ActionRow>
-            <button
-              type="button"
-              onClick={() => {
-                setDeleteConfirm("");
-                setDeleteOpen(true);
-              }}
-              className="dashboard-secondary-btn w-full text-destructive hover:border-destructive/40 hover:bg-destructive/10 sm:w-auto"
-            >
-              <TrashIcon size={16} aria-hidden="true" />
-              {t("deleteAccount")}
-            </button>
-          </ActionRow>
-        </SettingsGroup>
-      </DashboardPanel>
+        <DashboardPanel className="lg:col-span-2" delay={0.1}>
+          <div className="flex items-center gap-4">
+            <Avatar className="size-14 ring-1 ring-line">
+              <AvatarImage src={user.image} alt="" />
+              <AvatarFallback className="bg-surface-2 font-outfit text-lg font-semibold text-foreground">
+                {initials}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0">
+              <p className="truncate font-outfit text-lg font-semibold text-foreground">
+                {user.name ?? t("notSet")}
+              </p>
+              <p className="mt-0.5 truncate text-sm text-muted-foreground">
+                {user.email ?? t("notSet")}
+              </p>
+            </div>
+          </div>
+          <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4">
+            <p className="text-xs font-medium text-ink-3">{t("account")}</p>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <GoogleLogoIcon size={15} aria-hidden="true" />
+              {t("signedInWithGoogle")}
+            </p>
+          </div>
+        </DashboardPanel>
+      </div>
+
+      {/* Not one more card. A quiet, separated edge of the page for the one
+          action that cannot be undone. */}
+      <section className="rounded-plate border border-destructive/20 px-4 py-5 sm:px-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="max-w-xl">
+            <h2 className="flex items-center gap-2">
+              <WarningCircleIcon
+                size={16}
+                weight="fill"
+                aria-hidden="true"
+                className="text-destructive"
+              />
+              <span className="text-sm font-semibold text-destructive">{t("deleteAccount")}</span>
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("deleteDescription")}</p>
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">
+              {t("whatGetsDeleted")}: {deletedItems.join(", ")}.
+            </p>
+            {isPremium && (
+              <p className="mt-2 text-xs font-medium text-destructive">{t("activePlanWarning")}</p>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setDeleteConfirm("");
+              setDeleteOpen(true);
+            }}
+            className="dashboard-secondary-btn w-full text-destructive hover:border-destructive/40 hover:bg-destructive/10 sm:w-auto sm:shrink-0"
+          >
+            <TrashIcon size={16} aria-hidden="true" />
+            {t("deleteAccount")}
+          </button>
+        </div>
+      </section>
 
       <Dialog
         open={deleteOpen}

@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTextIcon, MapPinIcon } from "@phosphor-icons/react";
+import { FileTextIcon, MapPinIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { ApplicationActionsMenu } from "@/components/applications/ApplicationActionsMenu";
 import { initials } from "@/lib/applications";
@@ -11,6 +11,9 @@ import { cn } from "@/lib/utils";
 export function ApplicationCard({ application, onClick, onEdit, dragging }) {
   const t = useTranslations("dashboard.appComponents.card");
   const followUp = application.followUpDate && !application.archived;
+  // Autopilot prepared it but nothing was sent: the detail sheet has the pack.
+  const readyToApply =
+    application.status === "evaluated" && (application.tags ?? []).includes("autopilot");
 
   return (
     <div
@@ -70,8 +73,14 @@ export function ApplicationCard({ application, onClick, onEdit, dragging }) {
           )}
         </div>
       )}
-      {(application.tailoredCVId || application.source) && (
+      {(application.tailoredCVId || application.source || readyToApply) && (
         <div className="mt-3 flex flex-wrap gap-2">
+          {readyToApply && (
+            <span className="inline-flex h-6 items-center gap-1 rounded-full bg-[var(--landing-accent-soft)] px-2 text-xs font-medium text-[var(--landing-accent-dark)]">
+              <PaperPlaneTiltIcon size={12} aria-hidden="true" />
+              {t("readyToApply")}
+            </span>
+          )}
           {application.tailoredCVId && (
             <span className="inline-flex h-6 items-center gap-1 rounded-full bg-surface-2 px-2 text-xs font-medium text-muted-foreground">
               <FileTextIcon size={12} aria-hidden="true" />

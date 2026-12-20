@@ -36,6 +36,7 @@ export default function sitemap() {
     { path: "/about/farirai-masocha", changeFrequency: "monthly", priority: 0.5 },
     { path: "/cv-examples", changeFrequency: "monthly", priority: 0.7 },
     { path: "/pricing", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/for-employers", changeFrequency: "monthly", priority: 0.6 },
     { path: "/support", changeFrequency: "monthly", priority: 0.5 },
     { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
     { path: "/terms-and-conditions", changeFrequency: "yearly", priority: 0.3 },

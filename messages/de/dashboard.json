@@ -15,7 +15,8 @@
       "preferences": "Einstellungen",
       "agent": "Lebenslauf-Agent",
       "jobs": "Jobs finden",
-      "tools": "Alle Tools"
+      "tools": "Alle Tools",
+      "autopilot": "Autopilot"
     },
     "fallback": {
       "detail": "Details",
@@ -45,7 +46,8 @@
       "companyResearch": "Unternehmensrecherche",
       "compare": "Angebote vergleichen",
       "preferences": "Einstellungen",
-      "tools": "Alle Tools"
+      "tools": "Alle Tools",
+      "autopilot": "Autopilot"
     },
     "plan": "Tarif",
     "account": "Konto",
@@ -160,7 +162,8 @@
       "cancel": "Abbrechen",
       "saved": "Wochenziel gespeichert",
       "saveError": "Dein Ziel konnte nicht gespeichert werden. Versuch es noch einmal.",
-      "loadError": "Dein Wochenziel konnte nicht geladen werden. Lade die Seite neu."
+      "loadError": "Dein Wochenziel konnte nicht geladen werden. Lade die Seite neu.",
+      "weekLabel": "Diese Woche"
     }
   },
   "activation": {
@@ -275,7 +278,8 @@
     },
     "card": {
       "needsFollowUp": "Nachfassen nötig",
-      "cvLinked": "CV verknüpft"
+      "cvLinked": "CV verknüpft",
+      "readyToApply": "Bereit zum Senden"
     },
     "actions": {
       "deleted": "Bewerbung gelöscht",
@@ -472,6 +476,28 @@
       "cancel": "Abbrechen",
       "saveChanges": "Änderungen speichern",
       "addToPipeline": "Zur Pipeline hinzufügen"
+    },
+    "pack": {
+      "title": "Bereit zum Senden",
+      "description": "Dein Lebenslauf und Anschreiben sind für diese Stelle bereit. Fülle das Formular aus und setze sie dann auf Gesendet.",
+      "ats": {
+        "generic": "Das Formular fragt nach deinem Lebenslauf und ein paar Angaben. Hänge den Lebenslauf an, füge das Anschreiben ein und sende.",
+        "greenhouse": "Greenhouse fragt nach Lebenslauf und einem Anschreiben-Feld. Hänge den Lebenslauf an und füge das Anschreiben ein.",
+        "lever": "Lever fragt nach Lebenslauf und oft einem Anschreiben. Hänge den Lebenslauf an und füge das Anschreiben ein.",
+        "workday": "Bei Workday musst du zuerst ein Konto anlegen. Lass diese Seite offen und komm zurück, um sie auf Gesendet zu setzen.",
+        "ashby": "Ashby fragt nach Lebenslauf und Anschreiben. Hänge den Lebenslauf an und füge das Anschreiben ein."
+      },
+      "openPosting": "Stelle öffnen",
+      "downloadCv": "Lebenslauf laden",
+      "copyLetter": "Anschreiben kopieren",
+      "copyDetails": "Kontaktdaten kopieren",
+      "letterCopied": "Anschreiben kopiert",
+      "detailsCopied": "Kontaktdaten kopiert",
+      "copyFailed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn selbst.",
+      "popupBlocked": "Erlaube Pop-ups, um deinen Lebenslauf zu laden.",
+      "storageFailed": "Dein Browser hat den Download blockiert. Versuche ein normales Fenster.",
+      "loadError": "Der Lebenslauf zu dieser Bewerbung ließ sich nicht laden. Öffne den zugeschnittenen Lebenslauf.",
+      "trackNote": "Antwortet der Arbeitgeber, bringt die Bestätigungsmail diese Bewerbung von selbst voran."
     }
   },
   "agent": {
@@ -922,6 +948,10 @@
     "agent": {
       "title": "Der CV-Agent gibt es mit Pro",
       "description": "Upgrade, um deinen Lebenslauf im Chat mit dem Agenten zu bearbeiten."
+    },
+    "autopilot": {
+      "title": "Autopilot gehört zu Pro",
+      "description": "Upgrade, um Bewerbungen automatisch vorzubereiten und sie aus deinem Posteingang aktuell zu halten."
     }
   },
   "loadError": {
@@ -946,5 +976,138 @@
     "tabAll": "Alle Jobs",
     "forYouDescription": "Jobs, sortiert danach, wie gut sie zu deinem hochgeladenen Lebenslauf passen.",
     "tabsLabel": "Jobansichten"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "description": "Lass FitMyCV passende Stellen finden, deinen Lebenslauf anpassen und deine Bewerbungen aktuell halten.",
+    "runHint": "Autopilot prüft einmal am Tag. Er liest Bewerbungsmails aus deinem verbundenen Gmail und bereitet passende Stellen im Hintergrund vor.",
+    "card": {
+      "title": "Autopilot",
+      "description": "Passende Stellen werden für dich vorbereitet, und dein Posteingang hält deine Bewerbungen aktuell.",
+      "lockedTitle": "Autopilot gehört zu Pro",
+      "lockedDescription": "Upgrade, damit FitMyCV Bewerbungen vorbereitet und deinen Posteingang verfolgt.",
+      "lockedAction": "Pro-Pläne ansehen",
+      "connectHint": "Verbinde Gmail, damit Autopilot deine Bewerbungen verfolgen kann.",
+      "connectGmail": "Gmail verbinden",
+      "connectedAs": "Gmail: {email}",
+      "connected": "Gmail verbunden",
+      "manage": "Autopilot öffnen",
+      "toggleLabel": "Autopilot ein- oder ausschalten",
+      "toggleOn": "Autopilot an. Er prüft einmal am Tag.",
+      "toggleOff": "Autopilot aus.",
+      "todayPrepared": "{count} heute vorbereitet",
+      "todayEmailed": "{count} heute gesendet",
+      "needsReview": "{count, plural, one {# Posteingangs-Update zu prüfen} other {# Posteingangs-Updates zu prüfen}}",
+      "statusOn": "An. Prüft einmal am Tag und bereitet bis zu {cap} Bewerbungen vor.",
+      "statusOff": "Aus. Einschalten, um passende Stellen vorzubereiten."
+    },
+    "gmail": {
+      "title": "Gmail",
+      "description": "Autopilot liest Bewerbungsmails und sendet im E-Mail-Modus Bewerbungen von dieser Adresse.",
+      "connectHint": "Verbinde das Gmail-Konto, das du für Bewerbungen nutzt.",
+      "connect": "Gmail verbinden",
+      "connectedAs": "Verbunden als {email}",
+      "connected": "Gmail verbunden",
+      "disconnect": "Trennen",
+      "disconnectConfirm": "Ja, trennen",
+      "cancel": "Abbrechen",
+      "canRead": "Liest Bewerbungsmails",
+      "canSend": "Sendet Bewerbungen",
+      "noRead": "Kein Lesezugriff. Verbinde neu, um den Posteingang zu verfolgen.",
+      "noSend": "Kein Senderecht. Der E-Mail-Modus bleibt aus.",
+      "disconnected": "Gmail getrennt"
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "description": "Wähle, was Autopilot allein tun darf.",
+      "enabled": "Autopilot einschalten",
+      "enabledHint": "Er prüft einmal am Tag passende Stellen über deiner Punktzahl.",
+      "needsCv": "Lade zuerst deinen Lebenslauf hoch und schalte dann Autopilot ein.",
+      "mode": "Wenn eine Stelle passt",
+      "modePrepare": "Für mich vorbereiten",
+      "modeEmail": "Die E-Mail für mich senden",
+      "modePrepareHint": "Passt den Lebenslauf an und legt die Bewerbung als Gespeichert an. Du sendest sie.",
+      "modeEmailHint": "Sendet die Bewerbung zusätzlich per E-Mail, wenn die Anzeige eine Adresse nennt.",
+      "minScore": "Mindest-Trefferquote",
+      "minScoreHint": "Nur Stellen mit dieser Punktzahl oder mehr, von 0 bis 100.",
+      "dailyCap": "Bewerbungen pro Tag",
+      "dailyCapHint": "Von 1 bis 10. Jede verbraucht Modell-Guthaben.",
+      "excludedCompanies": "Firmen überspringen",
+      "excludedPlaceholder": "Firma A, Firma B",
+      "excludedCompaniesHint": "Mit Komma getrennt. Autopilot bewirbt sich dort nie.",
+      "save": "Einstellungen speichern",
+      "saved": "Autopilot-Einstellungen gespeichert"
+    },
+    "activity": {
+      "title": "Aktivität",
+      "description": "Was Autopilot zuletzt getan hat.",
+      "runNow": "Jetzt ausführen",
+      "running": "Läuft...",
+      "ran": "Autopilot ist gelaufen",
+      "emptyTitle": "Noch nichts",
+      "emptyDescription": "Schalte Autopilot ein, dann erscheinen vorbereitete Bewerbungen hier.",
+      "untitled": "eine Stelle",
+      "kindClaimed": "Arbeitet an {title}",
+      "kindPrepared": "{title} vorbereitet",
+      "kindEmailed": "Bewerbung gesendet: {title}",
+      "kindSkipped": "{title} übersprungen",
+      "kindFailed": "{title} konnte nicht abgeschlossen werden",
+      "viewApplication": "Öffnen",
+      "lastCheck": "Letzte Prüfung: {date}",
+      "neverRun": "Noch nicht geprüft"
+    },
+    "inbox": {
+      "title": "Posteingangs-Updates",
+      "description": "Bewerbungsmails, die wir keiner Stelle zuordnen konnten.",
+      "emptyTitle": "Nichts zu prüfen",
+      "emptyDescription": "Wenn eine Arbeitgeber-Mail unklar ist, wartet sie hier.",
+      "noSubject": "E-Mail ohne Betreff",
+      "chooseApplication": "Bewerbung wählen",
+      "link": "Zuordnen",
+      "ignore": "Ignorieren",
+      "linked": "E-Mail der Bewerbung zugeordnet",
+      "ignored": "E-Mail verworfen",
+      "kind": {
+        "confirmation": "Bewerbung erhalten",
+        "screening": "Vorauswahl",
+        "interview": "Interview",
+        "offer": "Angebot",
+        "rejection": "Absage",
+        "other": "Sonstiges"
+      }
+    },
+    "howItWorks": {
+      "title": "So funktioniert Autopilot",
+      "matches": {
+        "title": "Es findet passende Stellen",
+        "body": "Rollen, die zu deinem Lebenslauf passen und mindestens deine Punktzahl erreichen."
+      },
+      "tailor": {
+        "title": "Es passt jede an",
+        "body": "Ein Lebenslauf und Anschreiben für die Stelle, gespeichert unter Bewerbungen als Bereit zum Senden."
+      },
+      "track": {
+        "title": "Es hält sie in Bewegung",
+        "body": "Mit verbundenem Gmail kann es die Bewerbung senden und sie voranbringen, wenn der Arbeitgeber antwortet."
+      },
+      "dismiss": "Schließen"
+    }
+  },
+  "tools": {
+    "title": "Alle Tools",
+    "description": "Alles aus FitMyCV an einem Ort.",
+    "descriptions": {
+      "resume": "Dein Basis-Lebenslauf und sein Template.",
+      "tailor": "CV und Anschreiben auf eine Stelle zuschneiden.",
+      "tailored": "Alle zugeschnittenen Lebensläufe.",
+      "agent": "Bearbeite deinen Lebenslauf im Chat.",
+      "storyBank": "Wiederverwendbare Antworten für Interviews.",
+      "findJobs": "Passende Remote-Stellen.",
+      "autopilot": "Bewerbungen vorbereiten und Antworten verfolgen.",
+      "applications": "Jede Bewerbung im Blick.",
+      "saved": "Gemerkte Stellen für später.",
+      "companyResearch": "Ein Briefing zu jeder Firma.",
+      "compare": "Zwei Angebote nebeneinander abwägen."
+    }
   }
 }

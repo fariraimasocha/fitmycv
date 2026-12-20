@@ -296,5 +296,67 @@
       "copied": "Copié",
       "failed": "La copie est bloquée dans ce navigateur. Sélectionnez le texte et copiez-le."
     }
+  },
+  "forEmployers": {
+    "meta": {
+      "title": "Recruter avec FitMyCV | Pour les employeurs",
+      "description": "Touchez des candidats qui adaptent leur CV à votre offre. FitMyCV publie votre poste et vous apporte des candidatures écrites pour lui."
+    },
+    "eyebrow": "Pour les employeurs",
+    "titleStart": "Recrutez des personnes qui",
+    "titleHighlight": "lisent votre offre.",
+    "intro": "FitMyCV aide les candidats à adapter leur CV au poste visé. Quand votre offre est publiée ici, les candidatures reçues sont écrites pour elle, pas envoyées partout.",
+    "benefits": {
+      "reach": "Touchez des candidats qui postulent maintenant",
+      "fit": "Des candidatures faites pour votre poste",
+      "direct": "Une personne à qui parler, sans portail"
+    },
+    "ctaPrimary": "Parlez-nous d'un poste",
+    "example": {
+      "tag": "Offre d'exemple",
+      "title": "Développeur frontend senior",
+      "meta": "Acme, à distance",
+      "skills": {
+        "react": "React",
+        "typescript": "TypeScript",
+        "design": "Design systems"
+      },
+      "note": "Les candidats postulent avec un CV écrit pour ce poste."
+    },
+    "offerTitle": "Pourquoi publier une offre sur FitMyCV",
+    "offerIntro": "Les candidats ici sont déjà en recherche, et le produit les pousse à lire votre offre attentivement.",
+    "offer": {
+      "reach": {
+        "title": "Des candidats qui postulent maintenant",
+        "body": "Votre offre figure sur le job board FitMyCV à côté des postes pour lesquels on adapte activement des CV."
+      },
+      "fit": {
+        "title": "Des candidatures adaptées à l'offre",
+        "body": "Les candidats partent de vos exigences, donc le CV envoyé répond au poste que vous avez écrit."
+      },
+      "direct": {
+        "title": "Une personne à qui parler",
+        "body": "Envoyez-nous le poste et nous répondons. Aucun portail employeur à configurer."
+      }
+    },
+    "howTitle": "Comment ça marche",
+    "howIntro": "Trois étapes, et nous nous occupons de la deuxième.",
+    "how": {
+      "send": {
+        "title": "Envoyez-nous le poste",
+        "body": "E-mail avec le titre, l'entreprise, le lieu, le salaire si vous l'affichez, et un lien ou la description."
+      },
+      "list": {
+        "title": "Nous le publions",
+        "body": "Il rejoint le job board FitMyCV et les correspondances que voient les candidats."
+      },
+      "apply": {
+        "title": "Les candidats postulent",
+        "body": "Leur CV est adapté à votre offre, et ils postulent comme l'indique votre annonce."
+      }
+    },
+    "ctaTitle": "Un poste à pourvoir ?",
+    "ctaBody": "Parlez-nous-en et nous reviendrons vers vous avec les options.",
+    "ctaButton": "Écrivez-nous"
   }
 }

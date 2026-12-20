@@ -15,7 +15,8 @@
       "preferences": "Preferences",
       "agent": "CV agent",
       "jobs": "Find jobs",
-      "tools": "All tools"
+      "tools": "All tools",
+      "autopilot": "Autopilot"
     },
     "fallback": {
       "detail": "Detail",
@@ -45,7 +46,8 @@
       "companyResearch": "Company research",
       "compare": "Compare offers",
       "preferences": "Preferences",
-      "tools": "All tools"
+      "tools": "All tools",
+      "autopilot": "Autopilot"
     },
     "plan": "Plan",
     "account": "Account",
@@ -160,7 +162,8 @@
       "cancel": "Cancel",
       "saved": "Weekly goal saved",
       "saveError": "Couldn't save your goal. Try again.",
-      "loadError": "Couldn't load your weekly goal. Refresh the page."
+      "loadError": "Couldn't load your weekly goal. Refresh the page.",
+      "weekLabel": "This week"
     }
   },
   "activation": {
@@ -275,7 +278,8 @@
     },
     "card": {
       "needsFollowUp": "Needs follow-up",
-      "cvLinked": "CV linked"
+      "cvLinked": "CV linked",
+      "readyToApply": "Ready to apply"
     },
     "actions": {
       "deleted": "Application deleted",
@@ -472,6 +476,28 @@
       "cancel": "Cancel",
       "saveChanges": "Save changes",
       "addToPipeline": "Add to pipeline"
+    },
+    "pack": {
+      "title": "Ready to apply",
+      "description": "Your CV and cover letter are ready for this posting. Finish the form, then move it to Applied.",
+      "ats": {
+        "generic": "The form will ask for your CV and a few details. Attach the CV, paste the cover letter, and send.",
+        "greenhouse": "Greenhouse asks for your CV and a cover letter field. Attach the CV and paste the letter.",
+        "lever": "Lever asks for your CV and often a cover letter. Attach the CV and paste the letter.",
+        "workday": "Workday makes you create an account first. Keep this page open and come back to move it to Applied.",
+        "ashby": "Ashby asks for your CV and a cover letter. Attach the CV and paste the letter."
+      },
+      "openPosting": "Open the posting",
+      "downloadCv": "Download CV",
+      "copyLetter": "Copy cover letter",
+      "copyDetails": "Copy contact details",
+      "letterCopied": "Cover letter copied",
+      "detailsCopied": "Contact details copied",
+      "copyFailed": "Couldn't copy. Select the text and copy it yourself.",
+      "popupBlocked": "Allow pop-ups to download your CV.",
+      "storageFailed": "Your browser blocked the download. Try a normal window.",
+      "loadError": "Couldn't load the CV for this application. Open the tailored CV instead.",
+      "trackNote": "When the employer replies, the confirmation email moves this application forward on its own."
     }
   },
   "agent": {
@@ -922,6 +948,10 @@
     "agent": {
       "title": "The CV Agent is on Pro",
       "description": "Upgrade to edit your CV by chatting with the agent."
+    },
+    "autopilot": {
+      "title": "Autopilot is on Pro",
+      "description": "Upgrade to prepare applications automatically and keep them up to date from your inbox."
     }
   },
   "loadError": {
@@ -946,5 +976,138 @@
     "tabAll": "All jobs",
     "forYouDescription": "Jobs ranked by how well they fit the CV you uploaded.",
     "tabsLabel": "Job views"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "description": "Let FitMyCV find matched jobs, tailor your CV and keep your applications up to date.",
+    "runHint": "Autopilot checks once a day. It reads application emails from your connected Gmail and prepares matched jobs in the background.",
+    "card": {
+      "title": "Autopilot",
+      "description": "Matched jobs are tailored for you, and your inbox keeps your applications up to date.",
+      "lockedTitle": "Autopilot is on Pro",
+      "lockedDescription": "Upgrade to let FitMyCV prepare applications and follow your inbox for updates.",
+      "lockedAction": "See Pro plans",
+      "connectHint": "Connect Gmail so Autopilot can track your applications.",
+      "connectGmail": "Connect Gmail",
+      "connectedAs": "Gmail: {email}",
+      "connected": "Gmail connected",
+      "manage": "Open Autopilot",
+      "toggleLabel": "Turn Autopilot on or off",
+      "toggleOn": "Autopilot on. It checks once a day.",
+      "toggleOff": "Autopilot off.",
+      "todayPrepared": "{count} prepared today",
+      "todayEmailed": "{count} sent today",
+      "needsReview": "{count, plural, one {# inbox update needs review} other {# inbox updates need review}}",
+      "statusOn": "On. Checks once a day and prepares up to {cap} applications.",
+      "statusOff": "Off. Turn it on to prepare matched jobs."
+    },
+    "gmail": {
+      "title": "Gmail",
+      "description": "Autopilot reads application emails and, in email mode, sends applications from this address.",
+      "connectHint": "Connect the Gmail account you use for job applications.",
+      "connect": "Connect Gmail",
+      "connectedAs": "Connected as {email}",
+      "connected": "Gmail connected",
+      "disconnect": "Disconnect",
+      "disconnectConfirm": "Yes, disconnect",
+      "cancel": "Cancel",
+      "canRead": "Reads application emails",
+      "canSend": "Sends applications",
+      "noRead": "No read access. Reconnect to track your inbox.",
+      "noSend": "No send access. Email mode stays off.",
+      "disconnected": "Gmail disconnected"
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Choose what Autopilot may do on its own.",
+      "enabled": "Turn on Autopilot",
+      "enabledHint": "It checks once a day for matched jobs above your score.",
+      "needsCv": "Upload your CV first, then turn on Autopilot.",
+      "mode": "When a job matches",
+      "modePrepare": "Prepare it for me",
+      "modeEmail": "Send the email for me",
+      "modePrepareHint": "Tailors the CV and adds the application as Saved. You send it.",
+      "modeEmailHint": "Also emails the application when the posting lists an address.",
+      "minScore": "Minimum match score",
+      "minScoreHint": "Only jobs scoring this or higher, from 0 to 100.",
+      "dailyCap": "Applications per day",
+      "dailyCapHint": "From 1 to 10. Each one uses model credits.",
+      "excludedCompanies": "Companies to skip",
+      "excludedPlaceholder": "Company A, Company B",
+      "excludedCompaniesHint": "Comma separated. Autopilot never applies to them.",
+      "save": "Save settings",
+      "saved": "Autopilot settings saved"
+    },
+    "activity": {
+      "title": "Activity",
+      "description": "What Autopilot did recently.",
+      "runNow": "Run now",
+      "running": "Running...",
+      "ran": "Autopilot ran",
+      "emptyTitle": "Nothing yet",
+      "emptyDescription": "Turn on Autopilot and prepared applications show up here.",
+      "untitled": "a job",
+      "kindClaimed": "Working on {title}",
+      "kindPrepared": "Prepared {title}",
+      "kindEmailed": "Applied to {title}",
+      "kindSkipped": "Skipped {title}",
+      "kindFailed": "Couldn't finish {title}",
+      "viewApplication": "Open",
+      "lastCheck": "Last check: {date}",
+      "neverRun": "Not checked yet"
+    },
+    "inbox": {
+      "title": "Inbox updates",
+      "description": "Application emails we couldn't match to a role.",
+      "emptyTitle": "No updates to review",
+      "emptyDescription": "When an employer email is unclear, it waits here.",
+      "noSubject": "Email without a subject",
+      "chooseApplication": "Choose an application",
+      "link": "Link",
+      "ignore": "Ignore",
+      "linked": "Email linked to the application",
+      "ignored": "Email dismissed",
+      "kind": {
+        "confirmation": "Application received",
+        "screening": "Screening",
+        "interview": "Interview",
+        "offer": "Offer",
+        "rejection": "Rejection",
+        "other": "Other"
+      }
+    },
+    "howItWorks": {
+      "title": "How Autopilot works",
+      "matches": {
+        "title": "It finds matched jobs",
+        "body": "Roles that fit your CV and score at least your minimum."
+      },
+      "tailor": {
+        "title": "It tailors each one",
+        "body": "A CV and cover letter for that role, saved in Applications as Ready to apply."
+      },
+      "track": {
+        "title": "It keeps them moving",
+        "body": "With Gmail connected, it can send the application and move it forward when the employer replies."
+      },
+      "dismiss": "Dismiss"
+    }
+  },
+  "tools": {
+    "title": "All tools",
+    "description": "Everything in FitMyCV, in one place.",
+    "descriptions": {
+      "resume": "Your base CV and its template.",
+      "tailor": "Match a CV and cover letter to a job.",
+      "tailored": "Every CV you have tailored.",
+      "agent": "Edit your CV by chatting.",
+      "storyBank": "Reusable answers for interviews.",
+      "findJobs": "Matched remote roles.",
+      "autopilot": "Prepare applications and track replies.",
+      "applications": "Track every application.",
+      "saved": "Jobs you saved for later.",
+      "companyResearch": "A brief on each company.",
+      "compare": "Weigh two offers side by side."
+    }
   }
 }

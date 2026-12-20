@@ -15,7 +15,8 @@
       "preferences": "Preferencias",
       "agent": "Agente de CV",
       "jobs": "Buscar empleo",
-      "tools": "Todas las herramientas"
+      "tools": "Todas las herramientas",
+      "autopilot": "Autopilot"
     },
     "fallback": {
       "detail": "Detalle",
@@ -45,7 +46,8 @@
       "companyResearch": "Investigación de empresas",
       "compare": "Comparar ofertas",
       "preferences": "Preferencias",
-      "tools": "Todas las herramientas"
+      "tools": "Todas las herramientas",
+      "autopilot": "Autopilot"
     },
     "plan": "Plan",
     "account": "Cuenta",
@@ -160,7 +162,8 @@
       "cancel": "Cancelar",
       "saved": "Meta semanal guardada",
       "saveError": "No se pudo guardar tu meta. Inténtalo de nuevo.",
-      "loadError": "No se pudo cargar tu meta semanal. Recarga la página."
+      "loadError": "No se pudo cargar tu meta semanal. Recarga la página.",
+      "weekLabel": "Esta semana"
     }
   },
   "activation": {
@@ -275,7 +278,8 @@
     },
     "card": {
       "needsFollowUp": "Requiere seguimiento",
-      "cvLinked": "CV vinculado"
+      "cvLinked": "CV vinculado",
+      "readyToApply": "Lista para enviar"
     },
     "actions": {
       "deleted": "Candidatura eliminada",
@@ -472,6 +476,28 @@
       "cancel": "Cancelar",
       "saveChanges": "Guardar cambios",
       "addToPipeline": "Añadir al seguimiento"
+    },
+    "pack": {
+      "title": "Lista para enviar",
+      "description": "Tu CV y tu carta están listos para esta oferta. Termina el formulario y muévela a Enviada.",
+      "ats": {
+        "generic": "El formulario pedirá tu CV y algunos datos. Adjunta el CV, pega la carta y envía.",
+        "greenhouse": "Greenhouse pide tu CV y un campo de carta de presentación. Adjunta el CV y pega la carta.",
+        "lever": "Lever pide tu CV y a menudo una carta. Adjunta el CV y pega la carta.",
+        "workday": "Workday te obliga a crear una cuenta primero. Deja esta página abierta y vuelve para moverla a Enviada.",
+        "ashby": "Ashby pide tu CV y una carta. Adjunta el CV y pega la carta."
+      },
+      "openPosting": "Abrir la oferta",
+      "downloadCv": "Descargar CV",
+      "copyLetter": "Copiar carta",
+      "copyDetails": "Copiar mis datos",
+      "letterCopied": "Carta copiada",
+      "detailsCopied": "Datos copiados",
+      "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo.",
+      "popupBlocked": "Permite las ventanas emergentes para descargar tu CV.",
+      "storageFailed": "Tu navegador bloqueó la descarga. Prueba en una ventana normal.",
+      "loadError": "No se pudo cargar el CV de esta candidatura. Abre el CV adaptado.",
+      "trackNote": "Cuando la empresa responda, el correo de confirmación hará avanzar esta candidatura sola."
     }
   },
   "agent": {
@@ -922,6 +948,10 @@
     "agent": {
       "title": "El agente de CV es de Pro",
       "description": "Mejora tu plan para editar tu CV chateando con el agente."
+    },
+    "autopilot": {
+      "title": "Autopilot está en Pro",
+      "description": "Pasa a Pro para preparar candidaturas automáticamente y mantenerlas al día desde tu bandeja de entrada."
     }
   },
   "loadError": {
@@ -946,5 +976,138 @@
     "tabAll": "Todos los empleos",
     "forYouDescription": "Empleos ordenados según lo bien que encajan con el CV que subiste.",
     "tabsLabel": "Vistas de empleos"
+  },
+  "autopilot": {
+    "title": "Autopilot",
+    "description": "Deja que FitMyCV encuentre ofertas que encajan, adapte tu CV y mantenga tus candidaturas al día.",
+    "runHint": "Autopilot revisa una vez al día. Lee los correos de candidaturas de tu Gmail conectado y prepara las ofertas que encajan en segundo plano.",
+    "card": {
+      "title": "Autopilot",
+      "description": "Las ofertas que encajan se preparan por ti, y tu bandeja mantiene tus candidaturas al día.",
+      "lockedTitle": "Autopilot está en Pro",
+      "lockedDescription": "Pasa a Pro para que FitMyCV prepare candidaturas y siga tu bandeja en busca de novedades.",
+      "lockedAction": "Ver planes Pro",
+      "connectHint": "Conecta Gmail para que Autopilot siga tus candidaturas.",
+      "connectGmail": "Conectar Gmail",
+      "connectedAs": "Gmail: {email}",
+      "connected": "Gmail conectado",
+      "manage": "Abrir Autopilot",
+      "toggleLabel": "Activar o desactivar Autopilot",
+      "toggleOn": "Autopilot activado. Revisa una vez al día.",
+      "toggleOff": "Autopilot desactivado.",
+      "todayPrepared": "{count} preparadas hoy",
+      "todayEmailed": "{count} enviadas hoy",
+      "needsReview": "{count, plural, one {# novedad de la bandeja por revisar} other {# novedades de la bandeja por revisar}}",
+      "statusOn": "Activado. Revisa una vez al día y prepara hasta {cap} candidaturas.",
+      "statusOff": "Desactivado. Actívalo para preparar ofertas que encajan."
+    },
+    "gmail": {
+      "title": "Gmail",
+      "description": "Autopilot lee los correos de candidaturas y, en modo correo, envía candidaturas desde esta dirección.",
+      "connectHint": "Conecta la cuenta de Gmail que usas para tus candidaturas.",
+      "connect": "Conectar Gmail",
+      "connectedAs": "Conectado como {email}",
+      "connected": "Gmail conectado",
+      "disconnect": "Desconectar",
+      "disconnectConfirm": "Sí, desconectar",
+      "cancel": "Cancelar",
+      "canRead": "Lee los correos de candidaturas",
+      "canSend": "Envía candidaturas",
+      "noRead": "Sin acceso de lectura. Reconecta para seguir tu bandeja.",
+      "noSend": "Sin acceso de envío. El modo correo sigue desactivado.",
+      "disconnected": "Gmail desconectado"
+    },
+    "settings": {
+      "title": "Ajustes",
+      "description": "Elige qué puede hacer Autopilot por su cuenta.",
+      "enabled": "Activar Autopilot",
+      "enabledHint": "Revisa una vez al día las ofertas que encajan por encima de tu puntuación.",
+      "needsCv": "Sube tu CV primero y luego activa Autopilot.",
+      "mode": "Cuando una oferta encaja",
+      "modePrepare": "Prepararla por mí",
+      "modeEmail": "Enviar el correo por mí",
+      "modePrepareHint": "Adapta el CV y añade la candidatura como Guardada. Tú la envías.",
+      "modeEmailHint": "También envía la candidatura por correo cuando la oferta indica una dirección.",
+      "minScore": "Puntuación mínima",
+      "minScoreHint": "Solo ofertas con esta puntuación o más, de 0 a 100.",
+      "dailyCap": "Candidaturas por día",
+      "dailyCapHint": "De 1 a 10. Cada una usa créditos del modelo.",
+      "excludedCompanies": "Empresas a evitar",
+      "excludedPlaceholder": "Empresa A, Empresa B",
+      "excludedCompaniesHint": "Separadas por comas. Autopilot nunca se postula en ellas.",
+      "save": "Guardar ajustes",
+      "saved": "Ajustes de Autopilot guardados"
+    },
+    "activity": {
+      "title": "Actividad",
+      "description": "Lo que Autopilot hizo hace poco.",
+      "runNow": "Ejecutar ahora",
+      "running": "Ejecutando...",
+      "ran": "Autopilot se ejecutó",
+      "emptyTitle": "Aún nada",
+      "emptyDescription": "Activa Autopilot y las candidaturas preparadas aparecerán aquí.",
+      "untitled": "una oferta",
+      "kindClaimed": "Trabajando en {title}",
+      "kindPrepared": "{title} preparada",
+      "kindEmailed": "Candidatura enviada a {title}",
+      "kindSkipped": "{title} omitida",
+      "kindFailed": "No se pudo terminar {title}",
+      "viewApplication": "Abrir",
+      "lastCheck": "Última revisión: {date}",
+      "neverRun": "Sin revisar todavía"
+    },
+    "inbox": {
+      "title": "Novedades de la bandeja",
+      "description": "Correos de candidaturas que no pudimos asociar a una oferta.",
+      "emptyTitle": "Nada que revisar",
+      "emptyDescription": "Cuando un correo de una empresa es ambiguo, espera aquí.",
+      "noSubject": "Correo sin asunto",
+      "chooseApplication": "Elegir una candidatura",
+      "link": "Asociar",
+      "ignore": "Ignorar",
+      "linked": "Correo asociado a la candidatura",
+      "ignored": "Correo descartado",
+      "kind": {
+        "confirmation": "Candidatura recibida",
+        "screening": "Filtro",
+        "interview": "Entrevista",
+        "offer": "Oferta",
+        "rejection": "Rechazo",
+        "other": "Otro"
+      }
+    },
+    "howItWorks": {
+      "title": "Cómo funciona Autopilot",
+      "matches": {
+        "title": "Encuentra ofertas que encajan",
+        "body": "Puestos que se ajustan a tu CV y llegan a tu puntuación mínima."
+      },
+      "tailor": {
+        "title": "Adapta cada una",
+        "body": "Un CV y una carta para ese puesto, guardados en Candidaturas como Listas para enviar."
+      },
+      "track": {
+        "title": "Las mantiene en marcha",
+        "body": "Con Gmail conectado, puede enviar la candidatura y avanzarla cuando la empresa responde."
+      },
+      "dismiss": "Cerrar"
+    }
+  },
+  "tools": {
+    "title": "Todas las herramientas",
+    "description": "Todo FitMyCV en un solo lugar.",
+    "descriptions": {
+      "resume": "Tu CV base y su plantilla.",
+      "tailor": "Adapta un CV y una carta a una oferta.",
+      "tailored": "Todos los CV que has adaptado.",
+      "agent": "Edita tu CV conversando.",
+      "storyBank": "Respuestas reutilizables para entrevistas.",
+      "findJobs": "Empleos remotos que encajan contigo.",
+      "autopilot": "Prepara candidaturas y sigue las respuestas.",
+      "applications": "Sigue cada candidatura.",
+      "saved": "Ofertas guardadas para después.",
+      "companyResearch": "Un resumen de cada empresa.",
+      "compare": "Compara dos ofertas lado a lado."
+    }
   }
 }

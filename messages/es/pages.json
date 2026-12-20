@@ -296,5 +296,67 @@
       "copied": "Copiado",
       "failed": "Este navegador bloquea la copia. Selecciona el texto y cópialo."
     }
+  },
+  "forEmployers": {
+    "meta": {
+      "title": "Contratar con FitMyCV | Para empresas",
+      "description": "Llega a candidatos que adaptan su CV a tu oferta. FitMyCV publica tu vacante y te trae candidaturas escritas para ella."
+    },
+    "eyebrow": "Para empresas",
+    "titleStart": "Contrata a personas que",
+    "titleHighlight": "leen tu oferta.",
+    "intro": "FitMyCV ayuda a los candidatos a adaptar su CV al puesto al que se postulan. Cuando tu vacante está publicada aquí, las candidaturas que llegan están escritas para ella, no enviadas a todas partes.",
+    "benefits": {
+      "reach": "Llega a candidatos que postulan ahora",
+      "fit": "Candidaturas hechas para tu puesto",
+      "direct": "Una persona con quien hablar, sin portal"
+    },
+    "ctaPrimary": "Háblanos de una vacante",
+    "example": {
+      "tag": "Oferta de ejemplo",
+      "title": "Desarrollador frontend sénior",
+      "meta": "Acme, remoto",
+      "skills": {
+        "react": "React",
+        "typescript": "TypeScript",
+        "design": "Sistemas de diseño"
+      },
+      "note": "Los candidatos postulan con un CV escrito para este puesto."
+    },
+    "offerTitle": "Por qué publicar en FitMyCV",
+    "offerIntro": "Los candidatos aquí ya están buscando, y el producto les hace leer tu oferta con atención.",
+    "offer": {
+      "reach": {
+        "title": "Candidatos que postulan ahora",
+        "body": "Tu vacante aparece en el tablero de FitMyCV junto a los puestos para los que se adaptan CV."
+      },
+      "fit": {
+        "title": "Candidaturas que encajan con la oferta",
+        "body": "Los candidatos parten de tus requisitos, así que el CV que envían responde al puesto que escribiste."
+      },
+      "direct": {
+        "title": "Una persona con quien hablar",
+        "body": "Envíanos la vacante y respondemos. Sin portal de empresas que configurar."
+      }
+    },
+    "howTitle": "Cómo funciona",
+    "howIntro": "Tres pasos, y el del medio lo hacemos nosotros.",
+    "how": {
+      "send": {
+        "title": "Envíanos la vacante",
+        "body": "Correo con el título, la empresa, la ubicación, el salario si lo muestras y un enlace o la descripción."
+      },
+      "list": {
+        "title": "La publicamos",
+        "body": "Entra en el tablero de FitMyCV y en las coincidencias que ven los candidatos."
+      },
+      "apply": {
+        "title": "Los candidatos postulan",
+        "body": "Su CV se adapta a tu oferta y postulan como indica tu anuncio."
+      }
+    },
+    "ctaTitle": "¿Tienes un puesto por cubrir?",
+    "ctaBody": "Cuéntanoslo y te responderemos con las opciones.",
+    "ctaButton": "Escríbenos"
   }
 }

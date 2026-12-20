@@ -175,7 +175,8 @@
       "icims": "iCIMS 简历格式",
       "support": "支持",
       "privacy": "隐私政策",
-      "terms": "条款与条件"
+      "terms": "条款与条件",
+      "employers": "面向雇主"
     }
   },
   "webview": {
@@ -335,5 +336,43 @@
     "previewLabel": "查看 FitMyCV 实际演示",
     "tailorAlt": "使用示例资料的 FitMyCV 定制简历预览",
     "atsChecker": "ATS 检查"
+  },
+  "autopilot": {
+    "eyebrow": "Autopilot",
+    "title": "让求职在后台自动运行。",
+    "body": "开启 Autopilot 后，FitMyCV 会继续工作：挑选与你的简历匹配的职位，为每份申请做定制，并跟踪收件箱，让你的申请记录保持最新。",
+    "points": {
+      "matched": "匹配的职位会自动定制，包含求职信。",
+      "prepared": "申请邮件可以直接从你的 Gmail 发出。",
+      "replies": "回复会自动推进申请状态，从筛选到录用。"
+    },
+    "cta": "用 Autopilot 找工作",
+    "note": "属于 Pro。匹配分数、每日上限和跳过的公司都由你设置。",
+    "demo": {
+      "title": "Autopilot",
+      "on": "已开启",
+      "rows": {
+        "matched": {
+          "title": "高级前端工程师",
+          "meta": "Acme，92% 匹配",
+          "tag": "已匹配"
+        },
+        "prepared": {
+          "title": "简历和求职信已准备",
+          "meta": "已按职位定制",
+          "tag": "已准备"
+        },
+        "applied": {
+          "title": "申请已发送",
+          "meta": "careers@acme.com",
+          "tag": "已发送"
+        },
+        "inbox": {
+          "title": "面试邀请",
+          "meta": "Acme 已将你推进到面试",
+          "tag": "收件箱"
+        }
+      }
+    }
   }
 }

@@ -175,7 +175,8 @@
       "icims": "Formato de currículo para iCIMS",
       "support": "Suporte",
       "privacy": "Política de privacidade",
-      "terms": "Termos e condições"
+      "terms": "Termos e condições",
+      "employers": "Para empresas"
     }
   },
   "webview": {
@@ -335,5 +336,43 @@
     "previewLabel": "Veja o FitMyCV em ação",
     "tailorAlt": "Pré-visualização de CV adaptado com dados de exemplo",
     "atsChecker": "Verificador ATS"
+  },
+  "autopilot": {
+    "eyebrow": "Autopilot",
+    "title": "Sua busca por emprego rodando enquanto você faz outra coisa.",
+    "body": "Ative o Autopilot e o FitMyCV continua trabalhando. Ele escolhe vagas compatíveis com seu currículo, adapta cada candidatura e acompanha sua caixa de entrada para manter seu controle em dia.",
+    "points": {
+      "matched": "Vagas compatíveis são adaptadas para você, com carta de apresentação.",
+      "prepared": "Os e-mails de candidatura podem sair do seu próprio Gmail.",
+      "replies": "As respostas fazem suas candidaturas avançarem, da triagem à proposta."
+    },
+    "cta": "Encontrar vagas com o Autopilot",
+    "note": "Faz parte do Pro. Você define a pontuação mínima, o limite diário e as empresas a evitar.",
+    "demo": {
+      "title": "Autopilot",
+      "on": "Ativado",
+      "rows": {
+        "matched": {
+          "title": "Desenvolvedor frontend sênior",
+          "meta": "Acme, 92% de compatibilidade",
+          "tag": "Encontrada"
+        },
+        "prepared": {
+          "title": "Currículo e carta prontos",
+          "meta": "Adaptados à vaga",
+          "tag": "Preparada"
+        },
+        "applied": {
+          "title": "Candidatura enviada",
+          "meta": "careers@acme.com",
+          "tag": "Enviada"
+        },
+        "inbox": {
+          "title": "Convite para entrevista",
+          "meta": "A Acme moveu você para Entrevista",
+          "tag": "Resposta"
+        }
+      }
+    }
   }
 }

@@ -28,7 +28,7 @@ export const metadata = {
   },
 };
 
-const LAST_UPDATED = "December 20, 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function TermsAndConditionsPage() {
   return (
@@ -185,7 +185,7 @@ export default function TermsAndConditionsPage() {
             <Section title="8. Third-party services">
               <p className="landing-copy text-base leading-7">
                 FitMyCV relies on third-party providers such as Google (sign-in
-                and, if you connect it, Gmail), Polar, OpenAI, Groq, and Exa.ai.
+                and, if you connect it, Gmail), Polar, Groq, DeepSeek, and Firecrawl.
                 Your use of the service may also be subject to their terms,
                 including Google&apos;s terms for the Gmail API, and we are not
                 responsible for the content of external job listings you choose

@@ -3,7 +3,7 @@ import { JobPageError, scrapeJobPage } from "@/lib/job-extract";
 import { isRateLimited } from "@/lib/rate-limit";
 
 // Public on purpose: the free job posting saver runs signed out. Every call
-// costs an Exa request, so the Workers rate limit binding (JOB_SAVE_LIMITER in
+// costs a Firecrawl credit, so the Workers rate limit binding (JOB_SAVE_LIMITER in
 // wrangler.jsonc) caps it per IP across every isolate. No model call: saving a
 // posting means keeping its text as written.
 // ponytail: add model cleanup only if people complain the saved text is noisy.
@@ -11,7 +11,7 @@ import { isRateLimited } from "@/lib/rate-limit";
 const MAX_URL_CHARS = 2000;
 
 // Same rule as the form: http or https, and a host with a dot in it. A typed
-// word like "hello" must not cost an Exa request.
+// word like "hello" must not cost a credit.
 function validUrl(value) {
   if (typeof value !== "string" || value.length > MAX_URL_CHARS) return null;
   return toUrl(value)?.href ?? null;
@@ -41,7 +41,7 @@ export async function POST(request) {
 
   try {
     const page = await scrapeJobPage(url);
-    // Exa returns markdown. Drop heading and bold marks so the PDF reads as text.
+    // The scraper returns markdown. Drop heading and bold marks so the PDF reads as text.
     const text = page.text.replace(/^#{1,6}\s+/gm, "").replace(/\*\*/g, "");
     return Response.json({ url: page.url, text });
   } catch (error) {

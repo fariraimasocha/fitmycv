@@ -1,7 +1,7 @@
 import { connectDB } from "@/utils/connect";
 import { isCronRequest } from "@/lib/sign";
 import Job from "@/models/Job";
-import { backfillStoredLogos, crawlJobs } from "@/lib/job-crawler";
+import { FEED_SOURCES, backfillStoredLogos, crawlJobs } from "@/lib/job-crawler";
 import { crawlTregJobs } from "@/lib/treg-pool";
 
 export async function GET(request) {
@@ -17,8 +17,20 @@ export async function GET(request) {
       error: error?.message ?? String(error),
     }));
 
-    const { jobs, seen, skipped, crossSourceDupes, staleAfterEnrich, logos, errors } =
-      await crawlJobs();
+    // Employers an earlier crawl found, on top of the ones listed in content/.
+    const boards = (
+      await Promise.all(
+        FEED_SOURCES.map(async (source) =>
+          (await Job.distinct("companySlug", { source })).map((companySlug) => ({ source, companySlug }))
+        )
+      )
+    ).flat();
+
+    const { jobs, seen, known, skipped, crossSourceDupes, staleAfterEnrich, logos, errors } =
+      await crawlJobs({
+        boards,
+        findKnown: (urls) => Job.distinct("url", { url: { $in: urls } }),
+      });
 
     if (jobs.length === 0) {
       const backfill = await backfillStoredLogos(Job);
@@ -51,7 +63,7 @@ export async function GET(request) {
         };
         // Enrichment fields are only written when we actually got a value.
         // Writing null unconditionally would erase every location and salary in
-        // the pool the first time OpenAI is down, rate limited, or out of
+        // the pool the first time Groq is down, rate limited, or out of
         // credit, and the next crawl is 12 hours away.
         if (job.logo) set.logo = job.logo;
         if (job.location) set.location = job.location;
@@ -82,6 +94,7 @@ export async function GET(request) {
     return Response.json({
       treg,
       seen,
+      known,
       parsed: jobs.length,
       upserted: result.upsertedCount ?? 0,
       matched: result.matchedCount ?? 0,

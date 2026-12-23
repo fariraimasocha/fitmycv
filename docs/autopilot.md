@@ -20,9 +20,9 @@ Autopilot prepares matched jobs for you and keeps your applications up to date f
 
 The email channel is only used when an address is trustworthy.
 
-1. The posting is scraped with Exa, asking for highlights around the apply instructions. Highlighted lines are read before the full text, so an address next to "send your CV to" outranks a footer address.
+1. The posting is scraped with Firecrawl. Every address is scored by the text around it, so one next to "send your CV to" outranks a footer address.
 2. Addresses are ranked by their local part (jobs@ and careers@ first, then recruiting@, then hr@, then personal addresses) and by apply words around them. Generic inboxes such as support@ or hello@ stay as hints but are never emailed automatically.
-3. If the posting has no address and the mode is email, one Exa search looks for the company's careers or contact pages and one contents call reads the best three. A page must name the company to be trusted, so a search hit for an unrelated company is discarded.
+3. If the posting has no address and the mode is email, one Firecrawl search looks for the company's careers or contact pages and the best three are read, up to 5 credits. A page must name the company to be trusted, so a search hit for an unrelated company is discarded.
 4. Only addresses that read as an application channel (jobs@, careers@, or hr@ next to an apply instruction) are sent automatically. Everything else stays in the prepared queue for the user to send.
 
 ## Google Cloud setup

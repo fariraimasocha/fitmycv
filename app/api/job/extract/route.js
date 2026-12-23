@@ -23,7 +23,7 @@ export async function POST(request) {
     }
 
     // Step 1: Use the pasted description, or scrape the page (URL
-    // normalizing, Exa crawl, search fallback).
+    // normalizing, then Firecrawl).
     let finalText;
     if (pasted) {
       if (pasted.length < MIN_PASTED_CHARS) {

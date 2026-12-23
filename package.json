@@ -24,6 +24,8 @@
     "check:sentences": "node scripts/check-sentences.mjs",
     "check:jobs": "node scripts/check-jobs.mjs",
     "check:treg": "node scripts/check-treg.mjs",
+    "check:chat": "node scripts/check-chat.mjs",
+    "check:firecrawl": "node scripts/check-firecrawl.mjs",
     "check:job-url": "node scripts/check-job-url.mjs",
     "check:nurture": "node scripts/check-nurture.mjs",
     "announce": "node --env-file=.env scripts/send-announcement.mjs",

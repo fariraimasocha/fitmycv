@@ -18,7 +18,7 @@ import { Format, Loupe, Riffle, Stack } from "@lucasmarkes/hairline/react";
 
 const MIN_JOB_TEXT_CHARS = 150;
 
-// Scrapes the posting through the public job saver (Exa, rate limited per IP,
+// Scrapes the posting through the public job saver (Firecrawl, rate limited per IP,
 // no model call) and ranks its terms in the browser. Returns [] on any
 // failure so the caller can fall back to sign-in.
 async function fetchJobTerms(jobUrl, controller, source) {

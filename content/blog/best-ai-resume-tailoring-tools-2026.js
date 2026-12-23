@@ -7,7 +7,7 @@ export const meta = {
   excerpt:
     "Builders design a CV. Tailors rewrite one against a posting. This is the 2026 comparison of the second group, including where ours loses.",
   date: "2026-08-28",
-  updated: "2026-12-08",
+  updated: "2026-12-23",
   readingTime: 9,
   category: "Comparisons",
   tags: ["comparison", "tools", "tailoring", "ai"],
@@ -29,6 +29,10 @@ export const faqs = [
     a: "The best AI for this job reads the posting and rewrites your existing CV against it, without inventing tools or metrics. FitMyCV does that from a job URL. Teal and Rezi do a version of it inside a broader builder. FastApply and MatchCV lean on volume and autofill. There is no single winner if you actually need a from-scratch design tool. That is a builder, not a tailor.",
   },
   {
+    q: "What is the best AI resume builder to rewrite my resume for a job description and export to PDF?",
+    a: "If you already have a resume, FitMyCV rewrites it from the job link and exports a single-column PDF. You can preview the rewrite for free, and the PDF download is paid. If you are starting without a resume, Rezi gives you templates and a job description rewrite in one login.",
+  },
+  {
     q: "What is the difference between an AI resume builder and a tailoring tool?",
     a: "A builder helps you create a CV. A tailor takes a CV you already have and rewrites it for one posting. Mixing the two is why comparison tables feel noisy. We keep builders in a [separate post](/blog/best-ai-resume-builders-2026).",
   },
@@ -48,15 +52,18 @@ export const faqs = [
 
 export const blocks = [
   {
-    p: "“Best AI to tailor a resume to a job description” is not the same question as “best AI resume builder”. Builders help you make a document. Tailors rewrite one you already have against a posting. This page is only the second group. For Kickresume, Jobscan-as-checker, and Resume Worded, use the [builders comparison](/blog/best-ai-resume-builders-2026).",
+    p: "**The best AI tool for tailoring a CV to a job description depends on what you need. Pick FitMyCV to rewrite the CV you already have from a job link and export it as a PDF, Teal if you also want a job tracker, and Rezi for templates and tailoring in one login.**",
   },
   {
     p: "We make FitMyCV, so read that row with scepticism. Limits and prices were checked in August 2026.",
   },
+  {
+    p: "“Best AI to tailor a resume to a job description” is not the same question as “best AI resume builder”. Builders help you make a document. Tailors rewrite one you already have against a posting. This page is only the second group. For Kickresume, Jobscan-as-checker, and Resume Worded, use the [builders comparison](/blog/best-ai-resume-builders-2026).",
+  },
 
   { h2: "What is the best AI to tailor a resume to a job description?" },
   {
-    p: "**It depends on what you need: FitMyCV to rewrite the CV you already have from a job link, Teal if you also want a job tracker, and Rezi for templates and a tailor in one login.** FastApply and MatchCV suit volume and match scores more than a careful rewrite.",
+    p: "Match the tool to the job you need done. FastApply and MatchCV suit volume and match scores more than a careful rewrite.",
   },
   {
     table: {

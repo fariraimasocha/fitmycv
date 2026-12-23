@@ -19,7 +19,7 @@
     "faqs": {
       "cost": {
         "q": "How much does FitMyCV cost?",
-        "a": "FitMyCV Premium is ${lifetime} for lifetime access (pay once, keep it forever) or ${month} per month with no contracts."
+        "a": "FitMyCV Premium is ${lifetime} for lifetime access (pay once, keep it forever) or ${month} per month with no contracts. Both cover tailored CVs and cover letters."
       },
       "includes": {
         "q": "What do I get with Premium?",

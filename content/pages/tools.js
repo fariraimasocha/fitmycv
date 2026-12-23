@@ -23,7 +23,7 @@ export const atsResumeChecker = {
   breadcrumbName: "ATS resume checker",
   h1: "Free ATS resume checker: no login, no sign up",
   lede:
-    "It's free, with no login and no sign up. The check runs in your browser. Upload your CV and paste a job description. You see your ATS match score and the terms the posting expects that your CV never mentions.",
+    "It's free, with no login, no sign up and no subscription. The check runs in your browser. Upload your CV and paste a job description. You see your ATS match score and the terms the posting expects that your CV never mentions.",
   // The checker is free; downloading the tailored PDF is a separate paid step.
   ctas: [
     { label: "See how CV tailoring works", href: "/tailor-cv-from-job-link" },
@@ -57,6 +57,10 @@ export const atsResumeChecker = {
     {
       q: "Do I need to sign up to use the ATS checker?",
       a: "No. There is no login and no sign up. Upload your CV, paste a job description and you get your score on this page. Tailoring a CV requires an account; downloading the tailored PDF requires a paid plan.",
+    },
+    {
+      q: "Can I check resume keywords without a subscription?",
+      a: "Yes. This checker needs no subscription and no account, and you can run as many checks as you like. It shows your match score and the keywords your CV is missing. You only pay to download a CV we tailored for you.",
     },
     {
       q: "Is this ATS checker really free?",

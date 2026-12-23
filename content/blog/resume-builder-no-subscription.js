@@ -13,6 +13,7 @@ export const meta = {
   excerpt:
     "Most \"free\" resume builders let you build for free and charge you to download. Some turn a $2.95 trial into a bill every four weeks. Here is what each one actually charges, checked on their own pricing pages.",
   date: "2026-11-19",
+  updated: "2026-12-23",
   readingTime: 8,
   category: "Comparisons",
   tags: ["resume builder", "pricing", "lifetime", "free tools"],
@@ -57,6 +58,9 @@ export const blocks = [
   { h2: "The short answer" },
   {
     p: "Resume builders with no subscription come in three kinds: **truly free** (Reactive Resume, FlowCV's free plan), **pay once** (Rezi Lifetime, FitMyCV Lifetime, Novoresume's one month pass), and **free to build, paid to download**, where a cheap trial turns into a bill every four weeks (Resume.io, Resume Genius).",
+  },
+  {
+    p: `Need a cover letter too? FitMyCV sells one tailored CV and its cover letter for a single payment of ${SINGLE}, less in some regions. The lifetime plan covers every CV and cover letter you make.`,
   },
   {
     p: "I build FitMyCV, which sells a lifetime plan, so read this knowing that. Every price below comes from the vendor's own pricing page, checked on 19 November 2026. Prices change, so check the checkout page before you pay.",

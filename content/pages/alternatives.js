@@ -256,6 +256,15 @@ export const tealAlternative = {
     },
   ],
   blocks: [
+    // Answers "best teal hq alternative for uk job seekers" (Search Console, Dec 2026).
+    { h2: "What is the best Teal alternative for UK job seekers?" },
+    {
+      p: "**FitMyCV, if you want your CV rewritten for each job.** Paste a job link, including one from uk.indeed.com, and get back a tailored CV and cover letter. The rewrite follows the wording and spelling of the advert, so check the draft before you send it. Prices are in US dollars.",
+    },
+    {
+      p: "Stay with Teal if you want its Chrome extension and fuller job tracker.",
+    },
+
     { h2: "Two different products that look similar" },
     {
       p: "Teal grew out of job tracking. The bookmarklet, the kanban board, and the resume versions are the core, and the AI writing sits on top as a credit-limited feature. FitMyCV grew out of tailoring. The rewrite is the core, and the tracking sits alongside it.",

@@ -7,7 +7,7 @@ export const meta = {
   excerpt:
     "Four simple application letters to copy: one to fill in, one for an experienced candidate, one for your first job, one for any position. Plus how to send it by email.",
   date: "2026-09-27",
-  updated: "2026-12-12",
+  updated: "2026-12-23",
   readingTime: 9,
   category: "Cover Letters",
   series: "cover-letters",
@@ -73,9 +73,17 @@ export const faqs = [
 ];
 
 export const blocks = [
+  { h2: "How to write an application letter for a job" },
+  {
+    p: "**To write an application letter for a job, name the role and where you saw it, give two or three results that match the advert, say why you want this employer, and ask for an interview.** Keep it to one page, 250 to 400 words.",
+  },
+  {
+    p: "Is this your first job? Use your qualification, an attachment or internship, a school project or volunteering in place of work history. There is a first job sample below.",
+  },
+
   { h2: "What is a job application letter?" },
   {
-    p: "An application letter for a job is a one page letter that names the role you want, gives two or three reasons you fit it, and asks for an interview. Keep it to 250 to 400 words. Copy the simple sample below, replace each [bracket], and send it with your CV.",
+    p: "An application letter for a job is a one page letter that names the role you want, gives two or three reasons you fit it, and asks for an interview. Copy the simple sample below, replace each [bracket], and send it with your CV.",
   },
   {
     p: "This page has four samples. Pick the one closest to you: the fill-in template, a filled-in letter for someone with experience, a letter for your first job, and a general letter for any position. Then there is a short version for email. If you would rather start from the advert and your CV, the [job application letter generator](/job-application-letter-generator) drafts one from your real skills and results.",
@@ -165,7 +173,7 @@ export const blocks = [
     p: "To draft from the posting and your CV instead, use the [AI cover letter generator](/ai-cover-letter-generator). It works for application letters too.",
   },
 
-  { h2: "How to write an application letter for a job" },
+  { h2: "The five parts of an application letter" },
   {
     steps: [
       {

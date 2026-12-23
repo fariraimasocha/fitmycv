@@ -2152,7 +2152,7 @@ const ROLES = [
       "executive assistant resume keywords",
     ],
     lede:
-      "The terms admin postings repeat, grouped by where they belong on the page. Every admin CV says it supported the team. The ones that get calls show volume and turnaround on the tasks the advert names.",
+      "Keywords to use in an administrative assistant resume include calendar management, travel booking, expense reports, data entry, minute taking, Excel and Outlook. Use the ones in the advert that you have really done. Every admin CV says it supported the team. The ones that get calls show volume and turnaround on the tasks the advert names.",
     why:
       "Administrative adverts are unusually specific about tasks: **calendar management**, **travel booking**, **expense reports**, **data entry**, **minute taking**. They name the software as well: **Microsoft Office**, often with **Excel** and **Outlook** called out, or **Google Workspace**. Recruiters search for those exact phrases. A CV that says 'provided administrative support' matches none of them, even when the person has done every task on the list.",
     groups: [

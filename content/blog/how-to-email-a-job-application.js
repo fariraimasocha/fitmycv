@@ -51,16 +51,16 @@ export const faqs = [
 
 export const blocks = [
   {
-    p: "Some employers still ask you to apply by email, and plenty of good roles come through a direct contact who says 'just send me your CV'. In both cases the email itself is the first thing anyone reads. A vague subject line or a long, generic message can stop your CV being opened at all.",
-  },
-  {
-    p: "This guide covers the subject line, what to write in the body, how to attach your CV, and a template you can copy.",
-  },
-  {
     callout: {
       title: "The short version",
       body: "Subject: the job title, 'application' and your name. Body: the role, one sentence on why you fit, and a note that your CV is attached. Attach a PDF named with your name and the role. Check the posting's instructions before you send.",
     },
+  },
+  {
+    p: "Some employers still ask you to apply by email, and plenty of good roles come through a direct contact who says 'just send me your CV'. In both cases the email itself is the first thing anyone reads. A vague subject line or a long, generic message can stop your CV being opened at all.",
+  },
+  {
+    p: "This guide covers the subject line, what to write in the body, how to attach your CV, and a template you can copy.",
   },
 
   { h2: "Read the posting's instructions first" },

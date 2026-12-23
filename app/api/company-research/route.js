@@ -5,6 +5,10 @@ import CompanyResearch from "@/models/CompanyResearch";
 import { listCompanyResearch } from "@/lib/dashboard-data";
 import { connectDB } from "@/utils/connect";
 import { chat, MODEL_FAST } from "@/lib/groq";
+import { searchNews, searchWeb } from "@/lib/firecrawl";
+
+// These fill all three results with single employee reviews or a login wall.
+const REVIEW_SITES = ["glassdoor.com", "indeed.com", "linkedin.com"];
 
 const SYSTEM_PROMPT = `You are a company research analyst. Given web content about a company, extract and synthesize a structured 6-axis research brief for a job seeker preparing for an interview. Return ONLY valid JSON with no additional text.
 
@@ -78,78 +82,42 @@ export async function POST(request) {
       return Response.json({ error: "Add a company name first." }, { status: 400 });
     }
 
-    const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
-
-    // Triple Exa.ai calls in parallel: news, about, and competitive intel
-    const [newsRes, aboutRes, competitiveRes] = await Promise.all([
-      fetch("https://api.exa.ai/search", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.EXA_API_KEY}`,
-        },
-        body: JSON.stringify({
-          query: `${companyName} company news funding product launch`,
-          numResults: 5,
-          startPublishedDate: ninetyDaysAgo,
-          livecrawl: "always",
-          contents: {
-            text: { maxCharacters: 3000, includeHtmlTags: false },
-          },
-        }),
+    // News, about and competitive intel in parallel, about 12 credits. News uses
+    // the search snippets: scraping news sites is slow and most of them block it.
+    const name = companyName.trim();
+    const [news, about, competitive] = await Promise.all([
+      searchNews(`${name} company news funding product launch`),
+      searchWeb(`${name} company mission culture values team size employees`, {
+        limit: 3,
+        scrape: true,
+        excludeDomains: REVIEW_SITES,
       }),
-      fetch("https://api.exa.ai/search", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.EXA_API_KEY}`,
-        },
-        body: JSON.stringify({
-          query: `${companyName} company mission culture values team size employees`,
-          numResults: 3,
-          livecrawl: "always",
-          contents: {
-            text: { maxCharacters: 5000, includeHtmlTags: false },
-          },
-        }),
-      }),
-      fetch("https://api.exa.ai/search", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.EXA_API_KEY}`,
-        },
-        body: JSON.stringify({
-          query: `${companyName} competitors technology stack engineering blog`,
-          numResults: 3,
-          livecrawl: "always",
-          contents: {
-            text: { maxCharacters: 3000, includeHtmlTags: false },
-          },
-        }),
+      searchWeb(`${name} competitors technology stack engineering blog`, {
+        limit: 3,
+        scrape: true,
+        maxChars: 3000,
+        excludeDomains: REVIEW_SITES,
       }),
     ]);
 
-    const [newsData, aboutData, competitiveData] = await Promise.all([
-      newsRes.json(),
-      aboutRes.json(),
-      competitiveRes.json(),
-    ]);
+    // Without any source the model would write the brief from memory.
+    if (![news, about, competitive].some((rows) => rows?.length)) {
+      return Response.json({ error: "Couldn't research this company. Try again." }, { status: 502 });
+    }
 
-    const newsBlock = (newsData.results || [])
+    const newsBlock = (news ?? [])
       .map(
         (r, i) =>
-          `[News ${i + 1}]\nTitle: ${r.title || ""}\nURL: ${r.url || ""}\nPublished: ${r.publishedDate || "unknown"}\n${r.text || ""}`
+          `[News ${i + 1}]\nTitle: ${r.title}\nURL: ${r.url}\nPublished: ${r.date ?? "unknown"}\n${r.snippet}`
       )
       .join("\n\n---\n\n");
 
-    const aboutBlock = (aboutData.results || [])
-      .map((r, i) => `[About ${i + 1}]\nSource: ${r.url || ""}\n${r.text || ""}`)
-      .join("\n\n---\n\n");
-
-    const competitiveBlock = (competitiveData.results || [])
-      .map((r, i) => `[Competitive ${i + 1}]\nSource: ${r.url || ""}\n${r.text || ""}`)
-      .join("\n\n---\n\n");
+    const pageBlock = (label, rows) =>
+      (rows ?? [])
+        .map((r, i) => `[${label} ${i + 1}]\nSource: ${r.url}\n${r.text || r.snippet}`)
+        .join("\n\n---\n\n");
+    const aboutBlock = pageBlock("About", about);
+    const competitiveBlock = pageBlock("Competitive", competitive);
 
     const combinedContext = `COMPANY: ${companyName}\n\n== RECENT NEWS ==\n${newsBlock || "No recent news found."}\n\n== ABOUT / CULTURE / TEAM ==\n${aboutBlock || "No about information found."}\n\n== COMPETITIVE / TECHNOLOGY ==\n${competitiveBlock || "No competitive information found."}`;
 

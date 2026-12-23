@@ -10,7 +10,7 @@ FitMyCV lets users upload a reference CV, paste a job listing URL, and receive a
 - **Tailwind CSS:** use Tailwind v4 native utility values (e.g. `min-h-75`, `p-4`, `gap-6`) instead of arbitrary bracket syntax (e.g. `min-h-[300px]`, `p-[16px]`, `gap-[24px]`). Tailwind v4's spacing scale is `1 unit = 4px` (so `75 = 300px`).
 - **Auth:** NextAuth (Google OAuth)
 - **DB/ORM:** mongoose/MongoDB
-- **APIs:** Exa.ai (job page scraping), Groq for every model call (`chat()` and `MODEL_SMART` / `MODEL_FAST` from `lib/groq.js`)
+- **APIs:** Firecrawl for job page scraping and web search (`lib/firecrawl.js`), public Greenhouse, Lever and Ashby feeds for the job crawl, Groq for every model call (`chat()` and `MODEL_SMART` / `MODEL_FAST` from `lib/groq.js`), with DeepSeek as the backup when Groq is rate limited
 - **PDF:** unpdf (extract text), TBD (generate downloadable PDFs)
 - **Icons:** use @phosphor-icons/react. Always use the `Icon` suffix (e.g. `HouseIcon`, `XIcon`, `ListIcon`). Bare names like `X`, `List` are deprecated.
 - **Data fetching, caching and Mutations:** use tanstack-query
@@ -22,9 +22,9 @@ FitMyCV lets users upload a reference CV, paste a job listing URL, and receive a
 
 1. Sign in (Google OAuth via NextAuth)
 2. Upload reference CV (PDF). Text extracted via unpdf, parsed via Groq into structured JSON
-3. Paste a job link. Exa.ai scrapes the page, Groq extracts key requirements
-4. Generate tailored CV. OpenAI rewrites CV to match job requirements
-5. Generate cover letter. OpenAI creates a cover letter from the tailored CV plus job context
+3. Paste a job link. Firecrawl scrapes the page, Groq extracts key requirements
+4. Generate tailored CV. Groq rewrites CV to match job requirements
+5. Generate cover letter. Groq creates a cover letter from the tailored CV plus job context
 6. Download tailored CV and cover letter as PDFs
 7. View history of all generated CVs
 
@@ -39,8 +39,8 @@ FitMyCV lets users upload a reference CV, paste a job listing URL, and receive a
 
 1. Models: ReferenceCV, JobPosting, TailoredCV, CoverLetter
 2. Reference CV upload: API route, server actions, My CV page
-3. Job scraping: Exa.ai util, API route, JobLinkInput component
-4. CV tailoring: OpenAI util, API route, TailoredCVView component
+3. Job scraping: Firecrawl util, API route, JobLinkInput component
+4. CV tailoring: Groq util, API route, TailoredCVView component
 5. Cover letter: API route, CoverLetterView component
 6. Dashboard layout: Sidebar, all pages wired up
 7. PDF export: pdf-generator util, download API route
@@ -51,7 +51,7 @@ FitMyCV lets users upload a reference CV, paste a job listing URL, and receive a
 1. Upload a PDF CV, then verify it parses and saves to ReferenceCV model
 2. Visit My CV page, then verify stored CV displays correctly
 3. Re-upload CV, then verify it updates (not duplicates)
-4. Paste a LinkedIn job URL, then verify Exa.ai scrapes requirements correctly
+4. Paste a LinkedIn job URL, then verify Firecrawl scrapes requirements correctly
 5. Generate tailored CV, then verify content is adjusted for the job
 6. Generate cover letter, then verify it references the job and user's experience
 7. Download PDF, then verify CV and cover letter render as proper PDFs

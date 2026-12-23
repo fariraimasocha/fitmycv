@@ -27,7 +27,7 @@ export const metadata = {
   },
 };
 
-const LAST_UPDATED = "December 20, 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function PrivacyPolicyPage() {
   return (
@@ -132,10 +132,12 @@ export default function PrivacyPolicyPage() {
               <p className="landing-copy text-base leading-7">
                 To generate your documents, we send the relevant text (such as
                 your CV content and the scraped job requirements) to third-party
-                AI providers including OpenAI, Groq, and Exa.ai. These providers
+                providers including Groq, DeepSeek, and Firecrawl. These providers
                 process the text on our behalf to extract requirements and
-                produce your tailored CV and cover letter. We do not sell your
-                personal information.
+                produce your tailored CV and cover letter. We use DeepSeek only
+                as a backup when Groq is busy. DeepSeek stores and processes
+                data in China. We never send Gmail data to DeepSeek. We do not
+                sell your personal information.
               </p>
             </Section>
 
@@ -146,7 +148,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <ul className="mt-3 flex list-disc flex-col gap-2 ps-5">
                 <Bullet>Google (authentication and, if you connect it, Gmail).</Bullet>
-                <Bullet>OpenAI, Groq, and Exa.ai (AI processing and scraping).</Bullet>
+                <Bullet>Groq, DeepSeek, and Firecrawl (AI processing and scraping).</Bullet>
                 <Bullet>Polar (payments and subscriptions).</Bullet>
                 <Bullet>MongoDB (database hosting) and Vercel (app hosting).</Bullet>
                 <Bullet>PostHog and Vercel Analytics (product analytics).</Bullet>

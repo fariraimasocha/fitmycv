@@ -1,5 +1,5 @@
 // npm run check:jobs
-import { CATEGORIES, EMPLOYMENT_TYPES, boardUrl, categorise, dedupeAcrossSources, domainLabel, logoFromImage, logoFromImages, logoFromResult, normaliseEmploymentType, parseAtsResult, parseAtsUrl, parseCompanyUrl, parseEnrichResponse, publicJob, stripCompanyFromTitle } from "../lib/job-crawler.js";
+import { CATEGORIES, EMPLOYMENT_TYPES, boardUrl, boardsForRun, categorise, crawlJobs, dedupeAcrossSources, knownBoards, logoFromImage, logoFromImages, normaliseEmploymentType, parseAtsResult, parseAtsUrl, parseEnrichResponse, publicJob, readJsonCapped, rowsFromFeed, stripCompanyFromTitle } from "../lib/job-crawler.js";
 
 const assert = (c, m) => {
   if (!c) {
@@ -38,51 +38,6 @@ assert(
 assert(parseAtsUrl("https://www.linkedin.com/jobs/view/123") === null, "aggregator rejected");
 assert(parseAtsUrl("https://boards.greenhouse.io/acme") === null, "board index is not a posting");
 assert(parseAtsUrl("not a url") === null, "garbage rejected");
-
-// --- company career domains ---
-assert(domainLabel("careers.cohere.com") === "cohere", "subdomain stripped");
-assert(domainLabel("www.cohere.com") === "cohere", "www stripped");
-assert(domainLabel("jobs.acme.co.uk") === "acme", "two-part TLD handled");
-assert(domainLabel("localhost") === "", "single label rejected");
-assert(domainLabel("www.capitalonecareers.com") === "capitalone", "glued-on 'careers' trimmed");
-assert(domainLabel("careers.unitedhealthgroup.com") === "unitedhealthgroup", "subdomain 'careers' is not the label");
-assert(domainLabel("jobs.io") === "jobs", "a label that IS the word survives");
-
-const co = parseCompanyUrl("https://cohere.com/careers/senior-engineer");
-assert(co?.company === "Cohere", `company from domain, got ${co?.company}`);
-assert(co?.source === "company", "company source");
-assert(co?.companySlug === "cohere", "slug is the domain label");
-assert(
-  parseCompanyUrl("https://careers.acme.io/jobs/staff-designer?utm_source=x")?.url ===
-    "https://careers.acme.io/jobs/staff-designer",
-  "tracking params dropped on company URLs too"
-);
-assert(parseCompanyUrl("https://acme.com/careers") === null, "careers index is not a posting");
-assert(parseCompanyUrl("https://acme.com/careers/apply") === null, "generic segment rejected");
-assert(
-  parseCompanyUrl("https://point.com/careers/job/software-engineer-8448882002")?.company === "Point",
-  "an intermediate path segment does not hide the posting slug"
-);
-assert(parseCompanyUrl("https://acme.com/careers/") === null, "trailing slash is still the index");
-assert(parseCompanyUrl("https://acme.com/company/careers/all-jobs") === null, "listing page rejected");
-assert(parseCompanyUrl("https://acme.com/careers/eng") === null, "too-short segment rejected");
-assert(parseCompanyUrl("https://acme.com/blog/we-are-hiring") === null, "announcement rejected");
-assert(parseCompanyUrl("https://www.linkedin.com/jobs/view/123") === null, "aggregator rejected");
-assert(
-  parseCompanyUrl("https://weworkremotely.com/remote-jobs/acme-engineer") === null,
-  "job board is not an employer"
-);
-assert(
-  parseCompanyUrl("https://jobs.ashbyhq.com/cohere/abc-def") === null,
-  "ATS hosts belong to the ATS pass, not the company pass"
-);
-assert(parseCompanyUrl("http://acme.com/careers/engineer-iii") === null, "non https rejected");
-assert(parseCompanyUrl("not a url") === null, "garbage rejected");
-assert(
-  parseAtsResult({ url: "https://cohere.com/careers/staff-engineer", title: "Staff Engineer" })?.source ===
-    "company",
-  "parseAtsResult falls through to the company parser"
-);
 
 // --- the same job on two hosts collapses to one row, ATS wins ---
 const dupes = dedupeAcrossSources([
@@ -134,6 +89,98 @@ assert(parseAtsResult(dated(429)) === null, "429-day-old posting dropped");
 assert(parseAtsResult(dated(61)) === null, "just past the cutoff is dropped");
 assert(parseAtsResult({ ...dated(5), publishedDate: "garbage" })?.postedAt === null, "unparseable date treated as unknown");
 
+// --- job feeds: one sample per source ---
+const daysAgo = (n) => new Date(Date.now() - n * 864e5).toISOString();
+const ghJob = {
+  id: 42,
+  title: "Staff Engineer",
+  // The feed links to the employer's own site, which has no slug to read.
+  absolute_url: "https://acme.com/jobs/search?gh_jid=42",
+  location: { name: "Remote, Netherlands" },
+  first_published: daysAgo(3),
+  content: "&lt;p&gt;Build &amp;amp; ship.&lt;/p&gt;&lt;p&gt;Go&lt;/p&gt;",
+};
+const ghBoard = { source: "greenhouse", companySlug: "acme" };
+const ghRows = (...jobs) => rowsFromFeed(ghBoard, { jobs });
+const [ghRow] = ghRows(ghJob);
+assert(ghRow?.url === "https://job-boards.greenhouse.io/acme/jobs/42", `greenhouse URL from slug and id, got ${ghRow?.url}`);
+assert(ghRow.snippet === "Build & ship. Go", `encoded HTML becomes text, got ${ghRow.snippet}`);
+assert(ghRow.location === "Remote, Netherlands" && ghRow.remote === true, "greenhouse location and remote");
+assert(ghRows({ ...ghJob, location: { name: "Berlin" } }).length === 0, "on-site posting dropped");
+assert(ghRows({ ...ghJob, title: "Account Executive" }).length === 0, "role outside the named categories dropped");
+assert(ghRows({ ...ghJob, first_published: daysAgo(61) }).length === 0, "stale feed posting dropped");
+const many = ghRows(...Array.from({ length: 30 }, (_, i) => ({ ...ghJob, id: i, first_published: daysAgo(30 - i) })));
+assert(many.length === 20 && many[0].url.endsWith("/29"), "newest 20 per company kept");
+
+const [leverRow] = rowsFromFeed({ source: "lever", companySlug: "acme" }, [
+  {
+    id: "1a2b",
+    text: "Product Designer",
+    workplaceType: "remote",
+    categories: { location: "London", commitment: "Full-time" },
+    createdAt: Date.now() - 864e5,
+    descriptionPlain: "Design\nthings",
+  },
+]);
+assert(leverRow?.url === "https://jobs.lever.co/acme/1a2b", "lever URL");
+assert(leverRow.employmentType === "Full time" && leverRow.postedAt instanceof Date, "lever type and date");
+
+const ashbyJob = {
+  id: "c3d4",
+  title: "Data Engineer",
+  workplaceType: "Remote",
+  isRemote: true,
+  isListed: true,
+  location: "Europe",
+  employmentType: "FullTime",
+  publishedAt: daysAgo(2),
+  compensation: { scrapeableCompensationSalarySummary: "€90K - €120K" },
+  descriptionPlain: "Pipelines",
+};
+const ashbyRows = (job) => rowsFromFeed({ source: "ashby", companySlug: "acme" }, { jobs: [job] });
+assert(ashbyRows(ashbyJob)[0]?.url === "https://jobs.ashbyhq.com/acme/c3d4", "ashby URL");
+assert(ashbyRows(ashbyJob)[0].salary === "€90K - €120K", "ashby salary");
+assert(ashbyRows({ ...ashbyJob, workplaceType: "Hybrid" }).length === 0, "hybrid flagged as remote is dropped");
+assert(ashbyRows({ ...ashbyJob, isListed: false }).length === 0, "unlisted posting dropped");
+assert(rowsFromFeed(ghBoard, {}).length === 0, "empty feed yields no rows");
+
+const listedCount = knownBoards().length;
+assert(listedCount > 0, "the content lists provide boards");
+assert(
+  knownBoards([{ source: "lever", companySlug: "zzz" }, { source: "lever", companySlug: "ZZZ" }, { source: "workday", companySlug: "zzz" }]).length === listedCount + 1,
+  "pool boards added once, and only for sources with a feed"
+);
+
+// --- each run takes a slice, and the slices cover every board exactly once ---
+const lots = Array.from({ length: 959 }, (_, i) => ({ source: "ashby", companySlug: `co${i}` }));
+const half = 12 * 3600e3;
+const runs = Array.from({ length: 8 }, (_, i) => boardsForRun(lots, i * half));
+assert(runs.every((run) => run.length <= 120), "a run stays under the board cap");
+assert(new Set(runs.flat().map((b) => b.companySlug)).size === 959, "eight runs reach every board");
+assert(runs.flat().length === 959, "no board is read twice in a cycle");
+assert(boardsForRun(lots.slice(0, 5), 3 * half).length === 5, "a short list is read in full every run");
+
+// --- oversized feeds are abandoned, not parsed ---
+assert((await readJsonCapped(new Response('{"jobs":["é"]}')))?.jobs[0] === "é", "small feed parsed");
+assert((await readJsonCapped(new Response('{"jobs":[1,2,3]}'), 5)) === null, "feed over the cap is dropped");
+
+// --- known rows are refreshed but cost no logo fetch (and no model call) ---
+const realFetch = globalThis.fetch;
+delete process.env.GROQ_API_KEY;
+let pageFetches = 0;
+globalThis.fetch = async (url) => {
+  if (String(url).includes("/boards/zz-test/jobs")) return new Response(JSON.stringify({ jobs: [ghJob] }));
+  if (!/boards-api\.greenhouse|api\.lever|api\.ashbyhq/.test(url)) pageFetches++;
+  return new Response("", { status: 404 });
+};
+const zz = [{ source: "greenhouse", companySlug: "zz-test" }];
+const fresh = await crawlJobs({ boards: zz });
+assert(fresh.jobs.length === 1 && pageFetches > 0, "a new row gets a logo lookup");
+pageFetches = 0;
+const again = await crawlJobs({ boards: zz, findKnown: async (urls) => urls });
+assert(again.jobs.length === 1 && again.known === 1 && pageFetches === 0, "a known row is kept without one");
+globalThis.fetch = realFetch;
+
 // --- logo allowlist ---
 assert(
   logoFromImage("https://lever-client-logos.s3.us-west-2.amazonaws.com/abc.png") !== null,
@@ -169,13 +216,6 @@ assert(logoFromImage(null) === null, "null rejected");
 assert(
   publicJob({ _id: "x", title: "Engineer", company: "Acme", companySlug: "acme", url: "u", logo: "https://x/y.png" }, false).logo === null,
   "free tier gets no logo"
-);
-assert(
-  logoFromResult({
-    image: "https://app.ashbyhq.com/api/images/org-theme-social/a/b/c.png",
-    extras: { imageLinks: ["https://app.ashbyhq.com/api/images/org-theme-logo/a/b/c.png"] },
-  }) === "https://app.ashbyhq.com/api/images/org-theme-logo/a/b/c.png",
-  "imageLinks recover the square mark when og:image is a banner"
 );
 assert(
   logoFromImages([

@@ -11,7 +11,7 @@ export const meta = {
   excerpt:
     "Read the posting, list its top five asks, and change only the top third of your resume to lead with them. Seven steps, a checklist, and one CV tailored for two jobs.",
   date: "2026-10-07",
-  updated: "2026-11-18",
+  updated: "2026-12-23",
   readingTime: 11,
   category: "Tailoring",
   tags: ["tailoring", "job description", "resume", "how to"],
@@ -70,6 +70,9 @@ export const faqs = [
 export const blocks = [
   {
     p: "**To tailor your resume to a job description, read the posting, list the five things it asks for most, and change the top third of your resume to lead with them.** Rewrite the summary, move the matching skills and bullets up, and use the posting's words for work you have actually done. Your employers, titles, dates and facts stay the same.",
+  },
+  {
+    p: "Tailoring a CV for a specific job works the same way: change the summary, the skills order and the top bullets to match what the posting asks for. Should you change it for each job? Yes, for each type of job. Two similar postings can share one version.",
   },
   {
     p: "Here is the full method in seven steps, then a checklist, an example, and the shortcuts that keep it to minutes per job.",

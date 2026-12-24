@@ -83,7 +83,7 @@ export default async function Home({ params }) {
         <FounderFaqSection />
         <CTABand lifetimePrice={pricing.lifetime.price} />
       </main>
-      <Footer />
+      <Footer directoryBadges />
       <JsonLd
         data={{
           ...webPageSchema({

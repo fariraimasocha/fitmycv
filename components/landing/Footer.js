@@ -122,7 +122,23 @@ function FooterColumn({ heading, links }) {
   );
 }
 
-export default function Footer() {
+// [name, href, badge image, width, height]. These directories only list FitMyCV
+// while a visible, followed link to them is on the homepage. LaunchStall checks daily.
+const DIRECTORY_BADGES = [
+  ["SaaSLineup", "https://saaslineup.com/product/fitmycv?ref=badge", "https://saaslineup.com/badge/fitmycv.svg", 182, 46],
+  ["TheDevToolsDir", "https://thedevtoolsdir.com/product/fitmycv?ref=badge", "https://thedevtoolsdir.com/badge/fitmycv.svg", 182, 46],
+  ["DailyPings", "https://dailypings.com/p/fitmycv", "https://dailypings.com/badge.svg", 179, 32],
+  ["Turbo0", "https://turbo0.com/item/fitmycv", "https://img.turbo0.com/badge-listed-dark.svg", 162, 54],
+  ["So Product", "https://soproduct.com", "https://soproduct.com/badages-awards.svg", 184, 54],
+  ["NewTool", "https://newtool.site/item/fitmycv?utm_source=fitmycv.link", "https://newtool.site/badges/newtool-light.svg", 210, 54],
+  ["ShipOrSleep", "https://shiporsleep.com/", "https://shiporsleep.com/badges/listed-on-shiporsleep.svg", 190, 56],
+  ["LaunchStall", "https://launchstall.com", "https://launchstall.com/badge.svg", 220, 54],
+  ["ToolDirs", "https://tooldirs.com", "https://tooldirs.com/badge/badge_dark.svg", 171, 54],
+  ["MakeItLast", "https://www.makeitla.st/", "https://www.makeitla.st/badge/makeitlast-badge-dark.svg?v=3", 252, 76],
+  ["SaaS Cubes", "https://saascubes.com", "https://saascubes.com/images/badges/badge-dark.png", 175, 54],
+];
+
+export default function Footer({ directoryBadges = false }) {
   const t = useTranslations("landing.footer");
   const r = useTranslations("landing.redesign");
 
@@ -297,6 +313,19 @@ export default function Footer() {
         </div>
 
         <details className="public-footer-more"><summary>{r("resources")}</summary><div className="grid gap-8 pt-6 sm:grid-cols-3">{columns.filter((column) => ["compare", "atsGuides", "otherApps"].includes(column.key)).map((column) => <FooterColumn key={column.key} heading={t(`headings.${column.key}`)} links={column.links} />)}</div></details>
+
+        {directoryBadges && (
+          <ul className="flex flex-wrap items-center gap-3">
+            {DIRECTORY_BADGES.map(([name, href, src, width, height]) => (
+              <li key={name}>
+                <a href={href} target="_blank" rel="noopener" className="block">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- external badge image */}
+                  <img src={src} alt={`${name} badge`} width={width} height={height} loading="lazy" className="h-9 w-auto" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Bottom row */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center w-full border-t border-[var(--landing-line)] gap-4 pt-6">

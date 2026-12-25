@@ -340,7 +340,7 @@ export const kickresumeAlternative = {
   slug: "kickresume-alternative",
   seoTitle: "Kickresume Alternatives: 5 Picks by What You Need",
   description:
-    "Already have a CV? Paste a job link and FitMyCV rewrites it for that role. No watermark on any export, 24 single column themes, and a free ATS check.",
+    "Already have a CV? Paste a job link and FitMyCV rewrites it for that role. No watermark on any export, 22 single column themes, and a free ATS check.",
   keywords: [
     "kickresume alternative",
     "kickresume alternatives",
@@ -354,7 +354,7 @@ export const kickresumeAlternative = {
   breadcrumbName: "Kickresume alternative",
   h1: "A Kickresume alternative for a CV you already have",
   lede:
-    "Kickresume builds a CV from scratch in a template editor. If you already have one and the problem is that it is generic, you do not need another builder. You need it rewritten for the specific role, which is what FitMyCV does.",
+    "The best Kickresume alternative depends on what you need. Pick FitMyCV to rewrite a CV you already have for each job, Rezi to build a first CV, Enhancv for design, VisualCV for a shareable link, or Teal to track applications.",
   ctas: [
     { label: "Tailor my CV", href: "/tailor-cv-from-job-link" },
     { label: "Browse CV templates", href: "/cv-templates", variant: "secondary" },
@@ -370,7 +370,7 @@ export const kickresumeAlternative = {
     },
     {
       q: "How many templates does FitMyCV have?",
-      a: "24 themes. That is fewer than Kickresume offers, and deliberately so: they are all single column and parser safe, because a template that scrambles in an ATS is not a design choice, it is a bug.",
+      a: "24 themes, which is fewer than Kickresume offers. 22 are single column, the safer choice for an ATS. Sidebar and Studio use two columns, so keep those for applications a person reads first.",
     },
     {
       q: "Can I import my existing CV?",
@@ -426,7 +426,7 @@ export const kickresumeAlternative = {
       p: "Two column layouts with a sidebar look good and parse badly. When an applicant tracking system converts your PDF to text, a sidebar can interleave with the main column and turn your work history into nonsense. The recruiter never sees the design; they see the parse.",
     },
     {
-      p: "Every FitMyCV theme is single column for that reason. If you want to see what a parser does to your current CV, the [ATS resume guide](/blog/ats-resume-guide) walks through it.",
+      p: "22 of our 24 themes are single column for that reason. If you want to see what a parser does to your current CV, the [ATS resume guide](/blog/ats-resume-guide) walks through it.",
     },
 
     { h2: "If you need both" },
@@ -441,7 +441,7 @@ export const kickresumeAlternative = {
     {
       label: "CV templates",
       href: "/cv-templates",
-      body: "24 layouts, twenty-two single column, all built to survive a parser.",
+      body: "24 layouts, 22 of them single column for applications that go through an ATS.",
     },
     {
       label: "Tailor a CV from a job link",
@@ -664,7 +664,7 @@ export const enhancvAlternative = {
     },
     {
       q: "Are your templates as good looking as Enhancv's?",
-      a: "No. Enhancv's design tooling is ahead of ours and it is not close. Ours are single column and plain on purpose, because that is what survives a parser. If the CV is going to a design studio, the visual difference may be worth more than the parse safety.",
+      a: "No. Enhancv's design tooling is ahead of ours and it is not close. Most of ours are single column and plain on purpose, because that is what survives a parser. If the CV is going to a design studio, the visual difference may be worth more than the parse safety.",
     },
     {
       q: "Can I use both?",
@@ -703,7 +703,7 @@ export const enhancvAlternative = {
       table: {
         head: ["", "Enhancv", "FitMyCV"],
         rows: [
-          ["Visual design range", "Wide, its main strength", "Narrow, single column only"],
+          ["Visual design range", "Wide, its main strength", "Narrow, 22 of 24 themes are single column"],
           ["Builds a CV from scratch", "Yes, full editor", "No, you bring one"],
           ["Reads a job URL", "No, paste the description", "Yes"],
           ["Rewrites to match a posting", "AI suggestions", "The whole product"],
@@ -719,7 +719,7 @@ export const enhancvAlternative = {
 
     { h2: "Why our layouts are deliberately boring" },
     {
-      p: "Every FitMyCV theme is single column. That is a constraint, not an oversight. One column means the parser reads your history in the order you wrote it, which is the only formatting decision that reliably changes whether a human sees your CV at all.",
+      p: "22 of our 24 themes are single column, and that is on purpose. One column means the parser reads your history in the order you wrote it, which is the only formatting decision that reliably changes whether a human sees your CV at all.",
     },
     {
       p: "If you want to watch this happen to your current CV, the [ATS resume guide](/blog/ats-resume-guide) walks through what a parser does to a sidebar.",
@@ -757,7 +757,7 @@ export const enhancvAlternative = {
     {
       label: "CV templates",
       href: "/cv-templates",
-      body: "Plain single column layouts built to survive a parser.",
+      body: "24 plain layouts, 22 of them single column.",
     },
     {
       label: "The complete ATS resume guide",

@@ -12,6 +12,7 @@ globalThis.localStorage = {
 
 const {
   handoffMode,
+  peekCvHandoff,
   saveAtsHandoff,
   saveCvHandoff,
   saveJobUrlHandoff,
@@ -45,6 +46,7 @@ assert.equal(handoffMode(null), null);
 
 // A magic link opens a new tab, so the handoff lives in localStorage with an hour cap.
 saveCvHandoff("Jane Doe, product designer", "ats_checker");
+assert.equal(peekCvHandoff()?.cvText, "Jane Doe, product designer", "peek does not clear");
 assert.equal(takeCvHandoff()?.cvText, "Jane Doe, product designer");
 assert.equal(takeCvHandoff(), null, "CV read once, then cleared");
 

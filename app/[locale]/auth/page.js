@@ -24,6 +24,7 @@ import {
   copyText,
 } from "@/lib/webview";
 import { trackEvent } from "@/lib/analytics";
+import { peekAtsHandoff, peekCvHandoff } from "@/lib/ats-handoff";
 import { useClientPricing } from "@/components/pricing/PricingCards";
 import { platformOf, useUserAgent } from "@/hooks/use-user-agent";
 
@@ -53,6 +54,9 @@ function jobHostSnapshot() {
   }
 }
 
+// The ATS checker leaves both a job and a CV waiting for the tailor page.
+const workSavedSnapshot = () => Boolean(peekAtsHandoff() && peekCvHandoff());
+
 const noSubscribe = () => () => {};
 
 export default function AuthPage() {
@@ -74,10 +78,12 @@ export default function AuthPage() {
   const [googlePending, setGooglePending] = useState(false);
   const pendingPlan = usePendingPlan();
   const jobHost = useSyncExternalStore(noSubscribe, jobHostSnapshot, () => null);
+  const workSaved = useSyncExternalStore(noSubscribe, workSavedSnapshot, () => false);
   const pricing = useClientPricing();
-  // Buyers came for checkout, so the one-click option leads. Google is
-  // disabled in a webview, where email stays first.
-  const googleFirst = Boolean(pendingPlan) && !inWebView;
+  // Buyers and people with saved work came to finish something, so the
+  // one-click option leads. Google is disabled in a webview, where email
+  // stays first.
+  const googleFirst = Boolean(pendingPlan || workSaved) && !inWebView;
 
   useEffect(() => {
     if (pendingPlan) trackEvent("auth_checkout_intent_shown", { plan: pendingPlan });
@@ -254,18 +260,22 @@ export default function AuthPage() {
               ? t("checkoutIntent.titleMonth")
               : pendingPlan
                 ? t("checkoutIntent.titleLifetime")
-                : jobHost
-                  ? t("jobIntent.title")
-                  : t("title")}
+                : workSaved
+                  ? t("workIntent.title")
+                  : jobHost
+                    ? t("jobIntent.title")
+                    : t("title")}
           </h1>
           <p className="mt-1 text-sm text-[var(--landing-ink-soft)]">
             {pendingPlan === "month"
               ? t("checkoutIntent.subtitleMonth", { price: pricing.month.price })
               : pendingPlan
                 ? t("checkoutIntent.subtitleLifetime", { price: pricing.lifetime.price })
-                : jobHost
-                  ? t("jobIntent.subtitle", { host: jobHost })
-                  : t("subtitle")}
+                : workSaved
+                  ? t("workIntent.subtitle")
+                  : jobHost
+                    ? t("jobIntent.subtitle", { host: jobHost })
+                    : t("subtitle")}
           </p>
         </div>
 

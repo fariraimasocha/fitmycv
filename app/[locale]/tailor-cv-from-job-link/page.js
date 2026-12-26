@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { JobLinkForm } from "@/components/landing/Hero";
 import ProductActionLink from "@/components/landing/ProductActionLink";
 import { ProductImage } from "@/components/landing/ProductPreview";
 import { ProductStories } from "@/components/landing/PublicProductSections";
@@ -84,7 +85,10 @@ export default async function TailorCvFromJobLinkPage({ params }) {
               <h1 className="public-product-title">{t("titleStart")} <em>{t("titleHighlight")}</em></h1>
               <p className="public-copy">{t("intro")}</p>
               <ul className="public-benefits">{["link", "ats", "speed"].map((key) => <li key={key}>{t(`benefits.${key}.title`)}</li>)}</ul>
-              <ProductActionLink product="tailor">{t("ctaPrimary")}</ProductActionLink>
+              <div id="start-tailoring" className="public-hero-form">
+                <JobLinkForm id="tailor-job-link" className="mt-8" source="tailor_page" pill />
+              </div>
+              <ProductActionLink product="tailor" className="public-text-link">{t("ctaNoLink")}</ProductActionLink>
             </div>
             <ProductImage priority />
           </div>

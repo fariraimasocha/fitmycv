@@ -10,7 +10,15 @@ globalThis.localStorage = {
   removeItem: (k) => store.delete(k),
 };
 
-const { saveAtsHandoff, takeAtsHandoff, saveCvHandoff, takeCvHandoff } = await import("../lib/ats-handoff.js");
+const {
+  handoffMode,
+  peekCvHandoff,
+  saveAtsHandoff,
+  saveCvHandoff,
+  saveJobUrlHandoff,
+  takeAtsHandoff,
+  takeCvHandoff,
+} = await import("../lib/ats-handoff.js");
 
 saveAtsHandoff({ jobUrl: "https://boards.greenhouse.io/acme/jobs/1", source: "hero" });
 assert.equal(takeAtsHandoff()?.jobUrl, "https://boards.greenhouse.io/acme/jobs/1");
@@ -22,8 +30,23 @@ assert.equal(takeAtsHandoff()?.jobText, "Senior designer, Figma, design systems"
 saveAtsHandoff({ jobText: "   ", source: "match" });
 assert.equal(takeAtsHandoff(), null, "blank text is not a handoff");
 
+// A link we could not read comes with the pasted text. The text must win, and
+// the onboarding redirect must not replace it with the bare link.
+const link = "https://www.indeed.com/viewjob?jk=1";
+saveAtsHandoff({ jobText: "Senior designer, Figma", jobUrl: link, source: "hero" });
+saveJobUrlHandoff(link, "hero");
+const both = takeAtsHandoff();
+assert.equal(handoffMode(both), "text", "pasted text beats the link");
+assert.equal(both.jobUrl, link, "the link is kept beside the text");
+
+saveAtsHandoff({ jobText: "Senior designer, Figma", jobUrl: link, source: "hero" });
+saveJobUrlHandoff("https://example.com/other-job", "hero");
+assert.equal(handoffMode(takeAtsHandoff()), "link", "a different link replaces the old job");
+assert.equal(handoffMode(null), null);
+
 // A magic link opens a new tab, so the handoff lives in localStorage with an hour cap.
 saveCvHandoff("Jane Doe, product designer", "ats_checker");
+assert.equal(peekCvHandoff()?.cvText, "Jane Doe, product designer", "peek does not clear");
 assert.equal(takeCvHandoff()?.cvText, "Jane Doe, product designer");
 assert.equal(takeCvHandoff(), null, "CV read once, then cleared");
 

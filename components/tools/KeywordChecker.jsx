@@ -24,12 +24,7 @@ import ToolShell, {
   ToolStepBack,
 } from "@/components/tools/ToolShell";
 import {
-  CV_JOB_STEPS,
-  JOB_ONLY_STEPS,
-} from "@/components/tools/ToolStepper";
-import {
   CopyButton,
-  TOOL_PRIVACY,
   ToolMatchBar,
   ToolProgress,
   ToolScoreRing,
@@ -100,7 +95,7 @@ export default function KeywordChecker({ mode = "match" }) {
   const [cvBusy, setCvBusy] = useState(false);
   const tool = `ats_checker_${mode}`;
   const { running, ran, start, reset } = useToolRun(tool);
-  const steps = needsCv ? CV_JOB_STEPS : JOB_ONLY_STEPS;
+  const steps = [...(needsCv ? [t("stepCv")] : []), t("stepJob"), t("stepResults")];
   const resultsStep = needsCv ? 3 : 2;
   // Shown under the button, not as a toast. Toasts in the corner were missed
   // and the button looked like it did nothing.
@@ -344,10 +339,10 @@ export default function KeywordChecker({ mode = "match" }) {
             }}
           />
           {!cvTooShort && !cvBusy ? (
-            <ToolStepActions hint={TOOL_PRIVACY}>
+            <ToolStepActions hint={t("privacy")}>
               <ToolSubmitButton
                 type="button"
-                label="Continue"
+                label={t("continue")}
                 busyLabel={t("readingCv")}
                 running={false}
                 disabled={false}
@@ -443,7 +438,7 @@ export default function KeywordChecker({ mode = "match" }) {
                 disabled={cvBusy}
               />
               {needsCv ? (
-                <ToolStepBack label="Back to resume" onClick={() => goStep(1)} />
+                <ToolStepBack label={t("backToCv")} onClick={() => goStep(1)} />
               ) : null}
             </div>
             {formError ? null : (

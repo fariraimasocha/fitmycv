@@ -2,7 +2,7 @@ import { defineRouting } from "next-intl/routing";
 
 // English keeps its current URLs. The other languages get /fr, /es, /de so
 // Google can index each one. The dashboard has no prefix and follows the
-// NEXT_LOCALE cookie instead.
+// NEXT_LOCALE cookie instead, then the browser's language.
 export const routing = defineRouting({
   locales: ["en", "fr", "es", "de", "pt", "zh", "ar"],
   defaultLocale: "en",

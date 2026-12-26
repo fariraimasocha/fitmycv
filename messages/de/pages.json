@@ -153,7 +153,7 @@
     "titleStart": "Passe deinen Lebenslauf an eine Stellenanzeige an,",
     "titleHighlight": "direkt ab dem Link.",
     "intro": "Passe deinen Lebenslauf mit KI an eine Stellenanzeige an: Füge einen Joblink von LinkedIn, Indeed oder einer beliebigen Jobbörse ein, oder den Text der Anzeige, und FitMyCV schreibt deinen Lebenslauf und dein Anschreiben passend zur Stelle um, Keyword für Keyword.",
-    "ctaPrimary": "Meinen Lebenslauf anpassen",
+    "ctaNoLink": "Noch kein Link? Starte mit deinem Lebenslauf",
     "ctaSecondary": "Erst meinen Lebenslauf bewerten",
     "worksWith": "Funktioniert mit",
     "companySites": "Firmenwebsites",

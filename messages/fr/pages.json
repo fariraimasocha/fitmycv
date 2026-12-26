@@ -153,7 +153,7 @@
     "titleStart": "Adaptez votre CV à une offre d'emploi,",
     "titleHighlight": "à partir du lien.",
     "intro": "Adaptez votre CV à une offre d'emploi avec l'IA : collez un lien LinkedIn, Indeed ou de n'importe quel site d'emploi, ou collez le texte de l'offre, et FitMyCV réécrit votre CV et votre lettre de motivation pour correspondre au poste, mot-clé par mot-clé.",
-    "ctaPrimary": "Adapter mon CV",
+    "ctaNoLink": "Pas encore de lien ? Commencez par votre CV",
     "ctaSecondary": "Évaluer d'abord mon CV",
     "worksWith": "Compatible avec",
     "companySites": "Sites d'entreprise",

@@ -153,7 +153,7 @@
     "titleStart": "根据职位描述定制你的简历，",
     "titleHighlight": "从一个链接开始。",
     "intro": "用 AI 根据职位描述定制你的简历：粘贴来自 LinkedIn、Indeed 或任意招聘网站的职位链接，或粘贴职位文本，FitMyCV 会逐个关键词改写你的简历和求职信，使其与职位相匹配。",
-    "ctaPrimary": "定制我的简历",
+    "ctaNoLink": "还没有链接？先上传简历",
     "ctaSecondary": "先给我的简历评分",
     "worksWith": "支持",
     "companySites": "公司官网",

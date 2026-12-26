@@ -79,7 +79,7 @@ import {
   rememberJobUrl,
   subscribeRecentJobUrls,
 } from "@/lib/recent-job-urls";
-import { takeAtsHandoff, takeTemplateHandoff } from "@/lib/ats-handoff";
+import { handoffMode, takeAtsHandoff, takeTemplateHandoff } from "@/lib/ats-handoff";
 import { textAfterLink } from "@/lib/ats-detect";
 import Loader from "@/components/Loader";
 import NextMatchCard, {
@@ -210,6 +210,15 @@ function Tailor() {
   // Some boards block scraping, so a pasted description is the fallback.
   const [jobInputMode, setJobInputMode] = useState("link");
   const [jobText, setJobText] = useState("");
+  // Text that arrived with its link. The link counts only while the text is
+  // unchanged, so a different posting never gets the wrong address.
+  const [handoffJob, setHandoffJob] = useState(null);
+  const jobLink =
+    jobInputMode === "link"
+      ? url.trim()
+      : handoffJob?.jobText === jobText
+        ? handoffJob.jobUrl
+        : "";
   const [jobData, setJobData] = useState(null);
   // The job form folds into a summary bar once a job is in. `editingJob`
   // reopens it to swap the posting without leaving the page.
@@ -263,7 +272,8 @@ function Tailor() {
   useEffect(() => {
     const handoff = takeAtsHandoff();
     /* eslint-disable react-hooks/set-state-in-effect -- one-time read of the sessionStorage handoff on mount; the effect is what keeps SSR/hydration in sync */
-    if (handoff?.jobUrl) {
+    const mode = handoffMode(handoff);
+    if (mode === "link") {
       setJobInputMode("link");
       setUrl(handoff.jobUrl);
       trackEvent("hero_link_consumed", { source: handoff.source ?? null });
@@ -275,9 +285,13 @@ function Tailor() {
       trackEvent("hero_link_consumed", { source: "url_param" });
       return;
     }
-    if (!handoff?.jobText) return;
+    if (mode !== "text") return;
     setJobInputMode("text");
     setJobText(handoff.jobText);
+    if (handoff.jobUrl) {
+      setUrl(handoff.jobUrl);
+      setHandoffJob({ jobText: handoff.jobText, jobUrl: handoff.jobUrl });
+    }
     setEditingJob(true);
     /* eslint-enable react-hooks/set-state-in-effect */
     trackEvent("ats_handoff_consumed", {
@@ -494,7 +508,7 @@ function Tailor() {
           body: JSON.stringify({
             companyName: result.data.company,
             jobTitle: result.data.title || "",
-            jobUrl: jobInputMode === "link" ? url.trim() : "",
+            jobUrl: jobLink,
           }),
         })
           .then((res) => res.json())
@@ -505,8 +519,8 @@ function Tailor() {
           .finally(() => setCompanyBriefLoading(false));
       }
 
-      if (jobInputMode === "link") {
-        rememberJobUrl(url.trim(), result.data?.title || "");
+      if (jobLink) {
+        rememberJobUrl(jobLink, result.data?.title || "");
       }
       // One click: tailoring starts as soon as the job is read. Requirements and
       // the match score fill in while the CV is being written.
@@ -582,7 +596,7 @@ function Tailor() {
         body: JSON.stringify({
           referenceCV,
           jobData: job,
-          jobUrl: jobInputMode === "link" ? url : "",
+          jobUrl: jobLink,
           // ponytail: matchScore can still be loading if tailor finishes first;
           // then only the application's grade is missing.
           matchScore: matchScore?.globalScore,
@@ -607,7 +621,7 @@ function Tailor() {
       setTailorResult(result.data);
       // The tailor route saves the CV (and its application) itself.
       setSavedId(result.data.savedId);
-      setTailoredUrl(jobInputMode === "link" ? url.trim() : "");
+      setTailoredUrl(jobLink);
       setAtsScore(result.data.atsScore);
       queryClient.invalidateQueries({ queryKey: ["tailored-cvs"] });
       setLiveValues(null);
@@ -1140,7 +1154,7 @@ function Tailor() {
               </p>
               <p className="truncate text-xs leading-5 text-muted-foreground">
                 {jobData.company ||
-                  (jobInputMode === "link" ? url.trim() : t("bar.pasted"))}
+                  (jobLink || t("bar.pasted"))}
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
@@ -1234,7 +1248,7 @@ function Tailor() {
               <Rise className="min-w-0 lg:col-span-7">
                 <JobRequirementsCard
                   data={jobData}
-                  jobUrl={jobInputMode === "link" ? url : ""}
+                  jobUrl={jobLink}
                   referenceCV={cachedReferenceCV}
                   matchGrade={matchScore?.globalGrade}
                   matchLoading={matchScoreLoading}

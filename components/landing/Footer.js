@@ -136,6 +136,31 @@ const DIRECTORY_BADGES = [
   ["ToolDirs", "https://tooldirs.com", "https://tooldirs.com/badge/badge_dark.svg", 171, 54],
   ["MakeItLast", "https://www.makeitla.st/", "https://www.makeitla.st/badge/makeitlast-badge-dark.svg?v=3", 252, 76],
   ["SaaS Cubes", "https://saascubes.com", "https://saascubes.com/images/badges/badge-dark.png", 175, 54],
+  ["Webspot", "https://webspot.app", "https://webspot.app/featured-light.svg", 152, 44],
+  ["StartupToStartup", "https://startuptostartup.com", "https://startuptostartup.com/badages-awards.svg", 250, 54],
+  ["Find Indie Apps", "https://findindieapps.com", "https://findindieapps.com/api/badge/fitmycv?theme=dark", 180, 52],
+  ["LookingForTools", "https://lookingfortools.com/projects/fitmycv-6069?utm_source=badge", "https://lookingfortools.com/lookingfortools/images/badges/featured-on-light.svg", 150, 44],
+  ["Ailaunch", "https://ailaun.ch/projects/fitmycv-8020?utm_source=badge", "https://ailaun.ch/ailaunch/images/badges/featured-on-light.svg", 150, 44],
+  ["ShipLaunch", "https://shiplaun.ch/projects/fitmycv-3083?utm_source=badge", "https://shiplaun.ch/shiplaunch/images/badges/featured-on-light.svg", 150, 44],
+  ["SmolFind", "https://smolfind.com/projects/fitmycv-3991?utm_source=badge", "https://smolfind.com/smolfind/images/badges/featured-on-light.svg", 150, 44],
+  ["Golanz", "https://golanz.com/projects/fitmycv?utm_source=badge", "https://golanz.com/golanz/images/badges/featured-on-light.svg", 150, 44],
+  ["MicroHunts", "https://microhunts.com/projects/fitmycv?utm_source=badge", "https://microhunts.com/microhunts/images/badges/featured-on-light.svg", 150, 44],
+  ["LetsLaunch", "https://letslaunch.today/product/fitmycv", "https://letslaunch.today/badge/fitmycv.svg", 250, 54],
+  ["Ftify", "https://ftify.com/?ref=badge", "https://ftify.com/badge", 200, 60],
+  ["App Stack Builder", "https://appstackbuilder.com", "https://appstackbuilder.com/badge-light.svg", 200, 54],
+  ["SwipeToLaunch", "https://swipetolaunch.com/p/fitmycv?ref=badge", "https://swipetolaunch.com/api/badge/fitmycv", 220, 48],
+  ["MozoList", "https://mozolist.com/launch/fitmycv", "https://mozolist.com/badge?theme=light", 153, 54],
+  ["ToolCurio", "https://toolcurio.com", "https://toolcurio.com/badge-light.png", 400, 108],
+  ["ToolIndex", "https://toolindex.net/?ref=badge", "https://toolindex.net/badges/listed-on-toolindex.svg", 200, 54, "nofollow noopener"],
+  ["DebutPin", "https://debutpin.com", "https://debutpin.com/brand/badge.svg", 272, 56],
+  ["LaunchIt", "https://launchit.fast", "https://launchit.fast/img/launching.svg", 200, 54],
+  ["IndieLineup", "https://indielineup.com/product/fitmycv?ref=badge", "https://indielineup.com/badge/fitmycv.svg", 182, 46],
+  ["TheMicroSaaSDir", "https://themicrosaasdir.com/product/fitmycv?ref=badge", "https://themicrosaasdir.com/badge/fitmycv.svg", 182, 46],
+  ["DropYourURL", "https://dropyoururl.app/p/fitmycv?ref=LyC1NbWwLzNQ_HMu", "https://dropyoururl.app/badge/LyC1NbWwLzNQ_HMu.svg", 168, 48],
+  ["WebProjectList", "https://www.webprojectlist.com/", "https://www.webprojectlist.com/static/backlink/webprojectlist_logo.f1f989d69d3a.webp", 40, 40],
+  ["AlphaShot", "https://alphashot.com/products/fitmycv?utm_source=alphashot&utm_medium=badge&utm_campaign=embed", "https://alphashot.com/badge/fitmycv.svg", 150, 54],
+  ["TechLogHub", "https://techloghub.com/products/fitmycv?utm_source=techloghub_badge&utm_medium=referral&utm_campaign=badge", "https://techloghub.com/badge-dark.svg", 250, 54],
+  ["MicroSaaS Directory", "https://microsaasdirectory.com", "https://microsaasdirectory.com/badge-dark.svg", 185, 44],
 ];
 
 export default function Footer({ directoryBadges = false }) {
@@ -316,14 +341,20 @@ export default function Footer({ directoryBadges = false }) {
 
         {directoryBadges && (
           <ul className="flex flex-wrap items-center gap-3">
-            {DIRECTORY_BADGES.map(([name, href, src, width, height]) => (
+            {DIRECTORY_BADGES.map(([name, href, src, width, height, rel = "noopener"]) => (
               <li key={name}>
-                <a href={href} target="_blank" rel="noopener" className="block">
+                <a href={href} target="_blank" rel={rel} className="block">
                   {/* eslint-disable-next-line @next/next/no-img-element -- external badge image */}
                   <img src={src} alt={`${name} badge`} width={width} height={height} loading="lazy" className="h-9 w-auto" />
                 </a>
               </li>
             ))}
+            {/* HoTools checks for a text link, it has no badge image */}
+            <li>
+              <a href="https://hotools.com/" title="HoTools - Online Tools Directory" target="_blank" rel="noopener" className={LINK_CLASS}>
+                HoTools
+              </a>
+            </li>
           </ul>
         )}
 

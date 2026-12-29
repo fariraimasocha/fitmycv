@@ -23,7 +23,7 @@ export const linkedinUrlForResume = {
   breadcrumbName: "LinkedIn URL for resume",
   h1: "LinkedIn URL for your resume",
   lede:
-    "Paste the link from your LinkedIn profile. Get the short form to print on your CV and the full form to put behind it as a hyperlink, with the tracking text and country prefix stripped out.",
+    "To add your LinkedIn link to your resume, put linkedin.com/in/your-name in the contact line and set the full https link behind it. Paste your profile link below to get both forms, with the tracking text and country prefix removed.",
   ctas: [
     { label: "Clean my link", href: "#tool" },
     {

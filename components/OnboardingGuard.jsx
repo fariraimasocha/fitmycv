@@ -4,7 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import Loader from "@/components/Loader";
-import { saveAtsHandoff } from "@/lib/ats-handoff";
+import { saveJobUrlHandoff } from "@/lib/ats-handoff";
 
 const ONBOARDING_PATH = "/dashboard/onboarding";
 const JUST_COMPLETED_KEY = "onboardingJustCompleted";
@@ -61,7 +61,7 @@ export default function OnboardingGuard({ children }) {
       // lost here. Park it where the tailor page looks after onboarding.
       const jobUrl =
         pathname === "/dashboard/tailor" && new URLSearchParams(window.location.search).get("url");
-      if (jobUrl) saveAtsHandoff({ jobUrl, source: "hero" });
+      if (jobUrl) saveJobUrlHandoff(jobUrl, "hero");
       router.replace(ONBOARDING_PATH);
     }
   }, [needsOnboarding, pathname, router]);

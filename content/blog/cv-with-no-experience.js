@@ -9,7 +9,7 @@ export const meta = {
   excerpt:
     "A first CV is not an empty CV. Reorder the page around what you actually have, prove it with numbers, and it reads like someone worth meeting.",
   date: "2026-08-20",
-  updated: "2026-09-27",
+  updated: "2026-12-25",
   readingTime: 8,
   category: "CV Tips",
   series: "cv-foundations",
@@ -55,7 +55,10 @@ export const faqs = [
 
 export const blocks = [
   {
-    p: "A CV with no work experience is not an empty CV. It is a CV built around different evidence. Employers hiring for entry level and graduate roles do not expect a work history. They expect signs that you can do the job and will grow, and those signs come from your education, projects, volunteering, and skills. The task is to organise the page so that evidence leads.",
+    p: "**To write a CV for a job with no experience, lead with a short summary that names the role, then education, projects, skills and any volunteering.** Give each item an action and a result, and keep it to one page.",
+  },
+  {
+    p: "Employers hiring for entry level and graduate roles do not expect a work history. They look for signs that you can do the job and will grow.",
   },
   {
     p: "This guide covers which sections to use, how to order them, and how to write bullets that sound like results rather than descriptions, with a before and after.",

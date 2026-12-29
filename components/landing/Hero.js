@@ -17,10 +17,12 @@ import { trackEvent } from "@/lib/analytics";
 import { Format, Loupe, Riffle, Stack } from "@lucasmarkes/hairline/react";
 
 const MIN_JOB_TEXT_CHARS = 150;
+// Same cap as the tailor page's paste box.
+const MAX_JOB_TEXT_CHARS = 15000;
 
 // Scrapes the posting through the public job saver (Firecrawl, rate limited per IP,
-// no model call) and ranks its terms in the browser. Returns [] on any
-// failure so the caller can fall back to sign-in.
+// no model call) and ranks its terms in the browser. Returns no terms on
+// any failure so the caller can fall back to sign-in.
 async function fetchJobTerms(jobUrl, controller, source) {
   const timeout = setTimeout(() => {
     controller.abort(new DOMException("", "TimeoutError"));
@@ -34,10 +36,10 @@ async function fetchJobTerms(jobUrl, controller, source) {
     });
     if (!res.ok) {
       trackEvent("hero_preview_failed", { status: res.status, source });
-      return [];
+      return { terms: [], text: "" };
     }
-    const { text } = await res.json();
-    return extractTerms(text || "", 8).map((item) => item.term);
+    const { text = "" } = await res.json();
+    return { terms: extractTerms(text, 8).map((item) => item.term), text };
   } catch {
     if (!controller.signal.aborted || controller.signal.reason?.name === "TimeoutError") {
       trackEvent("hero_preview_failed", {
@@ -46,7 +48,7 @@ async function fetchJobTerms(jobUrl, controller, source) {
         reason: controller.signal.aborted ? "timeout" : "network",
       });
     }
-    return [];
+    return { terms: [], text: "" };
   } finally {
     clearTimeout(timeout);
   }
@@ -90,38 +92,41 @@ export function JobLinkForm({
   };
 
   const showPreview = (url, terms, authUrl) => {
-    trackEvent("hero_preview_shown", { host: url.hostname, terms: terms.length, source });
+    trackEvent("hero_preview_shown", { host: url?.hostname ?? null, terms: terms.length, source });
     setFail(null);
     setFailText("");
     setFailShort(false);
-    setPreview({ host: url.hostname.replace(/^www\./, ""), terms, authUrl });
+    setPreview({ host: url?.hostname.replace(/^www\./, "") ?? null, terms, authUrl });
   };
 
   const submit = async (event) => {
     event.preventDefault();
     if (loading) return;
     const url = toUrl(link);
-    if (!url) {
+    // A description pasted after the link, or with no link at all, goes in as
+    // text, so the tailor page does not have to read the link.
+    const jobText = (url ? textAfterLink(link) : link.trim()).slice(0, MAX_JOB_TEXT_CHARS);
+    const hasText = jobText.length >= MIN_JOB_TEXT_CHARS;
+    if (!url && !hasText) {
+      // Only the length: what they typed may be personal.
+      trackEvent("hero_link_invalid", { chars: jobText.length, source });
       setInvalid(true);
       return;
     }
     onBeforeSubmit?.();
-    // A description pasted after the link goes in as text, so the tailor
-    // page does not have to read the link.
-    const jobText = textAfterLink(link);
-    const hasText = jobText.length >= MIN_JOB_TEXT_CHARS;
-    saveAtsHandoff(
-      hasText ? { jobText, jobUrl: url.href, source } : { jobUrl: url.href, source },
-    );
+    const job = url ? { jobUrl: url.href, source } : { source };
+    saveAtsHandoff(hasText ? { ...job, jobText } : job);
     trackEvent("hero_link_submitted", {
       signed_in: Boolean(session?.user),
-      host: url.hostname,
+      host: url?.hostname ?? null,
       with_text: hasText,
       source,
     });
     // The link also rides in the URL. A magic link can open in a new tab,
     // where the localStorage copy may have expired.
-    const dest = `/dashboard/tailor?url=${encodeURIComponent(url.href)}`;
+    const dest = url
+      ? `/dashboard/tailor?url=${encodeURIComponent(url.href)}`
+      : "/dashboard/tailor";
     if (session?.user) {
       router.push(dest);
       return;
@@ -135,20 +140,30 @@ export function JobLinkForm({
     setPreview(null);
     const controller = new AbortController();
     activeRequest.current = controller;
-    const terms = hasText
-      ? extractTerms(jobText, 8).map((item) => item.term)
+    const { terms, text } = hasText
+      ? { terms: extractTerms(jobText, 8).map((item) => item.term), text: "" }
       : await fetchJobTerms(url.href, controller, source);
     // Editing the input starts a new attempt. Never show the old job's result.
     if (activeRequest.current !== controller) return;
     activeRequest.current = null;
     setLoading(false);
     if (!terms.length) {
+      // No link to blame or retry. The text is saved, so carry on to sign-in.
+      if (!url) {
+        goToAuth(authUrl);
+        return;
+      }
       setFail({
         host: url.hostname.replace(/^www\./, ""),
         href: url.href,
         authUrl,
       });
       return;
+    }
+    // Hand over the text just read. Reading the link a second time after
+    // sign-in is slow and sometimes fails.
+    if (text.trim().length >= MIN_JOB_TEXT_CHARS) {
+      saveAtsHandoff({ ...job, jobText: text.trim().slice(0, MAX_JOB_TEXT_CHARS) });
     }
     showPreview(url, terms, authUrl);
   };
@@ -246,7 +261,7 @@ export function JobLinkForm({
       {preview ? (
         <div role="status" className="mt-3 rounded-2xl border border-[var(--landing-line)] bg-[var(--landing-surface)] p-4 text-start">
           <p className="font-outfit text-base font-bold text-[var(--landing-ink)]">
-            {t("previewTitle", { host: preview.host })}
+            {preview.host ? t("previewTitle", { host: preview.host }) : t("previewTitleText")}
           </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {preview.terms.map((term) => (
@@ -258,7 +273,7 @@ export function JobLinkForm({
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-sm text-[var(--landing-ink-soft)]">{t("previewBody")}</p>
+          <p className="mt-3 text-sm text-[var(--landing-ink-soft)]">{t(preview.host ? "previewBody" : "previewBodyText")}</p>
           <button
             type="button"
             onClick={() => goToAuth(preview.authUrl)}

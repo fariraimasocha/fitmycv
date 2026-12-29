@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
@@ -13,6 +13,15 @@ export default getRequestConfig(async ({ requestLocale }) => {
   let locale = await requestLocale;
   if (!hasLocale(routing.locales, locale)) {
     locale = (await cookies()).get("NEXT_LOCALE")?.value;
+  }
+  // next-intl skips the cookie when the browser already asks for the page's
+  // language, so with no cookie the browser's list is the answer.
+  if (!hasLocale(routing.locales, locale)) {
+    const accepted = (await headers()).get("accept-language") ?? "";
+    locale = accepted
+      .split(",")
+      .map((tag) => tag.trim().split(/[-;]/)[0].toLowerCase())
+      .find((tag) => hasLocale(routing.locales, tag));
   }
   if (!hasLocale(routing.locales, locale)) locale = routing.defaultLocale;
 

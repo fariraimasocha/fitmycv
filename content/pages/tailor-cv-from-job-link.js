@@ -72,7 +72,7 @@ export const BLOCKS = [
 
   { h2: "AI resume tailoring: what is free and what is paid" },
   {
-    p: "Uploading your reference CV and scoring it against a posting is free. Generating the tailored CV and cover letter is the paid step, because that is the model pass. If you only want the diagnosis first, use the [free ATS resume checker](/ats-resume-checker), which needs no login and uploads nothing. When you are ready for the rewrite, paste the job link here.",
+    p: "Uploading your CV, scoring it and previewing the tailored version are free. You pay to open the full CV and cover letter and download the PDFs. If you only want the diagnosis first, use the [free ATS resume checker](/ats-resume-checker), which needs no login and uploads nothing. When you are ready for the rewrite, paste the job link here.",
   },
 
   { h2: "Why a link beats a copy-paste" },

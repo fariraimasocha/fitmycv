@@ -7,7 +7,7 @@ export const meta = {
   excerpt:
     "South African CVs have their own habits: driver's licence codes, languages, matric results and named referees. Here is what to keep, what to drop, and why your ID number stays off the page.",
   date: "2026-10-07",
-  updated: "2026-12-07",
+  updated: "2026-12-25",
   readingTime: 10,
   category: "CV Tips",
   series: "cv-foundations",
@@ -74,7 +74,10 @@ export const faqs = [
 
 export const blocks = [
   {
-    p: "A South African CV looks a lot like a British one, with a few local habits on top. Recruiters expect to see your driver's licence code, the languages you speak and named referees. They do not need your ID number, your photo or your marital status, even though many old templates still include them. This guide sets out the format that works in 2026, section by section.",
+    p: "**To write a CV in South Africa, keep it to two pages and use this order: contact details, a short profile, work experience with the latest job first, qualifications, skills, then two or three referees.** You do not need to put your ID number on it. Employers ask for that later.",
+  },
+  {
+    p: "A South African CV looks a lot like a British one, with a few local habits on top. Recruiters expect to see your driver's licence code, the languages you speak and named referees. They do not need your photo or your marital status, even though many old templates still include them. This guide sets out the format that works in 2026, section by section.",
   },
   {
     p: "In South Africa the document is called a CV. In the US the same thing is called a resume, and our guide to the [difference between a CV and a resume](/blog/cv-vs-resume-difference) covers where the two split. Everything below uses the South African meaning.",

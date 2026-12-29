@@ -161,6 +161,7 @@ const DIRECTORY_BADGES = [
   ["AlphaShot", "https://alphashot.com/products/fitmycv?utm_source=alphashot&utm_medium=badge&utm_campaign=embed", "https://alphashot.com/badge/fitmycv.svg", 150, 54],
   ["TechLogHub", "https://techloghub.com/products/fitmycv?utm_source=techloghub_badge&utm_medium=referral&utm_campaign=badge", "https://techloghub.com/badge-dark.svg", 250, 54],
   ["MicroSaaS Directory", "https://microsaasdirectory.com", "https://microsaasdirectory.com/badge-dark.svg", 185, 44],
+  ["RankCert", "https://rankcert.com/product/fitmycv", "https://rankcert.com/badge/fitmycv?style=card&theme=light", 240, 64, "nofollow noopener"],
 ];
 
 export default function Footer({ directoryBadges = false }) {

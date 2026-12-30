@@ -52,7 +52,7 @@ const Navbar1 = () => {
           {navLinks.map((item) => (
             <Link key={item.key} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="public-nav-link">{r(item.key)}</Link>
           ))}
-          <Link href="/remote-job-boards" aria-current={pathname === "/remote-job-boards" ? "page" : undefined} className="public-nav-link">{t("remoteJobs")}</Link>
+          <Link href="/jobs" aria-current={pathname === "/jobs" ? "page" : undefined} className="public-nav-link">{t("remoteJobs")}</Link>
           <Link href="/how-it-works" aria-current={pathname === "/how-it-works" ? "page" : undefined} className="public-nav-link">{t("howItWorks")}</Link>
           <PublicNavGroups />
           <Link href="/pricing" aria-current={pathname === "/pricing" ? "page" : undefined} className="public-nav-link">{t("pricing")}</Link>
@@ -136,8 +136,8 @@ const Navbar1 = () => {
               </Link>
             ))}
             <Link
-              href="/remote-job-boards"
-              aria-current={pathname === "/remote-job-boards" ? "page" : undefined}
+              href="/jobs"
+              aria-current={pathname === "/jobs" ? "page" : undefined}
               className="public-mobile-primary-link"
               onClick={() => setIsOpen(false)}
             >

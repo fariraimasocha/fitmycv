@@ -1,8 +1,7 @@
 import { auth } from "@/lib/auth";
 import { connectDB } from "@/utils/connect";
 import Application from "@/models/Application";
-
-const FOLLOW_UP_DAYS = 7;
+import { followUpDateFor } from "@/lib/applications";
 
 // Marks the application behind a tailored CV as applied. Open to free users on
 // purpose: it is one status change on their own row, and it feeds the weekly
@@ -25,7 +24,7 @@ export async function POST(request, { params }) {
       const now = new Date();
       application.status = "applied";
       application.appliedAt = now;
-      application.followUpDate ??= new Date(now.getTime() + FOLLOW_UP_DAYS * 864e5);
+      application.followUpDate ??= followUpDateFor("applied", now);
       application.statusHistory.push({ status: "applied", date: now, note: "Marked as applied" });
       await application.save();
     }

@@ -17,6 +17,7 @@ import {
   XIcon,
 } from "@phosphor-icons/react";
 import { ApplicationCopilot } from "@/components/applications/ApplicationCopilot";
+import { InterviewDebrief } from "@/components/applications/InterviewDebrief";
 import { SubmissionPack } from "@/components/applications/SubmissionPack";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,6 +33,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { Textarea } from "@/components/ui/textarea";
 import { useConfirm } from "@/hooks/use-confirm";
 import { STAGES, STAGE_BY_KEY } from "@/lib/applications";
+import { hadInterview } from "@/lib/debrief";
 import { requestJson } from "@/lib/request-json";
 import { cn } from "@/lib/utils";
 
@@ -542,6 +544,8 @@ export function ApplicationDetailSheet({ application, onOpenChange, onEdit }) {
           </Section>
 
           <ApplicationCopilot application={current} />
+
+          {hadInterview(current) && <InterviewDebrief key={`debrief-${current._id}`} application={current} />}
 
           <Section title={t("contacts")}>
             <ContactsEditor

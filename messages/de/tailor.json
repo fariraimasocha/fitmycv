@@ -442,7 +442,11 @@
       "experience": "Berufsjahre und Senioritätsstufe",
       "readability": "Lesbar für Software",
       "bullets": "Qualität der Stichpunkte",
-      "weight": "{weight} % der Punktzahl"
+      "weight": "{weight} % der Punktzahl",
+      "was": "vorher {score}",
+      "roomTitle": "Noch mögliche Punkte",
+      "roomPoints": "bis zu {points}",
+      "roomNote": "Jeder Teil kann sein Gewicht mal das, was ihm fehlt, hinzufügen. Ein Blocker in den Prüfungen unten kann die Summe begrenzen."
     },
     "checksTitle": "Prüfungen zur Lesbarkeit"
   },
@@ -454,23 +458,21 @@
       "fair": "Mittlere Übereinstimmung",
       "weak": "Schwache Übereinstimmung"
     },
-    "dimensions": {
-      "cvMatch": "CV-Übereinstimmung",
-      "compensation": "Vergütung",
-      "cultureSignals": "Kultur",
-      "redFlags": "Warnsignale"
-    },
     "title": "Stellen-Match",
     "scoring": "Dein Lebenslauf wird mit dieser Anzeige abgeglichen",
     "description": "Wie gut dein Lebenslauf zu dieser Anzeige passt",
     "gaugeLabel": "Match-Wert: {score} von 5",
-    "showDetails": "Details anzeigen",
-    "hideDetails": "Details ausblenden",
     "locked": {
       "description": "Der Stellen-Match ist in Pro enthalten.",
-      "upsell": "Sieh, wie gut dein Lebenslauf zu dieser Anzeige passt, bewertet nach CV-Übereinstimmung, Vergütung, Kultur und Warnsignalen.",
+      "upsell": "Sieh, wie gut dein Lebenslauf zu dieser Anzeige passt, berechnet aus den Anforderungen, die er belegt.",
       "seePlans": "Pro-Tarife ansehen"
-    }
+    },
+    "how": "Eine Zeile, die dein Lebenslauf belegt, zählt voll. Ein Teiltreffer zählt halb. Anforderungen zählen doppelt.",
+    "cap": "Die Anzeige verlangt einen Abschluss, den dein Lebenslauf nicht zeigt. Deshalb endet dieser Wert bei {cap}.",
+    "checksTitle": "Prüfe das selbst",
+    "checksNote": "Ein Lebenslauf kann das nicht zeigen. Deshalb zählt es nicht zum Wert.",
+    "pay": "Gehalt in der Anzeige: {pay}. Das Gehalt zählt nicht zum Wert.",
+    "noPay": "Die Anzeige nennt kein Gehalt. Das Gehalt zählt nicht zum Wert."
   },
   "jobRequirements": {
     "atsVendor": "Diese Stelle nutzt {name}, um Bewerbungen zu prüfen.",
@@ -503,7 +505,12 @@
     "save": "Anschreiben speichern",
     "empty": "Dein Anschreiben erscheint hier.",
     "emptyEditable": "Schreib jetzt eines, es wird mit diesem Lebenslauf gespeichert.",
-    "writeOwn": "Eigenes schreiben"
+    "writeOwn": "Eigenes schreiben",
+    "evidenceTitle": "CV-Zeilen, auf die sich dieses Anschreiben stützt",
+    "evidenceNote": "Jede Zeile stammt aus deinem CV und teilt Wörter mit einem Satz im Anschreiben. Ein Satz in ganz neuen Worten wird nicht erkannt.",
+    "claimsTitle": "Vor dem Senden prüfen",
+    "claimsNote": "Diese Sätze nennen eine Fähigkeit, die dein CV nicht zeigt. Behalte sie nur, wenn sie stimmen.",
+    "claimTerms": "Nicht in deinem CV: {terms}"
   },
   "linkedin": {
     "error": "Deine LinkedIn-Nachricht konnte nicht geschrieben werden. Versuch es erneut.",
@@ -846,5 +853,23 @@
     "downloadNextMatch": "Als Nächstes: {title}.",
     "tailorItNext": "Als Nächstes anpassen",
     "downloadMarkApplied": "Abgeschickt? Markiere diese Stelle als beworben."
+  },
+  "gaps": {
+    "title": "Hast du etwas davon schon gemacht?",
+    "description": "Die Anzeige verlangt es. Dein Lebenslauf zeigt es nicht, deshalb wurde es weggelassen.",
+    "yes": "Ja, habe ich",
+    "no": "Nein",
+    "roleLabel": "Wo hast du das gemacht?",
+    "noRole": "Nicht in einem Job",
+    "lineLabel": "Was hast du gemacht? Eine Zeile.",
+    "honest": "Sag nur Ja zu dem, worüber du im Gespräch reden kannst.",
+    "save": "In meinem Lebenslauf speichern",
+    "cancel": "Abbrechen",
+    "saved": "In deinem Lebenslauf gespeichert. {term} kann ab jetzt in jedem Lebenslauf stehen.",
+    "savedNo": "Alles klar. Wir fragen nicht mehr nach {term}.",
+    "error": "Deine Antwort konnte nicht gespeichert werden. Versuch es noch einmal.",
+    "waitingTitle": "Deine Antworten sind gespeichert",
+    "waitingNote": "Passe den Lebenslauf neu an, um sie zu nutzen. Das ersetzt den Lebenslauf und das Anschreiben auf dieser Seite.",
+    "retailor": "Neu anpassen"
   }
 }

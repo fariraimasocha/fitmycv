@@ -1,6 +1,7 @@
 import { connectDB } from "@/utils/connect";
 import { isCronRequest } from "@/lib/sign";
 import { sendEmail } from "@/lib/email";
+import { STAGE_WAIT_DAYS } from "@/lib/applications";
 import {
   DONE,
   PAYWALL_AFTER,
@@ -165,12 +166,12 @@ async function sendPaywallReminders(errors) {
   return sent;
 }
 
-// One email on an application's follow-up date, while it still sits at
-// "applied". The 2 day floor keeps old rows from a backlog out of it.
+// One email on an application's follow-up date, while it still sits in the
+// stage that set the date. The 2 day floor keeps old rows from a backlog out of it.
 async function sendFollowUpReminders(errors) {
   const now = Date.now();
   const apps = await Application.find({
-    status: "applied",
+    status: { $in: Object.keys(STAGE_WAIT_DAYS) },
     archived: { $ne: true },
     followUpDate: { $lte: new Date(now), $gte: new Date(now - 2 * 864e5) },
     followUpReminderSentAt: { $exists: false },

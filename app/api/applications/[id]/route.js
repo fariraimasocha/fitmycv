@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { auth } from "@/lib/auth";
 import { requirePremium } from "@/lib/paywall";
-import { STAGE_LABEL, pickApplicationFields } from "@/lib/applications";
+import { STAGE_LABEL, followUpDateFor, pickApplicationFields } from "@/lib/applications";
 import Application from "@/models/Application";
 import TailoredCV from "@/models/TailoredCV";
 import { connectDB } from "@/utils/connect";
@@ -40,6 +40,8 @@ export async function GET(request, { params }) {
 
 // The stage entry that marks the current stage. It can't be deleted, or the
 // timeline would stop explaining why the application sits where it does.
+const dayOf = (date) => (date ? new Date(date).toISOString().slice(0, 10) : "");
+
 function currentStageEntry(application) {
   return [...application.statusHistory]
     .filter((entry) => (entry.kind ?? "stage") === "stage" && entry.status === application.status)
@@ -93,8 +95,11 @@ export async function PUT(request, { params }) {
       }
     }
 
+    const storedFollowUp = dayOf(application.followUpDate);
+    const stageChanged = Boolean(body.status && body.status !== application.status);
+
     // If status is changing, push to history
-    if (body.status && body.status !== application.status) {
+    if (stageChanged) {
       application.statusHistory.push({
         kind: "stage",
         status: body.status,
@@ -106,6 +111,8 @@ export async function PUT(request, { params }) {
       if (body.status !== "evaluated" && !application.appliedAt) {
         application.appliedAt = new Date();
       }
+      // Each stage has its own wait, so the follow-up date restarts with it.
+      application.followUpDate = followUpDateFor(body.status, new Date());
     }
 
     const note = typeof body.addNote === "string" ? body.addNote.trim() : "";
@@ -136,8 +143,17 @@ export async function PUT(request, { params }) {
     }
 
     if (body.followUpDate !== undefined) {
-      const followUp = body.followUpDate ? new Date(body.followUpDate) : null;
-      application.followUpDate = followUp && !Number.isNaN(followUp.getTime()) ? followUp : null;
+      const parsed = body.followUpDate ? new Date(body.followUpDate) : null;
+      const followUp = parsed && !Number.isNaN(parsed.getTime()) ? parsed : null;
+      // The edit form sends the stored date back on every save. On a stage
+      // change only a date the user picked overrides the new stage's wait.
+      if (!stageChanged || dayOf(followUp) !== storedFollowUp) {
+        application.followUpDate = followUp;
+      }
+    }
+    // A new date earns a new reminder email.
+    if (dayOf(application.followUpDate) !== storedFollowUp) {
+      application.followUpReminderSentAt = undefined;
     }
 
     await application.save();

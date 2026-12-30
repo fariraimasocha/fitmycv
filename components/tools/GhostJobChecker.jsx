@@ -2,7 +2,8 @@
 
 // Ghost job checker, used by /ghost-job-checker. Takes a job link or the
 // pasted posting. A link goes through /api/tools/job-save (the same scrape as
-// the posting saver); text is read in the browser. lib/ghost-job.js does the
+// the posting saver), which also asks the employer's own board if the job is
+// still open. Pasted text is read in the browser. lib/ghost-job.js does the
 // check.
 
 import { useEffect, useMemo, useState } from "react";
@@ -45,16 +46,20 @@ const LEVEL = {
 export default function GhostJobChecker() {
   const [value, setValue] = useState("");
   const [jobText, setJobText] = useState("");
+  const [board, setBoard] = useState(null);
   const [now] = useState(() => Date.now());
   const scrape = useMutation({
     mutationFn: fetchPosting,
-    onSuccess: (data) => setJobText(data.text),
+    onSuccess: (data) => {
+      setBoard(data.board ?? null);
+      setJobText(data.text);
+    },
     onError: () => trackEvent("tool_error", { tool: "ghost_job" }),
   });
 
   const isLink = isLinkOnly(value);
   const tooShort = !isLink && value.trim().length < 40;
-  const result = useMemo(() => (jobText ? checkGhostJob(jobText, now) : null), [jobText, now]);
+  const result = useMemo(() => (jobText ? checkGhostJob(jobText, now, board) : null), [jobText, now, board]);
 
   useEffect(() => {
     if (!result) return;
@@ -68,6 +73,7 @@ export default function GhostJobChecker() {
   const restart = () => {
     setValue("");
     setJobText("");
+    setBoard(null);
     scrape.reset();
   };
 
@@ -80,7 +86,10 @@ export default function GhostJobChecker() {
             if (tooShort) return;
             trackEvent("tool_run", { tool: "ghost_job", link: isLink });
             if (isLink) scrape.mutate(value.trim());
-            else setJobText(value);
+            else {
+              setBoard(null);
+              setJobText(value);
+            }
           }}
           className="mx-auto flex w-full max-w-xl flex-col gap-5"
         >
@@ -110,7 +119,7 @@ export default function GhostJobChecker() {
                 : tooShort
                   ? "Paste a job link or the full posting to continue."
                   : isLink
-                    ? "We open the page once to read it. Nothing is saved."
+                    ? "We open the page once to read it, and check the employer's job board when we can. Nothing is saved."
                     : "Read in this tab. Nothing is uploaded."
             }
           >
@@ -126,7 +135,7 @@ export default function GhostJobChecker() {
 
       {scrape.isPending ? (
         <div className="mx-auto w-full max-w-xl">
-          <ToolProgress message="Opening the posting" detail="Reading the page for dates and closing notes" lines={3} />
+          <ToolProgress message="Opening the posting" detail="Reading the page for dates and closing notes, and checking the employer's job board" lines={3} />
         </div>
       ) : null}
 
@@ -142,8 +151,8 @@ export default function GhostJobChecker() {
             {result.verdict.label}
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--landing-ink-soft)]">
-            These are signs in the posting itself, not proof either way. If in doubt, find the same
-            job on the company&apos;s own careers page.
+            These are signs, not proof either way. If in doubt, find the same job on the
+            company&apos;s own careers page.
           </p>
 
           <ol className="mt-6 flex flex-col gap-3">

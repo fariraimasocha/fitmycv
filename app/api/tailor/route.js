@@ -17,7 +17,7 @@ export async function POST(request) {
   if (await groqRateLimited(session.user.id)) return tooManyRequests();
 
   try {
-    const { referenceCV, jobData, jobUrl, matchScore, matchGrade } = await request.json();
+    const { referenceCV, jobData, jobUrl, matchScore, matchGrade, replaceId } = await request.json();
 
     if (!referenceCV || !jobData) {
       return Response.json(
@@ -43,6 +43,7 @@ export async function POST(request) {
         jobUrl,
         matchScore,
         matchGrade,
+        replaceId: typeof replaceId === "string" ? replaceId : undefined,
       });
     } catch (error) {
       if (error instanceof TailorError) {

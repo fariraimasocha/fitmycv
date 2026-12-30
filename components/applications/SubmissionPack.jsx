@@ -13,6 +13,7 @@ import {
 } from "@phosphor-icons/react";
 import { detectAts } from "@/lib/ats-detect";
 import { FormAnswers } from "./FormAnswers";
+import { SavedAnswers } from "./SavedAnswers";
 import { requestJson } from "@/lib/request-json";
 import { printDocument } from "@/utils/print-document";
 import { buildPdfFilename } from "@/utils/pdf-filename";
@@ -175,6 +176,7 @@ export function SubmissionPack({ application }) {
       </div>
 
       <FormAnswers application={application} />
+      <SavedAnswers />
 
       <p className="border-t border-line pt-3 text-xs leading-5 text-ink-3">{t("trackNote")}</p>
     </section>

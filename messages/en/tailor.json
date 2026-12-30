@@ -442,7 +442,11 @@
       "experience": "Years and seniority",
       "readability": "Readable by software",
       "bullets": "Bullet quality",
-      "weight": "{weight}% of the score"
+      "weight": "{weight}% of the score",
+      "was": "was {score}",
+      "roomTitle": "Points still available",
+      "roomPoints": "up to {points}",
+      "roomNote": "Each part can add its weight times what it is missing. A blocker in the checks below can cap the total."
     },
     "checksTitle": "Readability checks"
   },
@@ -454,23 +458,21 @@
       "fair": "Fair match",
       "weak": "Weak match"
     },
-    "dimensions": {
-      "cvMatch": "CV match",
-      "compensation": "Compensation",
-      "cultureSignals": "Culture",
-      "redFlags": "Red flags"
-    },
     "title": "Job match",
     "scoring": "Scoring your CV against this posting",
     "description": "How your CV fits this posting",
     "gaugeLabel": "Match score: {score} out of 5",
-    "showDetails": "Show details",
-    "hideDetails": "Hide details",
     "locked": {
       "description": "The job match score is on Pro.",
-      "upsell": "See how your CV fits this posting, graded on CV match, compensation, culture and red flags.",
+      "upsell": "See how your CV fits this posting, scored from the requirements it shows.",
       "seePlans": "See Pro plans"
-    }
+    },
+    "how": "A line your CV shows counts in full. A partial match counts half. Requirements count double.",
+    "cap": "The posting asks for a degree your CV does not show, so this score stops at {cap}.",
+    "checksTitle": "Check these yourself",
+    "checksNote": "A CV cannot show these, so they are left out of the score.",
+    "pay": "Pay in the posting: {pay}. Pay is not part of the score.",
+    "noPay": "The posting lists no pay. Pay is not part of the score."
   },
   "jobRequirements": {
     "atsVendor": "This job uses {name} to screen applications.",
@@ -503,7 +505,12 @@
     "save": "Save cover letter",
     "empty": "Your cover letter will appear here.",
     "emptyEditable": "Write one now and it saves with this CV.",
-    "writeOwn": "Write your own"
+    "writeOwn": "Write your own",
+    "evidenceTitle": "CV lines this letter draws on",
+    "evidenceNote": "Each line is from your CV and shares its wording with a sentence in the letter. A sentence in new words is not matched.",
+    "claimsTitle": "Check before you send",
+    "claimsNote": "These sentences name a skill your CV does not show. Keep them only if they are true.",
+    "claimTerms": "Not on your CV: {terms}"
   },
   "linkedin": {
     "error": "Couldn't write your LinkedIn message. Try again.",
@@ -846,5 +853,23 @@
     "downloadNextMatch": "Next up: {title}.",
     "tailorItNext": "Tailor it next",
     "downloadMarkApplied": "Sent it? Mark this job as applied."
+  },
+  "gaps": {
+    "title": "Have you done any of these?",
+    "description": "The posting asks for them. Your CV does not show them, so they were left out.",
+    "yes": "Yes, I have",
+    "no": "No",
+    "roleLabel": "Where did you do this?",
+    "noRole": "Not in a job",
+    "lineLabel": "What did you do? One line.",
+    "honest": "Only say yes to what you can talk about in an interview.",
+    "save": "Save to my CV",
+    "cancel": "Cancel",
+    "saved": "Saved to your CV. {term} can be used in every CV from now on.",
+    "savedNo": "Got it. We will not ask about {term} again.",
+    "error": "Couldn't save your answer. Try again.",
+    "waitingTitle": "Your answers are saved",
+    "waitingNote": "Tailor again to use them. This replaces the CV and letter on this page.",
+    "retailor": "Tailor again"
   }
 }

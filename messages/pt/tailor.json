@@ -442,7 +442,11 @@
       "experience": "Anos e senioridade",
       "readability": "Legível por software",
       "bullets": "Qualidade dos tópicos",
-      "weight": "{weight}% da pontuação"
+      "weight": "{weight}% da pontuação",
+      "was": "antes {score}",
+      "roomTitle": "Pontos ainda disponíveis",
+      "roomPoints": "até {points}",
+      "roomNote": "Cada parte pode somar seu peso vezes o que falta nela. Um bloqueio nas verificações abaixo pode limitar o total."
     },
     "checksTitle": "Verificações de leitura"
   },
@@ -454,23 +458,21 @@
       "fair": "Compatibilidade razoável",
       "weak": "Compatibilidade fraca"
     },
-    "dimensions": {
-      "cvMatch": "Compatibilidade do currículo",
-      "compensation": "Remuneração",
-      "cultureSignals": "Cultura",
-      "redFlags": "Sinais de alerta"
-    },
     "title": "Compatibilidade com a vaga",
     "scoring": "Avaliando seu currículo em relação a esta vaga",
     "description": "Como seu currículo se encaixa nesta vaga",
     "gaugeLabel": "Pontuação de compatibilidade: {score} de 5",
-    "showDetails": "Mostrar detalhes",
-    "hideDetails": "Ocultar detalhes",
     "locked": {
       "description": "A compatibilidade com a vaga está no Pro.",
-      "upsell": "Veja como seu currículo se encaixa nesta vaga, com notas para compatibilidade do currículo, remuneração, cultura e sinais de alerta.",
+      "upsell": "Veja como seu currículo se encaixa nesta vaga, com uma nota calculada a partir dos requisitos que ele mostra.",
       "seePlans": "Ver planos Pro"
-    }
+    },
+    "how": "Uma linha que seu currículo mostra conta inteira. Uma correspondência parcial conta metade. Os requisitos contam em dobro.",
+    "cap": "A vaga pede um diploma que seu currículo não mostra. Por isso esta nota para em {cap}.",
+    "checksTitle": "Confira você mesmo",
+    "checksNote": "Um currículo não consegue mostrar estes pontos. Por isso eles ficam fora da nota.",
+    "pay": "Salário na vaga: {pay}. O salário não entra na nota.",
+    "noPay": "A vaga não informa salário. O salário não entra na nota."
   },
   "jobRequirements": {
     "atsVendor": "Esta vaga usa o {name} para triar candidaturas.",
@@ -503,7 +505,12 @@
     "save": "Salvar carta de apresentação",
     "empty": "Sua carta de apresentação vai aparecer aqui.",
     "emptyEditable": "Escreva uma agora e ela fica salva com este currículo.",
-    "writeOwn": "Escrever a minha"
+    "writeOwn": "Escrever a minha",
+    "evidenceTitle": "Linhas do CV em que esta carta se apoia",
+    "evidenceNote": "Cada linha vem do seu CV e partilha palavras com uma frase da carta. Uma frase com palavras novas não é detetada.",
+    "claimsTitle": "Verifique antes de enviar",
+    "claimsNote": "Estas frases citam uma competência que o seu CV não mostra. Mantenha-as apenas se forem verdadeiras.",
+    "claimTerms": "Não está no seu CV: {terms}"
   },
   "linkedin": {
     "error": "Não foi possível escrever sua mensagem para o LinkedIn. Tente de novo.",
@@ -846,5 +853,23 @@
     "downloadNextMatch": "Próxima: {title}.",
     "tailorItNext": "Adaptar agora",
     "downloadMarkApplied": "Já enviou? Marque esta vaga como enviada."
+  },
+  "gaps": {
+    "title": "Você já fez alguma destas coisas?",
+    "description": "A vaga pede. Seu CV não mostra, então ficaram de fora.",
+    "yes": "Sim, já fiz",
+    "no": "Não",
+    "roleLabel": "Onde você fez isso?",
+    "noRole": "Não foi em um emprego",
+    "lineLabel": "O que você fez? Uma linha.",
+    "honest": "Diga sim apenas ao que você consegue explicar em uma entrevista.",
+    "save": "Salvar no meu CV",
+    "cancel": "Cancelar",
+    "saved": "Salvo no seu CV. {term} pode ser usado em todos os seus CVs a partir de agora.",
+    "savedNo": "Entendido. Não vamos perguntar sobre {term} de novo.",
+    "error": "Não foi possível salvar sua resposta. Tente de novo.",
+    "waitingTitle": "Suas respostas foram salvas",
+    "waitingNote": "Adapte o CV de novo para usá-las. Isso substitui o CV e a carta desta página.",
+    "retailor": "Adaptar de novo"
   }
 }

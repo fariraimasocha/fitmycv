@@ -1,16 +1,27 @@
 "use client";
 
-import { FileTextIcon, MapPinIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
+import { ClockIcon, FileTextIcon, MapPinIcon, PaperPlaneTiltIcon } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { ApplicationActionsMenu } from "@/components/applications/ApplicationActionsMenu";
-import { initials } from "@/lib/applications";
+import { STAGE_WAIT_DAYS, daysInStage, goneQuiet, initials } from "@/lib/applications";
 import { cn } from "@/lib/utils";
 
 // Ported from Reactive Resume's application-card.tsx. Styled as a flat
 // hairline card so it matches the rest of the dashboard.
-export function ApplicationCard({ application, onClick, onEdit, dragging }) {
+// `now` comes from the board so render stays pure. Without it the card shows
+// no day count.
+export function ApplicationCard({ application, onClick, onEdit, dragging, now }) {
   const t = useTranslations("dashboard.appComponents.card");
-  const followUp = application.followUpDate && !application.archived;
+  const live = now && !application.archived && STAGE_WAIT_DAYS[application.status];
+  const days = live ? daysInStage(application, now) : null;
+  const quiet = live ? goneQuiet(application, now) : false;
+  // A date the user picked can fall before the stage's own wait runs out.
+  const followUp =
+    !quiet &&
+    !application.archived &&
+    application.followUpDate &&
+    now &&
+    new Date(application.followUpDate).getTime() <= now;
   // Autopilot prepared it but nothing was sent: the detail sheet has the pack.
   const readyToApply =
     application.status === "evaluated" && (application.tags ?? []).includes("autopilot");
@@ -73,8 +84,23 @@ export function ApplicationCard({ application, onClick, onEdit, dragging }) {
           )}
         </div>
       )}
-      {(application.tailoredCVId || application.source || readyToApply) && (
+      {(application.tailoredCVId || application.source || readyToApply || days !== null) && (
         <div className="mt-3 flex flex-wrap gap-2">
+          {days !== null && (
+            <span
+              title={quiet ? t("quietTitle", { days }) : t("stageDays", { days })}
+              className={cn(
+                "inline-flex h-6 items-center gap-1 rounded-full px-2 text-xs font-medium tabular-nums",
+                quiet
+                  ? "bg-[var(--landing-accent-soft)] text-[var(--landing-accent-dark)]"
+                  : "bg-surface-2 text-muted-foreground"
+              )}
+            >
+              <ClockIcon size={12} aria-hidden="true" />
+              <span aria-hidden="true">{quiet ? t("quiet", { days }) : t("stageDaysShort", { days })}</span>
+              <span className="sr-only">{quiet ? t("quietTitle", { days }) : t("stageDays", { days })}</span>
+            </span>
+          )}
           {readyToApply && (
             <span className="inline-flex h-6 items-center gap-1 rounded-full bg-[var(--landing-accent-soft)] px-2 text-xs font-medium text-[var(--landing-accent-dark)]">
               <PaperPlaneTiltIcon size={12} aria-hidden="true" />

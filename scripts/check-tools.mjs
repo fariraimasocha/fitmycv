@@ -739,9 +739,57 @@ Cut monthly reporting time by 35% by automating SQL extracts in Python.`;
     assert.equal(checkGhostJob(`${JOB}\nJoin our talent pool`, NOW).verdict.level, "red");
   });
 
+  const LONG = `${JOB}\n${"You will own reporting for the payments team. ".repeat(20)}`;
+
   check("ghost check passes a fresh posting with pay and detail", () => {
-    const long = `${JOB}\n${"You will own reporting for the payments team. ".repeat(20)}\nPosted 3 days ago`;
-    assert.equal(checkGhostJob(long, NOW).verdict.level, "green");
+    assert.equal(checkGhostJob(`${LONG}\nPosted 3 days ago`, NOW).verdict.level, "green");
+  });
+
+  check("ghost check needs two signs before it warns in red", () => {
+    // One weak sign alone is amber.
+    assert.equal(checkGhostJob(`${LONG}\nPosted 45 days ago`, NOW).verdict.level, "amber");
+    assert.equal(checkGhostJob(`${LONG}\nJoin our talent pool`, NOW).verdict.level, "amber");
+    // Two together are red.
+    assert.equal(checkGhostJob(`${LONG}\nPosted 45 days ago. Join our talent pool`, NOW).verdict.level, "red");
+    // A closed notice settles it alone.
+    assert.equal(checkGhostJob(`${LONG}\nNo longer accepting applications`, NOW).verdict.level, "red");
+  });
+
+  check("ghost check uses the employer's board", () => {
+    const at = (status, extra = {}) => ({ status, source: "greenhouse", firstPublished: null, ...extra });
+    const gone = checkGhostJob(LONG, NOW, at("gone"));
+    assert.equal(gone.verdict.level, "red");
+    assert.ok(gone.closed);
+    // Still listed: an old posting is worth a look, not a stop.
+    const old = checkGhostJob(`${LONG}\nPosted 45 days ago`, NOW, at("listed"));
+    assert.equal(old.verdict.level, "green");
+    assert.deepEqual(old.signals.map((s) => [s.id, s.level]), [["listed", "green"], ["age", "amber"]]);
+    // The board's date fills in when the posting gives none.
+    const dated = checkGhostJob(LONG, NOW, at("listed", { firstPublished: "2026-10-01T00:00:00Z" }));
+    assert.equal(dated.signals.find((s) => s.id === "age").title, "Posted about 62 days ago");
+    // Unknown and unlisted never close a posting.
+    assert.equal(checkGhostJob(LONG, NOW, at("unknown")).signals.length, 0);
+    assert.ok(!checkGhostJob(LONG, NOW, { status: "unlisted", source: "ashby" }).closed);
+  });
+
+  const { boardRequest, readBoardReply } = await import("../lib/job-board-check.js");
+
+  check("board check reads Greenhouse, Lever and Ashby links", () => {
+    const gh = boardRequest("https://boards.greenhouse.io/acme/jobs/4012345?gh_src=x");
+    assert.equal(gh.feedUrl, "https://boards-api.greenhouse.io/v1/boards/acme/jobs/4012345");
+    const id = "7458d4e9-da2e-47bd-98cb-adfda43d42b2";
+    assert.equal(boardRequest(`https://jobs.lever.co/acme/${id}/apply`).feedUrl, `https://api.lever.co/v0/postings/acme/${id}`);
+    const ashby = boardRequest(`https://jobs.ashbyhq.com/acme/${id}`);
+    assert.equal(ashby.feedUrl, "https://api.ashbyhq.com/posting-api/job-board/acme");
+    assert.equal(boardRequest("https://example.com/jobs/1"), null);
+    assert.equal(boardRequest("https://jobs.lever.co/acme/not-a-job-id"), null);
+
+    assert.equal(readBoardReply(gh, 404, null).status, "gone");
+    assert.equal(readBoardReply(gh, 500, null).status, "unknown");
+    assert.equal(readBoardReply(gh, 200, { first_published: "2026-09-18T13:27:51-04:00" }).firstPublished, "2026-09-18T17:27:51.000Z");
+    assert.equal(readBoardReply(ashby, 200, { jobs: [{ id, publishedAt: "2026-11-01T00:00:00Z" }] }).status, "listed");
+    assert.equal(readBoardReply(ashby, 200, { jobs: [] }).status, "unlisted");
+    assert.equal(readBoardReply(ashby, 404, null).status, "unknown");
   });
 }
 

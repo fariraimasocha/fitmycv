@@ -43,7 +43,12 @@
     "check:preview": "node scripts/check-tailored-preview.mjs",
     "check:handoff": "node scripts/check-handoff.mjs",
     "check:polar-revoke": "node scripts/check-polar-revoke.mjs",
-    "check:autopilot": "node scripts/check-autopilot.mjs"
+    "check:autopilot": "node scripts/check-autopilot.mjs",
+    "check:fit-score": "node scripts/check-fit-score.mjs",
+    "check:cv-confirm": "node scripts/check-cv-confirm.mjs",
+    "check:form-answers": "node scripts/check-form-answers.mjs",
+    "check:letter-audit": "node scripts/check-letter-audit.mjs",
+    "check:debrief": "node scripts/check-debrief.mjs"
   },
   "dependencies": {
     "@auth/mongodb-adapter": "^3.11.3",

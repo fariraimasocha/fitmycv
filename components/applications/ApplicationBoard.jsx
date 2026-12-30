@@ -22,16 +22,16 @@ import { cn } from "@/lib/utils";
 // nodes at once. The rest reveal in batches.
 const COLUMN_PAGE_SIZE = 50;
 
-function DraggableCard({ application, onOpen, onEdit }) {
+function DraggableCard({ application, onOpen, onEdit, now }) {
   const { setNodeRef, attributes, listeners, isDragging } = useDraggable({ id: application._id });
   return (
     <div ref={setNodeRef} {...attributes} {...listeners} className={cn(isDragging && "opacity-30")}>
-      <ApplicationCard application={application} onClick={onOpen} onEdit={onEdit} />
+      <ApplicationCard application={application} onClick={onOpen} onEdit={onEdit} now={now} />
     </div>
   );
 }
 
-function Column({ stage, applications, onOpen, onEdit }) {
+function Column({ stage, applications, onOpen, onEdit, now }) {
   const t = useTranslations("dashboard");
   const { setNodeRef, isOver } = useDroppable({ id: stage.key });
   const label = t(`stages.${stage.key}`);
@@ -64,7 +64,7 @@ function Column({ stage, applications, onOpen, onEdit }) {
         className="flex min-h-40 flex-1 flex-col gap-2 overflow-y-auto p-2 lg:max-h-[calc(100dvh-24rem)]"
       >
         {shown.map((app) => (
-          <DraggableCard key={app._id} application={app} onOpen={() => onOpen(app)} onEdit={onEdit} />
+          <DraggableCard key={app._id} application={app} onOpen={() => onOpen(app)} onEdit={onEdit} now={now} />
         ))}
         {remaining > 0 && (
           <button
@@ -82,6 +82,8 @@ function Column({ stage, applications, onOpen, onEdit }) {
 
 export function ApplicationBoard({ applications, onOpen, onEdit, onMove }) {
   const [activeId, setActiveId] = useState(null);
+  // Read once on mount: the day counts on the cards only need day precision.
+  const [now] = useState(() => Date.now());
   // A small activation distance so a click still opens the detail sheet instead of starting a drag.
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
@@ -114,10 +116,11 @@ export function ApplicationBoard({ applications, onOpen, onEdit, onMove }) {
             applications={byStage.get(stage.key) ?? []}
             onOpen={onOpen}
             onEdit={onEdit}
+            now={now}
           />
         ))}
       </div>
-      <DragOverlay>{activeApp ? <ApplicationCard application={activeApp} dragging /> : null}</DragOverlay>
+      <DragOverlay>{activeApp ? <ApplicationCard application={activeApp} dragging now={now} /> : null}</DragOverlay>
     </DndContext>
   );
 }

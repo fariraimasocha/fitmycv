@@ -1,34 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { GradeBadge, gradeChipClass } from "@/components/GradeBadge";
+import { GradeBadge } from "@/components/GradeBadge";
 import { DashboardPanelHeader } from "@/components/dashboard";
-import {
-  TargetIcon,
-  CurrencyDollarIcon,
-  UsersThreeIcon,
-  WarningCircleIcon,
-  CaretDownIcon,
-  CaretUpIcon,
-  LockSimpleIcon,
-} from "@phosphor-icons/react";
+import { LockSimpleIcon } from "@phosphor-icons/react";
 import { trackEvent } from "@/lib/analytics";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
 import { ArcGauge } from "@/components/charts/ArcGauge";
-import { PillTrack } from "@/components/charts/PillTrack";
-
-const GRADE_PERCENT = {
-  "A+": 100,
-  A: 92,
-  "B+": 84,
-  B: 76,
-  "C+": 68,
-  C: 58,
-  D: 42,
-  F: 20,
-};
+import { DEGREE_CAP } from "@/lib/fit-score";
 
 const globalScoreColor = (score) => {
   if (score >= 4) return "var(--landing-success)";
@@ -46,43 +26,7 @@ const globalScoreLabel = (score) => {
   return "weak";
 };
 
-// Labels live in messages under tailor.jobMatch.dimensions.<key>.
-const dimensionMeta = {
-  cvMatch: { icon: TargetIcon },
-  compensation: { icon: CurrencyDollarIcon },
-  cultureSignals: { icon: UsersThreeIcon },
-  redFlags: { icon: WarningCircleIcon },
-};
-
-function gradeToPercent(grade) {
-  if (!grade || grade === "N/A") return null;
-  return GRADE_PERCENT[grade] ?? GRADE_PERCENT[grade.charAt(0)] ?? null;
-}
-
-function DimensionRow({ dimKey, dimension }) {
-  const t = useTranslations("tailor.jobMatch");
-  const meta = dimensionMeta[dimKey];
-  if (!meta) return null;
-  const Icon = meta.icon;
-  const percent = gradeToPercent(dimension.grade);
-
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2">
-        <Icon size={14} className="shrink-0 text-muted-foreground" aria-hidden="true" />
-        <span className="text-xs text-muted-foreground">{t(`dimensions.${dimKey}`)}</span>
-        <span
-          className={`ms-auto inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tabular-nums ${gradeChipClass(dimension.grade)}`}
-        >
-          {dimension.grade}
-        </span>
-      </div>
-      {percent !== null && (
-        <PillTrack value={percent} color={globalScoreColor(percent / 20)} />
-      )}
-    </div>
-  );
-}
+const STATUSES = ["met", "partial", "missing"];
 
 function LoadingSkeleton() {
   return (
@@ -117,8 +61,8 @@ function CardFrame({ title, description, action, children }) {
 }
 
 export default function JobMatchScoreCard({ scoreData, isLoading, locked = false }) {
-  const [expanded, setExpanded] = useState(false);
   const t = useTranslations("tailor.jobMatch");
+  const tStatus = useTranslations("tailor.jobRequirements.status");
 
   if (locked) {
     return (
@@ -152,7 +96,7 @@ export default function JobMatchScoreCard({ scoreData, isLoading, locked = false
 
   if (!scoreData) return null;
 
-  const { globalScore, globalGrade, recommendation, dimensions = {} } = scoreData;
+  const { globalScore, globalGrade, counts = {}, cap, checks = [], pay } = scoreData;
   const color = globalScoreColor(globalScore);
   const label = t(`levels.${globalScoreLabel(globalScore)}`);
 
@@ -183,60 +127,46 @@ export default function JobMatchScoreCard({ scoreData, isLoading, locked = false
             <p className="text-sm font-semibold" style={{ color }}>
               {label}
             </p>
-            <p className="text-sm leading-6 text-[var(--landing-ink-soft)]">
-              {recommendation}
-            </p>
+            <p className="text-sm leading-6 text-[var(--landing-ink-soft)]">{t("how")}</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
-          {Object.entries(dimensions).map(([key, dim]) => (
-            <DimensionRow key={key} dimKey={key} dimension={dim} />
+        <div className="grid grid-cols-3 gap-2">
+          {STATUSES.map((status) => (
+            <div
+              key={status}
+              className="rounded-md border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-3 py-2"
+            >
+              <p className="font-outfit text-lg font-semibold leading-none tabular-nums text-foreground">
+                {counts[status] ?? 0}
+              </p>
+              <p className="mt-1 text-xs leading-4 text-muted-foreground">{tStatus(status)}</p>
+            </div>
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setExpanded(!expanded)}
-          aria-expanded={expanded}
-          className="flex min-h-control-sm w-full items-center justify-center gap-1 rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-[var(--landing-paper-soft)] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--landing-ink)]"
-        >
-          <span className="relative inline-grid">
-            <span className="invisible col-start-1 row-start-1">{t("showDetails")}</span>
-            <span className="col-start-1 row-start-1">
-              {expanded ? t("hideDetails") : t("showDetails")}
-            </span>
-          </span>
-          {expanded ? (
-            <CaretUpIcon size={12} aria-hidden="true" />
-          ) : (
-            <CaretDownIcon size={12} aria-hidden="true" />
-          )}
-        </button>
-
-        {expanded && (
-          <div className="space-y-3 border-t border-[var(--landing-line)] pt-4">
-            {Object.entries(dimensions).map(([key, dim]) => {
-              const meta = dimensionMeta[key];
-              if (!meta) return null;
-              return (
-                <div key={key} className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-foreground">{t(`dimensions.${key}`)}</span>
-                    <span
-                      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold tabular-nums ${gradeChipClass(dim.grade)}`}
-                    >
-                      {dim.grade}
-                    </span>
-                  </div>
-                  <p className="text-sm leading-6 text-[var(--landing-ink-soft)]">
-                    {dim.reasoning}
-                  </p>
-                </div>
-              );
-            })}
+        {cap && (
+          <div className="rounded-md border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] p-3">
+            <p className="text-sm font-medium leading-6 text-foreground">{t("cap", { cap: DEGREE_CAP })}</p>
+            <p className="mt-1 text-sm leading-6 text-[var(--landing-ink-soft)]">{cap.line}</p>
           </div>
         )}
+
+        {checks.length > 0 && (
+          <div className="space-y-2 border-t border-[var(--landing-line)] pt-4">
+            <p className="text-sm font-semibold text-foreground">{t("checksTitle")}</p>
+            <p className="text-sm leading-6 text-[var(--landing-ink-soft)]">{t("checksNote")}</p>
+            <ul className="list-disc space-y-1 ps-5 text-sm leading-6 text-[var(--landing-ink-soft)]">
+              {checks.map((check, i) => (
+                <li key={i}>{check.line}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <p className="border-t border-[var(--landing-line)] pt-4 text-xs leading-5 text-muted-foreground">
+          {pay ? t("pay", { pay }) : t("noPay")}
+        </p>
       </div>
     </CardFrame>
   );

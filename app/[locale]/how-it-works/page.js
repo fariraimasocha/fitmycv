@@ -48,9 +48,9 @@ export async function generateMetadata({ params }) {
 }
 
 async function StepPreview({ step, locale }) {
-  const auth = await getTranslations({ locale, namespace: "auth" });
-  const upload = await getTranslations({ locale, namespace: "tailor.upload" });
-  const landing = await getTranslations({ locale, namespace: "landing" });
+  const [auth, upload, landing] = await Promise.all(
+    ["auth", "tailor.upload", "landing"].map((namespace) => getTranslations({ locale, namespace })),
+  );
 
   if (step === "account") return <div className="how-preview">
     <p className="how-preview-title">{auth("title")}</p>

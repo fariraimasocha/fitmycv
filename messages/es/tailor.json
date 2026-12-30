@@ -296,6 +296,13 @@
       "apply": "Aplicar"
     },
     "review": {
+      "now": "Ahora",
+      "before": "Antes",
+      "suggested": "Sugerencia",
+      "applyAll": "Aplicar todas ({count})",
+      "undo": "Deshacer",
+      "undoAria": "Deshacer esta corrección: {fix}",
+      "editYourself": "Edítalo a mano en la pestaña CV adaptado.",
       "suggestions": "Sugerencias",
       "inSection": "En {section}",
       "strengths": "Puntos fuertes",

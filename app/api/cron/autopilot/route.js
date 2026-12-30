@@ -2,6 +2,7 @@ import { connectDB } from "@/utils/connect";
 import { isCronRequest } from "@/lib/sign";
 import User from "@/models/User";
 import { runAutopilotForUser } from "@/lib/autopilot";
+import { settleStaleSubmits } from "@/lib/auto-submit";
 import { runInboxSyncForUser } from "@/lib/inbox-sync";
 import { readAutopilotSettings } from "@/lib/autopilot-rules";
 
@@ -17,6 +18,7 @@ export async function GET(request) {
   }
 
   await connectDB();
+  await settleStaleSubmits().catch((error) => console.error("Submit settle error:", error));
 
   const users = await User.find({
     isPremium: true,

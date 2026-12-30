@@ -297,6 +297,13 @@
       "apply": "Apply"
     },
     "review": {
+      "now": "Now",
+      "before": "Before",
+      "suggested": "Suggested",
+      "applyAll": "Apply all ({count})",
+      "undo": "Undo",
+      "undoAria": "Undo this fix: {fix}",
+      "editYourself": "Edit this one yourself in the Tailored CV tab.",
       "suggestions": "Suggestions",
       "inSection": "In {section}",
       "strengths": "Strengths",

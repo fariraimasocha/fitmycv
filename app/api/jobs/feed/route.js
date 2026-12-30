@@ -51,6 +51,7 @@ export async function GET(request) {
 
     const [docs, total] = await Promise.all([
       Job.find(filter)
+        .select("-description")
         // crawledAt, not postedAt: only ~35% of ATS pages expose a real
         // publication date, so sorting on it would tie most of the pool. _id
         // breaks remaining ties so paging can't repeat or skip a row.

@@ -70,7 +70,7 @@ export default function JobsPage() {
         </section>
 
         <section className="px-5 sm:px-10 lg:px-16 xl:px-24">
-          <JobsBrowser />
+          <JobsBrowser startRemote />
         </section>
 
         <section className="landing-section-tight px-5 sm:px-10 lg:px-16 xl:px-24">

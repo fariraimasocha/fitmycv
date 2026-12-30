@@ -21,7 +21,7 @@ export async function POST(request) {
     await connectDB();
     // The pool is unique on url, so the apply link identifies the row without
     // a session ever seeing the Mongo id.
-    const job = await Job.findOne({ url }).lean();
+    const job = await Job.findOne({ url }).select("-description").lean();
     if (!job) return Response.json({ error: "That job is no longer listed." }, { status: 404 });
 
     // The snapshot is what /dashboard/saved renders, so it uses the same

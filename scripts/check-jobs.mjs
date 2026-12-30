@@ -1,5 +1,5 @@
 // npm run check:jobs
-import { CATEGORIES, EMPLOYMENT_TYPES, boardUrl, boardsForRun, categorise, crawlJobs, dedupeAcrossSources, knownBoards, logoFromImage, logoFromImages, normaliseEmploymentType, parseAtsResult, parseAtsUrl, parseEnrichResponse, publicJob, readJsonCapped, rowsFromFeed, stripCompanyFromTitle } from "../lib/job-crawler.js";
+import { CATEGORIES, EMPLOYMENT_TYPES, FeedBusyError, boardKey, boardUrl, boardsFromUrls, categorise, closedUrls, countryFrom, crawlBoard, crawlJobs, dedupeAcrossSources, knownBoards, logoFromImage, logoFromImages, normaliseEmploymentType, parseAtsResult, parseAtsUrl, parseBoardUrl, parseEnrichResponse, publicJob, readJsonCapped, rowsFromFeed, stripCompanyFromTitle } from "../lib/job-crawler.js";
 
 const assert = (c, m) => {
   if (!c) {
@@ -106,11 +106,23 @@ const [ghRow] = ghRows(ghJob);
 assert(ghRow?.url === "https://job-boards.greenhouse.io/acme/jobs/42", `greenhouse URL from slug and id, got ${ghRow?.url}`);
 assert(ghRow.snippet === "Build & ship. Go", `encoded HTML becomes text, got ${ghRow.snippet}`);
 assert(ghRow.location === "Remote, Netherlands" && ghRow.remote === true, "greenhouse location and remote");
-assert(ghRows({ ...ghJob, location: { name: "Berlin" } }).length === 0, "on-site posting dropped");
-assert(ghRows({ ...ghJob, title: "Account Executive" }).length === 0, "role outside the named categories dropped");
+assert(ghRow.description === "Build & ship.\nGo", `full text kept with its lines, got ${ghRow.description}`);
+assert(ghRow.country === "nl", "country read from the location line");
+assert(ghRows({ ...ghJob, location: { name: "Berlin" } })[0]?.remote === false, "on-site posting kept and not called remote");
+assert(ghRows({ ...ghJob, location: { name: "Hybrid / Remote, Berlin" } })[0]?.remote === false, "hybrid is not remote");
+assert(ghRows({ ...ghJob, title: "Account Executive" })[0]?.category === "Sales", "every kind of role is kept");
 assert(ghRows({ ...ghJob, first_published: daysAgo(61) }).length === 0, "stale feed posting dropped");
-const many = ghRows(...Array.from({ length: 30 }, (_, i) => ({ ...ghJob, id: i, first_published: daysAgo(30 - i) })));
-assert(many.length === 20 && many[0].url.endsWith("/29"), "newest 20 per company kept");
+const many = ghRows(
+  ...Array.from({ length: 80 }, (_, i) => ({
+    ...ghJob,
+    id: i + 1,
+    first_published: daysAgo(41 - (i + 1) / 2),
+    location: { name: i < 30 ? "Remote" : "Berlin" },
+  }))
+);
+assert(many.length === 50, "50 per company at most");
+assert(many.filter((j) => j.remote).length === 25, "up to 25 remote roles go first, even when older");
+assert(many.some((j) => j.url.endsWith("/80")) && !many.some((j) => j.url.endsWith("/31")), "then the newest of the rest");
 
 const [leverRow] = rowsFromFeed({ source: "lever", companySlug: "acme" }, [
   {
@@ -140,25 +152,77 @@ const ashbyJob = {
 const ashbyRows = (job) => rowsFromFeed({ source: "ashby", companySlug: "acme" }, { jobs: [job] });
 assert(ashbyRows(ashbyJob)[0]?.url === "https://jobs.ashbyhq.com/acme/c3d4", "ashby URL");
 assert(ashbyRows(ashbyJob)[0].salary === "€90K - €120K", "ashby salary");
-assert(ashbyRows({ ...ashbyJob, workplaceType: "Hybrid" }).length === 0, "hybrid flagged as remote is dropped");
+assert(ashbyRows({ ...ashbyJob, workplaceType: "Hybrid" })[0]?.remote === false, "hybrid flagged as remote is not remote");
 assert(ashbyRows({ ...ashbyJob, isListed: false }).length === 0, "unlisted posting dropped");
 assert(rowsFromFeed(ghBoard, {}).length === 0, "empty feed yields no rows");
 
+const [workableRow] = rowsFromFeed({ source: "workable", companySlug: "acme-1" }, {
+  name: "Acme",
+  jobs: [
+    {
+      shortcode: "AB12",
+      title: "Nurse",
+      telecommuting: false,
+      employment_type: "Part-time",
+      city: "Athens",
+      country: "Greece",
+      locations: [{ countryCode: "GR" }],
+      published_on: daysAgo(1),
+      description: "<p>Care</p><ul><li>Kind</li></ul>",
+    },
+  ],
+});
+assert(workableRow?.url === "https://apply.workable.com/acme-1/j/AB12" && workableRow.company === "Acme", "workable URL and name");
+assert(workableRow.country === "gr" && workableRow.category === "Healthcare", "workable country and category");
+assert(workableRow.description === "Care\nKind", `workable text, got ${workableRow.description}`);
+
+const offer = {
+  slug: "dev-1",
+  title: "Developer",
+  status: "published",
+  remote: true,
+  country_code: "NL",
+  employment_type_code: "fulltime_permanent",
+  published_at: "2026-12-15 10:26:39 UTC",
+  salary: { min: "50000", max: "60000", currency: "EUR", period: "year" },
+  description: "<p>Do</p>",
+  requirements: "<p>Know</p>",
+};
+const [offerRow] = rowsFromFeed({ source: "recruitee", companySlug: "acme" }, { offers: [offer] }, Date.parse("2026-12-30"));
+assert(offerRow?.url === "https://acme.recruitee.com/o/dev-1" && offerRow.employmentType === "Full time", "recruitee URL and type");
+assert(offerRow.salary === "EUR 50,000 - 60,000 per year", `recruitee salary, got ${offerRow.salary}`);
+assert(offerRow.postedAt?.toISOString() === "2026-12-15T10:26:39.000Z", "recruitee date");
+
+const rip = (id, label) => ({ uuid: id, name: "Engineer", workLocation: { label } });
+const ripRows = rowsFromFeed({ source: "rippling", companySlug: "acme" }, [rip("u1", "Remote (United States)"), rip("u1", "Austin, TX"), rip("u2", "Austin, TX")]);
+assert(ripRows.length === 2 && ripRows[0].remote && ripRows[1].country === "us", "a rippling posting listed per location is one row");
+
+const wdBoard = parseBoardUrl("https://acme.wd1.myworkdayjobs.com/en-US/Careers/job/Oslo/Dev_R1");
+assert(wdBoard?.site === "Careers" && wdBoard.host === "acme.wd1.myworkdayjobs.com", "workday career site read past the language");
+const [wdRow] = rowsFromFeed(wdBoard, { jobs: [{ title: "Dev", externalPath: "/job/Oslo/Dev_R1", locationsText: "Oslo", postedOn: "Posted 3 Days Ago" }] });
+assert(wdRow?.url === "https://acme.wd1.myworkdayjobs.com/Careers/job/Oslo/Dev_R1", `workday URL, got ${wdRow?.url}`);
+assert(Math.round((Date.now() - wdRow.postedAt) / 864e5) === 3, "workday relative date");
+
+assert(countryFrom("GB") === "gb" && countryFrom("United States") === "us" && countryFrom(null, "Austin, TX") === "us", "countries");
+assert(countryFrom(null, "Join us in Berlin, in person") === null, "lowercase words are not state or country codes");
+
+// --- closed jobs: gone from a full listing means gone, nothing else does ---
+const old = ["https://boards.greenhouse.io/acme/jobs/42", "https://job-boards.greenhouse.io/acme/jobs/7"];
+assert(closedUrls(ghBoard, { jobs: [ghJob] }, old).join() === old[1], "only the unlisted posting closed, whatever its host");
+assert(closedUrls(ghBoard, { error: "x" }, old).length === 0, "a malformed listing closes nothing");
+assert(closedUrls(wdBoard, { jobs: [] }, old).length === 0, "a partial listing closes nothing");
+
 const listedCount = knownBoards().length;
-assert(listedCount > 0, "the content lists provide boards");
+assert(listedCount > 100, `the content lists provide boards, got ${listedCount}`);
 assert(
   knownBoards([{ source: "lever", companySlug: "zzz" }, { source: "lever", companySlug: "ZZZ" }, { source: "workday", companySlug: "zzz" }]).length === listedCount + 1,
-  "pool boards added once, and only for sources with a feed"
+  "pool boards added once, and a workday employer without its career site is no board"
 );
-
-// --- each run takes a slice, and the slices cover every board exactly once ---
-const lots = Array.from({ length: 959 }, (_, i) => ({ source: "ashby", companySlug: `co${i}` }));
-const half = 12 * 3600e3;
-const runs = Array.from({ length: 8 }, (_, i) => boardsForRun(lots, i * half));
-assert(runs.every((run) => run.length <= 120), "a run stays under the board cap");
-assert(new Set(runs.flat().map((b) => b.companySlug)).size === 959, "eight runs reach every board");
-assert(runs.flat().length === 959, "no board is read twice in a cycle");
-assert(boardsForRun(lots.slice(0, 5), 3 * half).length === 5, "a short list is read in full every run");
+assert(boardKey(wdBoard) === "workday:acme:careers", "workday key holds the career site");
+assert(
+  boardsFromUrls(["https://acme.recruitee.com/o/x", "https://example.com/jobs/1", "https://acme.wd1.myworkdayjobs.com/en-US/job/Dev_1", null]).length === 1,
+  "boards are only read off hiring platforms we can crawl"
+);
 
 // --- oversized feeds are abandoned, not parsed ---
 assert((await readJsonCapped(new Response('{"jobs":["é"]}')))?.jobs[0] === "é", "small feed parsed");
@@ -173,12 +237,45 @@ globalThis.fetch = async (url) => {
   if (!/boards-api\.greenhouse|api\.lever|api\.ashbyhq/.test(url)) pageFetches++;
   return new Response("", { status: 404 });
 };
-const zz = [{ source: "greenhouse", companySlug: "zz-test" }];
-const fresh = await crawlJobs({ boards: zz });
-assert(fresh.jobs.length === 1 && pageFetches > 0, "a new row gets a logo lookup");
+const zz = { source: "greenhouse", companySlug: "zz-test" };
+const budget = () => ({ details: 5, enrich: 5 });
+const fresh = await crawlBoard(zz, { budget: budget() });
+assert(fresh.rows.length === 1 && pageFetches > 0 && !("_text" in fresh.rows[0]), "a new row gets a logo lookup");
 pageFetches = 0;
-const again = await crawlJobs({ boards: zz, findKnown: async (urls) => urls });
-assert(again.jobs.length === 1 && again.known === 1 && pageFetches === 0, "a known row is kept without one");
+const again = await crawlBoard(zz, { budget: budget(), findKnown: async (urls) => urls });
+assert(again.rows.length === 1 && again.known === 1 && pageFetches === 0, "a known row is kept without one");
+
+// An empty answer must repeat before it takes jobs down.
+globalThis.fetch = async () => new Response(JSON.stringify({ jobs: [] }));
+assert((await crawlBoard(zz, { budget: budget(), stored: old })).closed.length === 0, "first empty listing closes nothing");
+assert((await crawlBoard(zz, { budget: budget(), stored: old, emptyBefore: true })).closed.length === 2, "second one does");
+
+// Workday: details fetched for new rows, removed ones confirmed one by one.
+const wdStored = ["Gone_R2", "Open_R3", "Odd_R4"].map((n) => `https://acme.wd1.myworkdayjobs.com/Careers/job/Oslo/${n}`);
+globalThis.fetch = async (url) => {
+  if (url.endsWith("/jobs")) return Response.json({ jobPostings: [{ title: "Dev", externalPath: "/job/Oslo/Dev_R1", locationsText: "2 Locations" }] });
+  if (url.endsWith("Dev_R1")) return Response.json({ jobPostingInfo: { jobDescription: "<p>Ship</p>", location: "Oslo", remoteType: "Hybrid Remote", timeType: "Full time", startDate: "2026-12-01" } });
+  if (url.endsWith("Gone_R2")) return Response.json({ errorCode: "S22" }, { status: 403 });
+  if (url.endsWith("Odd_R4")) return Response.json({}, { status: 403 });
+  return Response.json({});
+};
+const wdRun = await crawlBoard(wdBoard, { budget: budget(), stored: wdStored });
+assert(wdRun.rows[0]?.description === "Ship" && wdRun.rows[0].location === "Oslo" && !wdRun.rows[0].remote, "workday detail fills the row");
+assert(wdRun.closed.join() === wdStored[0], `only the removed workday posting closed, got ${wdRun.closed}`);
+const spent = await crawlBoard(wdBoard, { budget: { details: 0, enrich: 0 } });
+assert(spent.rows.length === 0, "a new posting without its text waits for the next visit");
+
+// A rate limited board is put off, and the run carries on.
+globalThis.fetch = async (url) => (url.includes("busy") ? new Response("", { status: 429 }) : Response.json({ jobs: [ghJob] }));
+const queue = [{ source: "ashby", companySlug: "busy" }, zz];
+const saved = [];
+const failed = [];
+const run = await crawlJobs({
+  claim: async () => queue.shift() ?? null,
+  save: async (board) => saved.push(board.companySlug),
+  fail: async (board, error) => failed.push(error instanceof FeedBusyError),
+});
+assert(run.busy === 1 && failed[0] === true && saved.join() === "zz-test" && run.errors.length === 0, "429 is not an error");
 globalThis.fetch = realFetch;
 
 // --- logo allowlist ---
@@ -237,7 +334,11 @@ assert(categorise("Data Engineer") === "Data & AI", "Data Engineer is Data, not 
 assert(categorise("Machine Learning Engineer") === "Data & AI", "ML Engineer is Data");
 assert(categorise("Senior Product Manager") === "Product", "PM -> Product");
 assert(categorise("Staff UX Researcher") === "Design", "UX -> Design");
-assert(categorise("Functional Registered Dietitian") === "Other", "unmatched -> Other");
+assert(categorise("Functional Registered Dietitian") === "Healthcare", "dietitian -> Healthcare");
+assert(categorise("Chief of Staff") === "Other", "unmatched -> Other");
+assert(categorise("Customer Success Manager") === "Customer support", "success -> Customer support");
+assert(categorise("Payroll Specialist") === "Finance" && categorise("Technical Recruiter") === "People & HR", "finance and people roles");
+assert(categorise("Security Operations Engineer") === "Engineering", "an engineer stays in Engineering");
 // Roles that merely mention AI or data are engineering, not Data & AI.
 assert(
   categorise("Senior Frontend Engineer (Next.js & React, AI-Native)") === "Engineering",
@@ -264,6 +365,7 @@ assert(normaliseEmploymentType("part-time") === "Part time", "part-time normalis
 assert(normaliseEmploymentType("Freelance") === "Contract", "freelance is Contract");
 assert(normaliseEmploymentType("Internship") === "Internship", "internship kept");
 assert(normaliseEmploymentType(null) === null, "null stays null");
+assert(normaliseEmploymentType("SALARIED_FT") === "Full time" && normaliseEmploymentType("fulltime_permanent") === "Full time", "rippling and recruitee types");
 assert(normaliseEmploymentType("Permanent Staff") === null, "unrecognised value is dropped, not guessed");
 assert(
   EMPLOYMENT_TYPES.includes(normaliseEmploymentType("Full Time")),
@@ -310,6 +412,7 @@ assert(
   freeTitle("Senior Engineer - Backend", "Acme", "acme") === "Senior Engineer - Backend",
   "a dash separating a role qualifier is NOT treated as a company marker"
 );
+assert(freeTitle("Growth Lead, hireEZ", "hireEZ", "hiretual-3") === "Growth Lead", "a slug unlike the name still hides the name");
 // The company pass derives slugs from domains, which are concatenated.
 assert(
   freeTitle("Staff Software Engineer - Capital One", "Capitalone", "capitalone") ===

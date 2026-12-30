@@ -296,6 +296,13 @@
       "apply": "应用"
     },
     "review": {
+      "now": "当前",
+      "before": "修改前",
+      "suggested": "建议改为",
+      "applyAll": "全部应用（{count}）",
+      "undo": "撤销",
+      "undoAria": "撤销此修复：{fix}",
+      "editYourself": "请在“定制简历”标签页中自行修改此处。",
       "suggestions": "建议",
       "inSection": "位于{section}",
       "strengths": "优点",

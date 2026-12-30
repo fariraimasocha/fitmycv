@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 import { defineModel } from "@/utils/connect";
 
-// Shared pool of remote jobs crawled from company ATS pages (greenhouse, lever,
-// ashby and friends). Unlike JobDigestItem these rows belong to nobody: one
+// Shared pool of jobs crawled from company ATS pages (greenhouse, lever, ashby
+// and friends), of every type and location. Unlike JobDigestItem these rows belong to nobody: one
 // crawl, every user reads the same collection. Gating happens at read time in
 // lib/job-crawler.js (publicJob), never here.
 const jobSchema = new mongoose.Schema(
@@ -30,8 +30,7 @@ const jobSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
-    // "greenhouse" | "lever" | "ashby" | "workable" | "smartrecruiters" |
-    // "workday" | "company" (the employer's own career domain).
+    // One of FEED_SOURCES in lib/job-crawler.js, or "treg".
     source: {
       type: String,
     },
@@ -46,11 +45,17 @@ const jobSchema = new mongoose.Schema(
     },
     // Extracted from the page text; null whenever the posting doesn't say.
     location: { type: String, default: null },
+    // ISO code in lowercase, null when the feed names no country we know.
+    country: { type: String, default: null },
     salary: { type: String, default: null },
     employmentType: { type: String, default: null },
     snippet: {
       type: String,
     },
+    // The full posting text, for matching and for reading the job without a
+    // second visit. It names the employer, so publicJob never passes it on.
+    // List queries leave it out: it is most of the document.
+    description: { type: String },
     // Only set when the source actually told us. null is common and honest.
     postedAt: {
       type: Date,
@@ -69,5 +74,7 @@ const jobSchema = new mongoose.Schema(
 jobSchema.index({ crawledAt: 1 }, { expireAfterSeconds: 30 * 24 * 60 * 60 });
 // Backs the category filter, which is the one that actually narrows the list.
 jobSchema.index({ category: 1, crawledAt: -1 });
+// One board's stored postings, read on every visit to find the closed ones.
+jobSchema.index({ source: 1, companySlug: 1 });
 
 export default defineModel("Job", jobSchema);

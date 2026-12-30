@@ -1,7 +1,5 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
-import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import {
   ArrowRightIcon,
@@ -10,6 +8,7 @@ import {
   MagicWandIcon,
   SparkleIcon,
   SpinnerGapIcon,
+  ArrowCounterClockwiseIcon,
 } from "@phosphor-icons/react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
 import { CATEGORIES } from "@/lib/ats/rules";
+import { canApply, isApplied, reverseFix } from "@/lib/review-fixes";
 import { cn } from "@/lib/utils";
 
 // Ported from Reactive Resume's ATS report (report-view, score-header,
@@ -285,7 +285,7 @@ function JdCoverage({ coverage }) {
   );
 }
 
-function FixesCard({ recommendations, onApplyFix, applyingFix, appliedFixes, locked }) {
+function FixesCard({ recommendations, onApplyFix, applyingFix, appliedFixes, locked, reviewing }) {
   const t = useTranslations("tailor.ats");
   return (
     <div className={cn("space-y-3 p-3", CARD)}>
@@ -313,7 +313,7 @@ function FixesCard({ recommendations, onApplyFix, applyingFix, appliedFixes, loc
                     size="sm"
                     variant="outline"
                     className="h-control-sm shrink-0 px-3 text-xs"
-                    disabled={Boolean(applyingFix)}
+                    disabled={Boolean(applyingFix) || reviewing}
                     aria-busy={applying}
                     aria-label={t("fixes.applyAria", { fix: rec })}
                     onClick={() => onApplyFix(rec)}
@@ -331,34 +331,88 @@ function FixesCard({ recommendations, onApplyFix, applyingFix, appliedFixes, loc
   );
 }
 
-function AiReviewResults({ review }) {
+/** One suggestion: the line as it is now, the new line, and a button to swap them. */
+function SuggestionRow({ suggestion, cv, onFixes, busy }) {
   const t = useTranslations("tailor.ats");
+  const applied = isApplied(cv, suggestion);
+  const actionable = applied || canApply(cv, suggestion);
+  return (
+    <li className={cn("space-y-2 p-3", CARD)}>
+      <div className="flex items-start gap-2">
+        <span className={cn("mt-2 size-2 shrink-0 rounded-full", IMPACT[suggestion.impact].dot)} aria-hidden="true" />
+        <p className="min-w-0 flex-1 text-sm leading-snug">{suggestion.issue}</p>
+        <Badge variant="secondary" className="shrink-0">
+          {t(`impact.${suggestion.impact}`)}
+        </Badge>
+      </div>
+      {suggestion.section && <p className="text-xs text-muted-foreground">{t("review.inSection", { section: suggestion.section })}</p>}
+      {suggestion.original && (
+        <div className="space-y-1">
+          <p className="text-xs font-medium text-muted-foreground">{applied ? t("review.before") : t("review.now")}</p>
+          <p className="text-sm leading-normal break-words text-muted-foreground">{suggestion.original}</p>
+        </div>
+      )}
+      {suggestion.rewrite && (
+        <div className="space-y-1 rounded bg-[var(--landing-paper-soft)] p-2">
+          <p className="text-xs font-medium text-muted-foreground">{applied ? t("review.now") : t("review.suggested")}</p>
+          <p className="text-sm leading-normal break-words text-foreground">{suggestion.rewrite}</p>
+        </div>
+      )}
+      {actionable ? (
+        <div className="flex items-center justify-end gap-3">
+          {applied && (
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--landing-success)]">
+              <CheckCircleIcon weight="fill" aria-hidden="true" />
+              {t("fixes.applied")}
+            </span>
+          )}
+          {/* One button for both states, so keyboard focus stays put after a click. */}
+          <Button
+            type="button"
+            size="sm"
+            variant={applied ? "ghost" : "outline"}
+            className="h-control-sm shrink-0 px-3 text-xs"
+            disabled={busy}
+            aria-label={t(applied ? "review.undoAria" : "fixes.applyAria", { fix: suggestion.issue })}
+            onClick={() => onFixes([applied ? reverseFix(suggestion) : suggestion], { undo: applied })}
+          >
+            {applied ? <ArrowCounterClockwiseIcon /> : <MagicWandIcon />}
+            {applied ? t("review.undo") : t("fixes.apply")}
+          </Button>
+        </div>
+      ) : (
+        <p className="text-xs leading-normal text-muted-foreground">{t("review.editYourself")}</p>
+      )}
+    </li>
+  );
+}
+
+function AiReviewResults({ review, cv, onFixes, busy }) {
+  const t = useTranslations("tailor.ats");
+  const open = review.suggestions.filter((suggestion) => canApply(cv, suggestion));
   return (
     <div className="space-y-3">
       {review.summary && <p className="text-sm leading-normal text-muted-foreground">{review.summary}</p>}
       {review.suggestions.length > 0 && (
         <div className="space-y-2">
-          <h5 className="text-sm font-semibold">{t("review.suggestions")}</h5>
+          <div className="flex min-h-control-sm flex-wrap items-center justify-between gap-2">
+            <h5 className="text-sm font-semibold">{t("review.suggestions")}</h5>
+            {open.length > 0 && (
+              <Button type="button" size="sm" disabled={busy} onClick={() => onFixes(open)}>
+                <MagicWandIcon />
+                {t("review.applyAll", { count: open.length })}
+              </Button>
+            )}
+          </div>
           <ul className="space-y-2">
             {review.suggestions.map((suggestion) => (
-              <li key={`${suggestion.section ?? ""}:${suggestion.issue}`} className={cn("space-y-2 p-3", CARD)}>
-                <div className="flex items-start gap-2">
-                  <span
-                    className={cn("mt-2 size-2 shrink-0 rounded-full", IMPACT[suggestion.impact].dot)}
-                    aria-hidden="true"
-                  />
-                  <p className="min-w-0 flex-1 text-sm leading-snug">{suggestion.issue}</p>
-                  <Badge variant="secondary" className="shrink-0">
-                    {t(`impact.${suggestion.impact}`)}
-                  </Badge>
-                </div>
-                {suggestion.section && <p className="text-xs text-muted-foreground">{t("review.inSection", { section: suggestion.section })}</p>}
-                {suggestion.rewrite && (
-                  <p className="rounded bg-[var(--landing-paper-soft)] p-2 text-xs leading-normal text-muted-foreground">
-                    {suggestion.rewrite}
-                  </p>
-                )}
-              </li>
+              <SuggestionRow
+                key={`${suggestion.section ?? ""}:${suggestion.issue}`}
+                suggestion={suggestion}
+                cv={cv}
+                onFixes={onFixes}
+                busy={busy}
+              />
             ))}
           </ul>
         </div>
@@ -407,28 +461,8 @@ function AiReviewResults({ review }) {
   );
 }
 
-function AiReviewCard({ cv, jobData, findings }) {
+function AiReviewCard({ cv, jobData, findings, review, onFixes, applyingFix }) {
   const t = useTranslations("tailor.ats");
-  const review = useMutation({
-    mutationFn: async () => {
-      const res = await fetch("/api/ats-review", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          cv,
-          jobData,
-          findings: findings.map((f) => ({ code: f.code, severity: f.severity, message: f.title })),
-        }),
-      });
-      if (!res.ok) {
-        const failure = await res.json().catch(() => ({}));
-        throw new Error(failure.error || t("review.error"));
-      }
-      return (await res.json()).data;
-    },
-    onError: (error) => toast.error(error.message),
-  });
-
   return (
     <div className={cn("space-y-3 p-3", CARD)}>
       <div className="flex items-center gap-2">
@@ -443,11 +477,11 @@ function AiReviewCard({ cv, jobData, findings }) {
           ? t("review.sendsWithJob")
           : t("review.sends")}
       </p>
-      <Button size="sm" disabled={review.isPending || !cv} onClick={() => review.mutate()}>
+      <Button size="sm" variant={review.data ? "outline" : "default"} disabled={review.isPending || Boolean(applyingFix) || !cv} onClick={() => review.mutate({ cv, findings })}>
         {review.isPending ? <SpinnerGapIcon className="animate-spin" /> : <SparkleIcon />}
         {review.isPending ? t("review.reviewing") : review.data ? t("review.runAgain") : t("review.run")}
       </Button>
-      {review.data && <AiReviewResults review={review.data} />}
+      {review.data && <AiReviewResults review={review.data} cv={cv} onFixes={onFixes} busy={Boolean(applyingFix)} />}
     </div>
   );
 }
@@ -458,6 +492,8 @@ export default function ATSScoreCard({
   preScore,
   cv,
   jobData,
+  review,
+  onReviewFixes,
   onApplyFix,
   applyingFix = null,
   appliedFixes = [],
@@ -507,9 +543,17 @@ export default function ATSScoreCard({
           applyingFix={applyingFix}
           appliedFixes={appliedFixes}
           locked={locked}
+          reviewing={review.isPending}
         />
       )}
-      <AiReviewCard cv={cv} jobData={jobData} findings={findings} />
+      <AiReviewCard
+        cv={cv}
+        jobData={jobData}
+        findings={findings}
+        review={review}
+        onFixes={onReviewFixes}
+        applyingFix={applyingFix}
+      />
       <p className="text-xs leading-normal text-muted-foreground">
         {t("footer")}
       </p>

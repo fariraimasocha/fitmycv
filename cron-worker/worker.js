@@ -5,6 +5,7 @@ const JOBS = {
   "0 20 * * *": ["/api/cron/jobs-crawl"],
   "0 * * * *": ["/api/cron/nurture"],
   "0 9 * * *": ["/api/cron/autopilot"],
+  "30 */2 * * *": ["/api/cron/jobs-crawl?feedsOnly=1"],
 };
 
 export default {

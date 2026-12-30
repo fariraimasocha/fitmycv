@@ -33,6 +33,7 @@ import {
   DashboardPanelHeader,
 } from "@/components/dashboard";
 import { AutopilotActivity } from "./AutopilotActivity";
+import { SavedAnswers } from "./SavedAnswers";
 import { useAutopilot, useDisconnectGmail, useUpdateAutopilot } from "./hooks";
 
 function HowItWorks({ lastRunAt, hidden }) {
@@ -329,6 +330,7 @@ export function AutopilotPanel() {
         gmail={gmail}
         hasCv={hasCv}
       />
+      <SavedAnswers />
       <AutopilotActivity />
     </DashboardPageShell>
   );

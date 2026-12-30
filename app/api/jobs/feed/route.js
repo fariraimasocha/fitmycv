@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { connectDB } from "@/utils/connect";
 import Job from "@/models/Job";
+import { getServerPricing } from "@/lib/server-pricing";
 import { publicJob, CATEGORIES, EMPLOYMENT_TYPES } from "@/lib/job-crawler";
 
 const PAGE_SIZE = 20;
@@ -49,7 +50,7 @@ export async function GET(request) {
     if (remoteOnly) filter.remote = true;
     if (paidOnly) filter.salary = { $ne: null };
 
-    const [docs, total] = await Promise.all([
+    const [docs, total, { lifetime }] = await Promise.all([
       Job.find(filter)
         .select("-description")
         // crawledAt, not postedAt: only ~35% of ATS pages expose a real
@@ -60,6 +61,7 @@ export async function GET(request) {
         .limit(PAGE_SIZE)
         .lean(),
       Job.countDocuments(filter),
+      getServerPricing(),
     ]);
 
     return Response.json({
@@ -68,6 +70,8 @@ export async function GET(request) {
       page,
       hasMore: page * PAGE_SIZE < total,
       isPremium,
+      // Regional, from the visitor's country, for the unlock button.
+      lifetimePrice: lifetime.price,
       categories: CATEGORIES,
       employmentTypes: EMPLOYMENT_TYPES,
     });

@@ -444,7 +444,7 @@ export default function JobsBrowser({
                 href={upgradeHref}
                 className="dashboard-primary-btn dashboard-primary-btn-sm w-full sm:w-auto"
               >
-                Unlock all jobs
+                Unlock all jobs for ${data.lifetimePrice}
               </Link>
             </div>
           )}

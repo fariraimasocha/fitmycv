@@ -72,7 +72,7 @@ export const atsResumeChecker = {
     },
     {
       q: "What is a good ATS match score?",
-      a: "As a rule of thumb, 75% and above means you are covering the posting's core vocabulary, 50 to 75% means a tailoring pass is worth the twenty minutes, and below 50% usually means either your CV is generic or the role is a genuine stretch. Treat it as a signal, not a grade.",
+      a: "As a rule of thumb, 75% and above means you are covering the posting's core vocabulary, 50 to 75% means a tailoring pass is worth the twenty minutes, and below 50% usually means either your CV is generic or the role is a genuine stretch. Treat it as a signal, not a grade. On this checker the median first score is 59%.",
     },
     {
       q: "Can ChatGPT check my resume for ATS?",
@@ -96,6 +96,26 @@ export const atsResumeChecker = {
     },
   ],
   blocks: [
+    // Numbers from PostHog ats_check_completed events, mode "match", bots excluded,
+    // 16 Sep to 30 Dec 2026. Only the score and term counts are sent, never the CV.
+    // ponytail: hand-copied snapshot. Rerun the query and update the date to refresh.
+    { h2: "What CVs score on this checker" },
+    {
+      p: "From 16 September to 30 December 2026, 429 people checked a CV here. Counting only the first check each time someone opened the page (701 checks), this is how they scored:",
+    },
+    {
+      table: {
+        head: ["Score", "Share of first checks"],
+        rows: [
+          ["Under 50%", "38%"],
+          ["50% to 74%", "30%"],
+          ["75% or more", "32%"],
+        ],
+      },
+    },
+    {
+      p: "The median was 59%. The checker reads up to 24 terms each posting leans on most, and the median CV was missing 10 of them. In the 174 visits with more than one check, the median went from 56% on the first check to 67.5% on the last. Some of that is edits and some is people trying a different posting. We only receive the score and the counts, so we cannot tell which.",
+    },
     { h2: "What this checker actually measures" },
     {
       p: "Paste a job description and upload your CV. You get up to three readings and a short list of fixes:",
@@ -128,7 +148,7 @@ export const atsResumeChecker = {
         "**Spell out acronyms both ways.** Write \"search engine optimisation (SEO)\" so a literal search for either form finds you.",
         "**Move the relevant evidence up.** A perfect match buried in your third role does less than a partial match in your first two bullets.",
         "**Put keywords inside bullets, not just in a skills list.** A skills list is a claim; a bullet with a number is proof.",
-        "**Then re-run the check.** Two or three passes usually moves a 40% into the 70s without inventing anything.",
+        "**Then re-run the check.** When people checked more than once in a visit, the median score rose from 56% on the first check to 67.5% on the last.",
       ],
     },
 

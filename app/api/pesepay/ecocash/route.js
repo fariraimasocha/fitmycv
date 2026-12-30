@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import mongoose from "mongoose";
 import { auth } from "@/lib/auth";
 import { connectDB } from "@/utils/connect";
@@ -94,6 +94,8 @@ export async function POST(request) {
     phone,
     referenceNumber: tx.referenceNumber,
     providerStatus: tx.transactionStatus,
+    analytikaVisitorId: (await cookies()).get("ml_vid")?.value,
+    analytikaSessionId: (await cookies()).get("ml_sid")?.value,
   });
 
   return Response.json({ data: { paymentId: String(reference) } }, { status: 201 });

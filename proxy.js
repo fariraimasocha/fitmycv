@@ -111,7 +111,7 @@ const handler = auth(async (authRequest) => {
   if (authRequest.auth?.user && path === "/dashboard" && searchParams.get("checkout") === "pending") {
     const plan = searchParams.get("plan") ?? "lifetime";
     const target = plan === "ecocash"
-      ? "/dashboard/upgrade"
+      ? "/dashboard/upgrade?pay=ecocash"
       : `/api/polar/checkout?plan=${encodeURIComponent(plan)}`;
     return applyGeoCookies(request, NextResponse.redirect(new URL(target, request.nextUrl)));
   }

@@ -15,6 +15,7 @@ const STEP_IMAGES = ["/landing/job-link.png", "/landing/tailored-cv.png", "/land
 // feed the HowTo schema, so what people read matches what search engines get.
 export default function PublicHowItWorks() {
   const t = useTranslations("landing.howItWorks");
+  const tPage = useTranslations("pages.howItWorks");
   const tHero = useTranslations("landing.hero");
   const steps = getHomeSteps(useLocale());
   const { active, props, panelProps } = useTabs(steps.length, (index) =>
@@ -40,11 +41,12 @@ export default function PublicHowItWorks() {
           {step.title}
         </button>)}
       </div>
-      <div className="mt-10 flex justify-center">
+      <div className="mt-10 flex flex-col items-center gap-2">
         <Link href="/#start-tailoring" className="landing-primary-btn feature-cta" onClick={() => trackEvent("how_it_works_cta")}>
           {tHero("tailorCta")}
           <ArrowRightIcon size={18} aria-hidden="true" className="rtl:-scale-x-100" />
         </Link>
+        <Link href="/how-it-works" className="public-text-link">{tPage("seeAll")}</Link>
       </div>
     </div>
   </section>;

@@ -167,6 +167,7 @@ const DIRECTORY_BADGES = [
 export default function Footer({ directoryBadges = false }) {
   const t = useTranslations("landing.footer");
   const r = useTranslations("landing.redesign");
+  const h = useTranslations("header");
 
   return (
     <footer className="public-footer">
@@ -332,7 +333,7 @@ export default function Footer({ directoryBadges = false }) {
           <div className="public-footer-links">
             {columns.filter((column) => ["product", "freeTools", "resources", "company"].includes(column.key)).map((column) => (
               <div key={column.key}>
-                <FooterColumn heading={t(`headings.${column.key}`)} links={column.key === "product" ? [{ label: r("tracker"), href: "/job-tracker" }, ...column.links] : column.links} />
+                <FooterColumn heading={t(`headings.${column.key}`)} links={column.key === "product" ? [{ label: h("howItWorks"), href: "/how-it-works" }, { label: r("tracker"), href: "/job-tracker" }, ...column.links] : column.links} />
               </div>
             ))}
           </div>

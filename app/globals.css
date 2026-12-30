@@ -2584,6 +2584,27 @@ body:has(.dashboard-shell) .rounded-md:not(.rounded-full):not([data-cv-color] *)
   .steps-tabs button { flex-direction: column; gap: 8px; font-size: 14px; }
 }
 
+/* How it works page: the step index in the hero, and small previews for the
+   steps that have no screenshot. They sit in the same frame as the real ones. */
+.how-index { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 32px; margin-top: clamp(40px,5vw,64px); }
+.how-index li { border-top: 1px solid var(--landing-line); }
+.how-index a { display: flex; align-items: center; gap: 14px; min-height: 72px; font-family: var(--font-outfit); font-size: 18px; font-weight: 600; color: var(--landing-ink); }
+.how-index a:hover { color: var(--landing-accent-dark); }
+.how-index a:focus-visible { outline: 2px solid var(--landing-ink); outline-offset: 2px; }
+.how-preview { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 340px; padding: clamp(20px,4vw,48px); border-radius: 10px; background: var(--landing-surface); color: var(--landing-ink); font-size: 15px; }
+.how-preview-title { font-family: var(--font-serif), Georgia, serif; font-size: 32px; line-height: 1.1; text-align: center; }
+.how-preview-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--landing-primary); border-radius: 8px; background: var(--landing-primary); color: var(--landing-on-primary); font-size: 14px; font-weight: 600; }
+.how-preview-btn-quiet { border-color: var(--landing-line); background: transparent; color: var(--landing-ink); }
+.how-preview-field { padding: 11px 14px; border: 1px solid var(--landing-line); border-radius: 8px; color: var(--landing-ink-soft); font-size: 14px; }
+.how-preview-note { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--landing-ink-soft); font-size: 13px; }
+.how-preview-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 200px; padding: 24px; border: 1px dashed var(--landing-line); border-radius: 10px; text-align: center; }
+.how-preview-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--landing-accent-soft); color: var(--landing-accent-dark); }
+.how-preview-job { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border: 1px solid var(--landing-line); border-radius: 10px; }
+.how-preview-job strong { display: block; font-weight: 600; }
+.how-preview-job .how-preview-note { justify-content: flex-start; margin-top: 4px; }
+@media (max-width: 768px) { .how-index { grid-template-columns: minmax(0,1fr); } .how-index a { min-height: 56px; } }
+@media (max-width: 480px) { .how-preview-job { flex-direction: column; align-items: stretch; } }
+
 /* Free tools bento: a 4 by 2 grid. The ATS tile takes a 2 by 2 block and
    shows sample output; the match tile runs wide; two small tiles finish it.
    Raised surface plus a thin line, coral only for missing terms and hover. */

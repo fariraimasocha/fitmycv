@@ -39,6 +39,8 @@ import {
   DashboardTabBar,
 } from "@/components/dashboard";
 import { printDocument } from "@/utils/print-document";
+import { downloadDocx } from "@/utils/docx";
+import { WordButton } from "@/components/ui/download-button";
 import { buildPdfFilename } from "@/utils/pdf-filename";
 import {
   DEFAULT_TEMPLATE,
@@ -338,8 +340,8 @@ function MyResumePageInner() {
   const storedData = useMemo(() => buildResumeData(source), [source]);
   const previewData = liveValues ? buildResumeData(liveValues) : storedData;
 
-  const handleDownload = () => {
-    printDocument({
+  const handleDownload = (save) => {
+    save({
       kind: "cv",
       data: previewData,
       template: selectedTemplate,
@@ -424,12 +426,13 @@ function MyResumePageInner() {
                 Save in the sticky bar is the primary action. */}
             <button
               type="button"
-              onClick={handleDownload}
+              onClick={() => handleDownload(printDocument)}
               className="dashboard-secondary-btn"
             >
               <DownloadSimpleIcon size={16} aria-hidden="true" />
               {t("downloadPdf")}
             </button>
+            <WordButton onClick={() => handleDownload(downloadDocx)} />
             {!isDraft && savedCV && (
               <Link href="/dashboard/jobs" className="dashboard-secondary-btn">
                 <BriefcaseIcon size={16} aria-hidden="true" />

@@ -1,7 +1,8 @@
 import { auth } from "@/lib/auth";
 import { sanitizeExtractedText } from "@/utils/pdf-parser";
 import { parseResumeFromResponse } from "@/utils/resume-parser";
-import { chat, MODEL_FAST } from "@/lib/groq";
+import { chat, MODEL_FAST, MODEL_SMART } from "@/lib/groq";
+import { checkDates, dateProblems } from "@/lib/cv-facts";
 import { groqRateLimited, tooManyRequests } from "@/lib/rate-limit";
 
 const MIN_TEXT_LENGTH = 100;
@@ -56,6 +57,10 @@ Use this exact schema:
 Rules:
 - Extract ALL information from the resume text
 - For dates, use "YYYY-MM" format when possible, or keep the original format
+- Every role has its own dates. Copy the dates printed with that role, and never carry one role's dates over to another
+- If the text lists all the dates together, away from the roles, match them up in order: first role, first dates
+- When a role is current ("Present", "Current", "to date"), "endDate" is "Present". Never leave it empty
+- If a role shows no dates, use empty strings. Never guess a date
 - "label" is the person's job title or professional headline
 - "highlights" should be an array of bullet points / achievements for each role
 - Group skills by category (e.g. "Programming Languages", "Frameworks", "Tools")
@@ -95,22 +100,47 @@ export async function POST(request) {
       );
     }
 
-    const completion = await chat({
-      model: MODEL_FAST,
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: rawText },
-      ],
-      temperature: 0.1,
-      max_tokens: 4096,
+    const read = async (model, note = "") => {
+      const completion = await chat({
+        model,
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: `${rawText}${note}` },
+        ],
+        response_format: { type: "json_object" },
+        temperature: 0.1,
+        max_tokens: 8192,
+      });
+      return parseResumeFromResponse(completion.choices[0]?.message?.content || "");
+    };
+
+    // Retry once: the model occasionally returns truncated or malformed JSON.
+    let parsed = await read(MODEL_FAST).catch((error) => {
+      // Groq answers 400 when its JSON mode produced broken JSON. Worth a retry.
+      if (error?.status && error.status !== 400) throw error;
+      console.warn("Resume parse failed, retrying:", error.message);
+      return read(MODEL_SMART);
     });
 
-    const responseText = completion.choices[0]?.message?.content;
-    if (!responseText) {
-      return Response.json({ error: "Couldn't read your CV. Try again, or upload a different PDF." }, { status: 500 });
+    // The model has put one job's dates on every job. When the text does not
+    // back a date up, ask the stronger model once, then keep the better answer.
+    const problems = dateProblems(parsed, rawText);
+    if (problems.length) {
+      console.warn(`Resume parse: ${problems.length} date(s) not backed by the CV text, retrying`);
+      const wrong = problems.map(({ section, i, field, value }) => `- ${section} entry ${i + 1}: ${field} "${value}"`);
+      const second = await read(
+        MODEL_SMART,
+        `\n\n---\nAn earlier attempt at this resume got these dates wrong. Read each entry's own dates again:\n${wrong.join("\n")}`,
+      ).catch((error) => {
+        console.warn("Resume date retry failed:", error?.status ?? error.message);
+        return null;
+      });
+      if (second && second.work.length >= parsed.work.length && dateProblems(second, rawText).length < problems.length) {
+        parsed = second;
+      }
     }
-
-    const parsed = parseResumeFromResponse(responseText);
+    // Whatever is still unsupported is emptied, so My CV asks for it.
+    parsed = checkDates(parsed, rawText);
 
     return Response.json({ data: parsed, rawText });
   } catch (error) {

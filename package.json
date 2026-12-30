@@ -18,6 +18,8 @@
     "check:unique": "node scripts/check-unique-info.mjs",
     "check:skill-guard": "node scripts/check-skill-guard.mjs",
     "check:tools": "node scripts/check-tools.mjs",
+    "check:cv-facts": "node scripts/check-cv-facts.mjs",
+    "eval:cv-flow": "node --env-file=.env.local scripts/cv-flow-eval.mjs",
     "check:ats-rules": "node scripts/check-ats-rules.mjs",
     "check:applications": "node scripts/check-applications.mjs",
     "check:cv-patch": "node scripts/check-cv-patch.mjs",

@@ -1,6 +1,9 @@
 import { auth } from "@/lib/auth";
 import { requirePremium } from "@/lib/paywall";
 import { parseTailorResponse } from "@/utils/tailor-parser";
+import { cvToText } from "@/lib/ats/rules";
+import { lockFacts, pointsOf } from "@/lib/cv-facts";
+import { keepClaimedSkills } from "@/lib/skill-guard";
 import { mapCertifications, mapReferences } from "@/utils/resume-parser";
 import { chat, MODEL_SMART } from "@/lib/groq";
 
@@ -9,23 +12,24 @@ const SYSTEM_PROMPT = `You edit an already tailored CV to apply ONE specific ATS
 Return ONLY valid JSON with this exact structure:
 {
   "cv": {
-    "basics": { "name": "...", "label": "...", "email": "...", "phone": "...", "summary": "...", "location": "...", "profiles": [{ "network": "...", "url": "..." }] },
-    "work": [{ "company": "...", "position": "...", "location": "...", "startDate": "...", "endDate": "...", "highlights": ["..."] }],
-    "education": [{ "institution": "...", "studyType": "...", "area": "...", "startDate": "...", "endDate": "..." }],
+    "basics": { "label": "...", "summary": "..." },
+    "work": [{ "id": 0, "highlights": [{ "from": 0, "text": "..." }] }],
     "skills": [{ "name": "Category", "keywords": ["skill1"] }]
   },
   "changes": ["Plain sentence naming what you changed and where"]
 }
 
 Rules:
-- Return the COMPLETE CV, including every section, every work entry, and every highlight you did not touch, byte-identical where untouched.
+- Return only what you changed. Leave out "basics", "work" or "skills" when you did not touch it, and leave out every work entry you did not touch.
+- "id" is the id of the work entry in the current CV. For an entry you changed, return ALL of its highlights, with the untouched ones exactly as they were. "from" is the number of the current highlight each one comes from. Never add a highlight that has no current one behind it: it is deleted.
+- If you change skills, return the complete skills list.
 - Change only what the recommendation asks for. Touch as few fields as possible.
 - Never invent employers, projects, dates, numbers, skills, or experience the candidate does not already have. If the recommendation asks for experience that is not in the CV, reframe the closest genuine experience in the job's vocabulary instead, and say so in "changes".
 - Never change names, dates, employers, job titles, or institutions.
 - Preserve every real number already in the CV.
 - Highlights stay single plain sentences with no leading bullets or dashes.
 - If the recommendation is about page count or length, cut the weakest, least job-relevant highlights rather than shortening every line.
-- If the recommendation cannot be applied honestly, return the CV unchanged and explain why in "changes".
+- If the recommendation cannot be applied honestly, return an empty "cv" object and explain why in "changes".
 - List every edit in "changes", one short sentence each.`;
 
 export async function POST(request) {
@@ -48,7 +52,14 @@ export async function POST(request) {
     }
 
     const userMessage = `## Current tailored CV
-${JSON.stringify(tailoredCV, null, 2)}
+${JSON.stringify({
+  ...tailoredCV,
+  work: (tailoredCV.work || []).map(({ description, ...role }, id) => ({
+    id,
+    ...role,
+    highlights: pointsOf(description).map((text, from) => ({ from, text })),
+  })),
+})}
 
 ## Target Job
 Title: ${jobData.title || ""}
@@ -63,7 +74,7 @@ ${(jobData.responsibilities || []).map((r) => `- ${r}`).join("\n")}
 ## Recommendation to apply
 ${recommendation}
 
-Apply this one recommendation and return the complete CV.`;
+Apply this one recommendation and return only what you changed.`;
 
     const completion = await chat({
       model: MODEL_SMART,
@@ -82,20 +93,12 @@ Apply this one recommendation and return the complete CV.`;
     }
 
     const parsed = parseTailorResponse(responseText);
-    const updatedCV = parsed.tailoredCV;
+    // Facts and every role the model left out come from the CV as it stands.
+    const updatedCV = lockFacts(parsed.tailoredCV, tailoredCV, jobData);
+    updatedCV.skills = keepClaimedSkills(updatedCV.skills, tailoredCV).skills;
     // The model never sees these as editable, so carry them over untouched.
     updatedCV.certifications = mapCertifications(tailoredCV);
     updatedCV.references = mapReferences(tailoredCV);
-
-    // The model occasionally returns a truncated CV. Dropping roles the user
-    // already had is worse than not applying the fix, so refuse instead.
-    const expectedRoles = (tailoredCV.work || []).length;
-    if (expectedRoles > 0 && (updatedCV.work || []).length < expectedRoles) {
-      return Response.json(
-        { error: "The fix came back incomplete. Try again." },
-        { status: 502 },
-      );
-    }
 
     let changes = [];
     try {
@@ -105,7 +108,7 @@ Apply this one recommendation and return the complete CV.`;
       changes = [];
     }
 
-    return Response.json({ data: { tailoredCV: updatedCV, changes } });
+    return Response.json({ data: { tailoredCV: updatedCV, changes, changed: cvToText(updatedCV) !== cvToText(tailoredCV) } });
   } catch (error) {
     console.error("ATS apply error:", error);
     return Response.json({ error: "Couldn't apply this fix. Try again." }, { status: 500 });

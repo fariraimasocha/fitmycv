@@ -25,7 +25,7 @@ function Highlighted({ text, terms }) {
  * The proof that tailoring did real work: a few of the user's own bullets,
  * before and after. Pairs come from lib/bullet-diff, never from the model.
  */
-export default function BeforeAfterCard({ pairs, titleKey = "title", droppedSkills }) {
+export default function BeforeAfterCard({ pairs, titleKey = "title", droppedSkills, rewrite }) {
   const t = useTranslations("tailor.beforeAfter");
   const [open, setOpen] = useState(true);
   if (!pairs?.length) return null;
@@ -40,6 +40,7 @@ export default function BeforeAfterCard({ pairs, titleKey = "title", droppedSkil
       >
         <span className="min-w-0">
           <span className="block font-outfit text-base font-semibold text-foreground">{t(titleKey)}</span>
+          {rewrite?.total > 0 && <span className="block text-sm text-foreground">{t("rewritten", rewrite)}</span>}
           <span className="block text-xs text-muted-foreground">{t("description", { count: pairs.length })}</span>
         </span>
         {open ? (

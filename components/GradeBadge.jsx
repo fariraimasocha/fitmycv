@@ -42,7 +42,7 @@ export function AtsScoreChip({ score, preScore, loading, className, onClick }) {
   const label = loading
     ? t("loading")
     : typeof score === "number"
-      ? typeof preScore === "number" && score > preScore
+      ? typeof preScore === "number" && score !== preScore
         ? t("scoreFrom", { preScore, score })
         : t("score", { score })
       : t("none");

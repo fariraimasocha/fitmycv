@@ -21,7 +21,8 @@
     },
     "pasteToggle": "或粘贴简历文本",
     "pasteLabel": "你的简历文本",
-    "pastePlaceholder": "在这里粘贴完整简历，从姓名到最近一份工作。"
+    "pastePlaceholder": "在这里粘贴完整简历，从姓名到最近一份工作。",
+    "missingDates": "我们无法确认 {count} 个职位的日期。请在“我的简历”中补充。"
   },
   "templatePicker": {
     "title": "选择模板",
@@ -277,12 +278,11 @@
     "capped": "由于存在阻断问题，分数受到上限限制：{title}",
     "toFix": "{count} 项待修复",
     "nothingToFix": "这里没有需要修复的内容。",
-    "notScored": "未评分",
     "nothingToSuggest": "没有建议。",
     "coverage": {
       "empty": "无法从该职位信息中提取出具体词语，它可能大多是套话。",
       "found": "找到 {matched}/{total} 个词语",
-      "note": "与分数分开计算。覆盖率不能预测任何结果。",
+      "note": "这些对应分数中的职位技能和关键词两部分。",
       "missing": "简历中没有",
       "matched": "已覆盖",
       "stuffed": "重复次数远多于职位信息中的使用次数：{terms}。大量重复可能被视为堆砌关键词。"
@@ -313,7 +313,7 @@
     },
     "checking": "正在检查你的简历…",
     "empty": "定制简历后，你的 ATS 检查结果会显示在这里。",
-    "footer": "此检查用于判断软件能否读取你简历中的信息：联系方式、各个部分和日期。它不能预测申请是否会被拒绝，任何工具都做不到。",
+    "footer": "这是 FitMyCV 自己的分数，根据你的简历和此职位计算得出。它不是雇主系统给出的分数，也不能预测申请是否会被拒绝。",
     "categories": {
       "contact": {
         "label": "联系方式",
@@ -329,7 +329,7 @@
       },
       "content": {
         "label": "文字",
-        "description": "给阅读者的建议。这些都不会影响分数。"
+        "description": "你的要点写得如何：数字、开头用词和长度。这会计入分数中的要点质量部分。"
       }
     },
     "findings": {
@@ -354,8 +354,8 @@
         "action": "至少添加城市和国家。"
       },
       "MALFORMED_URL": {
-        "title": "此链接缺少 https://。",
-        "action": "写出完整地址，包括 https://。"
+        "title": "这看起来不像网址。",
+        "action": "请检查是否有拼写错误。linkedin.com/in/yourname 这样的简短形式也可以。"
       },
       "NO_EXPERIENCE": {
         "title": "你的简历没有工作经历。",
@@ -420,9 +420,24 @@
       "EMPLOYMENT_GAP": {
         "title": "两个职位之间有超过六个月的空档。",
         "action": "有空档没关系。只有在你愿意时，才需要加一行简短说明。"
+      },
+      "REPEATED_DATES": {
+        "title": "两个或更多职位的日期相同。",
+        "action": "请与你的原始简历核对。如果你确实同时担任这些职位，保留即可。"
       }
     },
-    "aimFor": "目标是 80 分或以上，分数会变成绿色。"
+    "aimFor": "先从上面最低的一项开始。只有真正具备的技能才添加。",
+    "downFrom": "比 {preScore} 降低了 {delta}",
+    "parts": {
+      "title": "分数如何得出",
+      "skills": "简历中的职位技能",
+      "keywords": "简历中的职位关键词",
+      "experience": "年限与级别",
+      "readability": "软件可读性",
+      "bullets": "要点质量",
+      "weight": "占分数的 {weight}%"
+    },
+    "checksTitle": "可读性检查"
   },
   "jobMatch": {
     "levels": {
@@ -577,6 +592,7 @@
     "download": "下载 PDF"
   },
   "downloadButton": {
+    "word": "下载 Word",
     "errors": {
       "blocked": "浏览器拦截了 PDF 标签页。请允许此网站的弹出窗口后重试。",
       "storage": "无法准备你的 PDF。请在普通浏览器窗口中重试。"
@@ -678,7 +694,7 @@
       "sectionsAria": "定制简历的各个部分",
       "linkedin": "撰写 LinkedIn 消息",
       "peakKeywords": "已加入职位描述中的 {count} 个关键词。",
-      "peakScore": "ATS 分数从 {preScore} 提升到 <score></score>。",
+      "peakScore": "ATS 分数从 {preScore} 变为 <score></score>。",
       "peakBefore": "你的简历目前在这个职位上得分 {score}。完成后会显示新分数。",
       "peakLabel": "此职位的 ATS 分数",
       "nextLetter": "这个职位的求职信也已准备好。",
@@ -694,7 +710,8 @@
     "addedToApplications": "我们已将此职位添加到求职申请中，方便你跟踪。",
     "openApplications": "打开求职申请",
     "uploadCv": "上传简历",
-    "contactSupport": "联系客服"
+    "contactSupport": "联系客服",
+    "fixNotApplied": "你的简历中没有内容支持这项修复，因此我们保持原样。"
   },
   "tailoredList": {
     "title": "定制简历",
@@ -795,7 +812,8 @@
     "before": "修改前",
     "after": "修改后",
     "skillsKept": "列出的每项技能都来自你上传的简历。",
-    "skillsRemoved": "我们删除了 {count} 项你的简历没有提到的技能：{skills}。如果你确实具备，请在“我的简历”中添加后重新定制。"
+    "skillsRemoved": "我们删除了 {count} 项你的简历没有提到的技能：{skills}。如果你确实具备，请在“我的简历”中添加后重新定制。",
+    "rewritten": "已为此职位改写 {rewritten} 条要点，共 {total} 条。"
   },
   "whatNext": {
     "title": "下一步",

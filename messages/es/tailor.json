@@ -21,7 +21,8 @@
       "parsing": "Ordenando tu experiencia por secciones",
       "saving": "Preparando tus datos",
       "complete": "Listo. Revisa tus datos."
-    }
+    },
+    "missingDates": "{count, plural, one {No pudimos confirmar las fechas de un puesto. Añádelas en Mi CV.} other {No pudimos confirmar las fechas de # puestos. Añádelas en Mi CV.}}"
   },
   "templatePicker": {
     "title": "Elige una plantilla",
@@ -277,12 +278,11 @@
     "capped": "La puntuación tiene un tope por un problema bloqueante: {title}",
     "toFix": "{count} por corregir",
     "nothingToFix": "Nada que corregir aquí.",
-    "notScored": "Sin puntuar",
     "nothingToSuggest": "Nada que sugerir.",
     "coverage": {
       "empty": "No se pudo extraer ningún término concreto de esa oferta, así que puede que sea sobre todo texto genérico.",
       "found": "{matched} de {total} términos encontrados",
-      "note": "Se cuenta aparte de la puntuación. La cobertura no predice nada.",
+      "note": "Estas son las partes de habilidades y palabras clave de tu puntuación.",
       "missing": "No está en tu CV",
       "matched": "Ya cubierto",
       "stuffed": "Repetidos mucho más que en la oferta: {terms}. Repetir tanto puede parecer relleno de palabras clave."
@@ -313,7 +313,7 @@
     },
     "checking": "Comprobando tu CV…",
     "empty": "Tu comprobación ATS aparecerá aquí cuando adaptes tu CV.",
-    "footer": "Esto comprueba si un programa puede leer los datos de tu CV: información de contacto, secciones y fechas. No predice si una candidatura será rechazada, y ninguna herramienta puede hacerlo.",
+    "footer": "Esta es la puntuación propia de FitMyCV, calculada a partir de tu CV y esta oferta. No es la que da el sistema de una empresa, y no puede predecir si una candidatura será rechazada.",
     "categories": {
       "contact": {
         "label": "Datos de contacto",
@@ -329,7 +329,7 @@
       },
       "content": {
         "label": "Redacción",
-        "description": "Consejos para quien lo lee. Nada de esto afecta a la puntuación."
+        "description": "Cómo se leen tus viñetas: cifras, primeras palabras y longitud. Esto cuenta en la parte de calidad de las viñetas."
       }
     },
     "findings": {
@@ -354,8 +354,8 @@
         "action": "Añade al menos una ciudad y un país."
       },
       "MALFORMED_URL": {
-        "title": "A este enlace le falta https://.",
-        "action": "Escribe la dirección completa, con https://."
+        "title": "Esto no parece una dirección web.",
+        "action": "Revisa si hay un error. Una forma corta como linkedin.com/in/tunombre está bien."
       },
       "NO_EXPERIENCE": {
         "title": "Tu CV no muestra experiencia laboral.",
@@ -420,9 +420,24 @@
       "EMPLOYMENT_GAP": {
         "title": "Hay un hueco de más de seis meses entre dos puestos.",
         "action": "Un hueco no es un problema. Añade una línea breve sobre él solo si quieres."
+      },
+      "REPEATED_DATES": {
+        "title": "Dos o más puestos tienen las mismas fechas.",
+        "action": "Compáralas con tu CV original. Si tuviste ambos a la vez, déjalas así."
       }
     },
-    "aimFor": "Apunta a 80 o más. Ahí la puntuación se pone verde."
+    "aimFor": "Empieza por la parte más baja de arriba. Añade una habilidad que falta solo si de verdad la tienes.",
+    "downFrom": "Baja {delta} desde {preScore}",
+    "parts": {
+      "title": "Cómo se calcula esta puntuación",
+      "skills": "Habilidades del puesto en tu CV",
+      "keywords": "Palabras clave del puesto en tu CV",
+      "experience": "Años y nivel",
+      "readability": "Legible para el software",
+      "bullets": "Calidad de las viñetas",
+      "weight": "{weight} % de la puntuación"
+    },
+    "checksTitle": "Comprobaciones de legibilidad"
   },
   "jobMatch": {
     "levels": {
@@ -577,6 +592,7 @@
     "download": "Descargar PDF"
   },
   "downloadButton": {
+    "word": "Descargar Word",
     "errors": {
       "blocked": "Tu navegador bloqueó la pestaña del PDF. Permite las ventanas emergentes para este sitio e inténtalo de nuevo.",
       "storage": "No se pudo preparar tu PDF. Inténtalo de nuevo en una ventana normal del navegador."
@@ -694,7 +710,8 @@
       "saveTailored": "Guardar CV adaptado",
       "liveUpdates": "Se actualiza mientras escribes",
       "keywordsAdded": "Palabras clave añadidas desde la oferta"
-    }
+    },
+    "fixNotApplied": "Nada en tu CV respalda esta corrección, así que lo dejamos como está."
   },
   "tailoredList": {
     "title": "CV adaptados",
@@ -795,7 +812,8 @@
     "before": "Antes",
     "after": "Después",
     "skillsKept": "Cada habilidad de la lista viene del CV que subiste.",
-    "skillsRemoved": "Quitamos {count, plural, one {# habilidad} other {# habilidades}} que tu CV no menciona: {skills}. Si las tienes, añádelas en Mi CV y vuelve a adaptar."
+    "skillsRemoved": "Quitamos {count, plural, one {# habilidad} other {# habilidades}} que tu CV no menciona: {skills}. Si las tienes, añádelas en Mi CV y vuelve a adaptar.",
+    "rewritten": "{rewritten} de {total} viñetas reescritas para este puesto."
   },
   "whatNext": {
     "title": "Qué sigue",

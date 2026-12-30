@@ -40,6 +40,7 @@ import JobRequirementsCard from "@/components/JobRequirementsCard";
 import CvHealthCard from "@/components/CvHealthCard";
 import BeforeAfterCard from "@/components/BeforeAfterCard";
 import { changedBullets } from "@/lib/bullet-diff";
+import { applyReviewFixes } from "@/lib/review-fixes";
 import JobMatchScoreCard from "@/components/JobMatchScoreCard";
 import { ResumeTemplate } from "@/components/ResumePreview";
 import ResumeForm from "@/components/ResumeForm";
@@ -195,6 +196,7 @@ function Tailor() {
   const { data: session } = useSession();
   const t = useTranslations("tailor.tailorPage");
   const tNext = useTranslations("tailor.whatNext");
+  const tAts = useTranslations("tailor.ats");
   const jobInputTabs = JOB_INPUT_TABS.map((key) => ({ key, label: t(`inputTabs.${key}`) }));
   const mobileTabs = MOBILE_TABS.map((tab) => ({ ...tab, label: t(`mobileTabs.${tab.id}`) }));
   const resultTabs = RESULT_TABS.map((tab) => ({ ...tab, label: t(`resultTabs.${tab.id}`) }));
@@ -267,6 +269,10 @@ function Tailor() {
     getServerRecentJobUrls,
   );
   const tailorRef = useRef(null);
+  // Review fixes apply instantly, so clicks can outrun the network. Saves go
+  // out one at a time, and only the newest score check may land.
+  const saveQueue = useRef(Promise.resolve());
+  const latestScoreRun = useRef(0);
 
   // ATS free tools stash the posting in sessionStorage. Read and clear it after
   // mount, so the server render and the first client render agree.
@@ -379,6 +385,28 @@ function Tailor() {
     templateMutation.mutate({ template: selectedTemplate, templateStyle: normalized });
   };
 
+  // Lives here rather than in the ATS tab, so the review is still there after
+  // a look at the CV tab.
+  const reviewMutation = useMutation({
+    mutationFn: async ({ cv, findings }) => {
+      const res = await fetch("/api/ats-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cv,
+          jobData,
+          findings: findings.map((f) => ({ code: f.code, severity: f.severity, message: f.title })),
+        }),
+      });
+      if (!res.ok) {
+        const failure = await res.json().catch(() => ({}));
+        throw new Error(failure.error || tAts("review.error"));
+      }
+      return (await res.json()).data;
+    },
+    onError: (error) => toast.error(error.message),
+  });
+
   const extractMutation = useMutation({
     // input is { url } or { text }
     mutationFn: async (input) => {
@@ -424,6 +452,7 @@ function Tailor() {
       setFixPairs([]);
       setWhyThisRole(null);
       setAppliedFixes([]);
+      reviewMutation.reset();
       trackEvent("job_requirements_extracted", {
         has_company: Boolean(result.data?.company),
         has_job_title: Boolean(result.data?.title),
@@ -631,6 +660,7 @@ function Tailor() {
       setActiveTab("cv");
       setWhyThisRole(null);
       setAppliedFixes([]);
+      reviewMutation.reset();
       setFixGain(0);
       const pairs = changedBullets(
         cachedReferenceCV,
@@ -799,16 +829,23 @@ function Tailor() {
 
   const persistTailoredCV = (patch) => {
     if (!savedId) return;
-    fetch(`/api/tailored-cv/${savedId}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patch),
-    })
-      .then(() => queryClient.invalidateQueries({ queryKey: ["tailored-cv", savedId] }))
-      .catch(() => {});
+    saveQueue.current = saveQueue.current
+      .then(() =>
+        fetch(`/api/tailored-cv/${savedId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        }),
+      )
+      .then((res) => {
+        if (!res.ok) throw new Error("save failed");
+        queryClient.invalidateQueries({ queryKey: ["tailored-cv", savedId] });
+      })
+      .catch(() => toast.error(t("errors.save")));
   };
 
   const runAtsScore = (cv, scoreBefore) => {
+    const run = ++latestScoreRun.current;
     setAtsLoading(true);
     fetch("/api/ats-score", {
       method: "POST",
@@ -817,7 +854,7 @@ function Tailor() {
     })
       .then((res) => res.json())
       .then((ats) => {
-        if (ats.data) {
+        if (ats.data && run === latestScoreRun.current) {
           setAtsScore(ats.data);
           setFixGain(
             typeof scoreBefore === "number" && ats.data.score > scoreBefore
@@ -827,7 +864,35 @@ function Tailor() {
         }
       })
       .catch(() => {})
-      .finally(() => setAtsLoading(false));
+      .finally(() => {
+        if (run === latestScoreRun.current) setAtsLoading(false);
+      });
+  };
+
+  const commitTailoredCV = (updated) => {
+    setTailorResult((r) => ({ ...r, tailoredCV: updated }));
+    setLiveValues(null);
+    persistTailoredCV({
+      basics: updated.basics,
+      work: updated.work,
+      education: updated.education,
+      certifications: updated.certifications ?? [],
+      references: updated.references ?? [],
+      skills: updated.skills,
+    });
+    runAtsScore(updated, atsScore?.score);
+  };
+
+  // Apply and undo both land here: undo is the same swap the other way round.
+  const handleReviewFixes = (fixes, { undo = false } = {}) => {
+    // What is on screen, so an edit the user has not saved yet is kept.
+    const current = previewData;
+    if (!current) return;
+    const updated = applyReviewFixes(current, fixes);
+    if (updated === current) return;
+    commitTailoredCV(updated);
+    trackEvent(undo ? "ats_review_fix_undone" : "ats_review_fix_applied", { count: fixes.length });
+    if (fixes.length > 1) toast.success(t("fixApplied"));
   };
 
   const generateWhyThisRole = async (question) => {
@@ -893,20 +958,10 @@ function Tailor() {
       // Highlight the job terms the CV was missing before this fix.
       const gaps = [...(atsScore?.coverage?.skillsMissing || []), ...(atsScore?.coverage?.missing || [])];
       setFixPairs(changedBullets(current, updated, gaps));
-      setTailorResult((r) => ({ ...r, tailoredCV: updated }));
-      setLiveValues(null);
       setAppliedFixes((list) => [...list, fix]);
       trackEvent("ats_fix_applied");
       toast.success(json.data.changes?.[0] || t("fixApplied"));
-      persistTailoredCV({
-        basics: updated.basics,
-        work: updated.work,
-        education: updated.education,
-        certifications: updated.certifications ?? [],
-        references: updated.references ?? [],
-        skills: updated.skills,
-      });
-      runAtsScore(updated, atsScore?.score);
+      commitTailoredCV(updated);
     } catch (error) {
       toast.error(error.message);
     } finally {
@@ -1541,8 +1596,10 @@ function Tailor() {
               <ATSScoreCard
                 atsData={atsScore}
                 isLoading={atsLoading}
-                cv={tailorResult.tailoredCV}
+                cv={previewData}
                 jobData={jobData}
+                review={reviewMutation}
+                onReviewFixes={handleReviewFixes}
                 preScore={preAtsScore?.score}
                 onApplyFix={handleApplyFix}
                 locked={!isPremium}

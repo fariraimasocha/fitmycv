@@ -296,6 +296,13 @@
       "apply": "Aplicar"
     },
     "review": {
+      "now": "Agora",
+      "before": "Antes",
+      "suggested": "Sugestão",
+      "applyAll": "Aplicar todas ({count})",
+      "undo": "Desfazer",
+      "undoAria": "Desfazer esta correção: {fix}",
+      "editYourself": "Edite este ponto na aba Currículo adaptado.",
       "suggestions": "Sugestões",
       "inSection": "Em {section}",
       "strengths": "Pontos fortes",

@@ -296,6 +296,13 @@
       "apply": "طبّق"
     },
     "review": {
+      "now": "الآن",
+      "before": "قبل",
+      "suggested": "المقترح",
+      "applyAll": "طبّق الكل ({count})",
+      "undo": "تراجع",
+      "undoAria": "تراجع عن هذا الإصلاح: {fix}",
+      "editYourself": "عدّل هذا بنفسك في تبويب السيرة الذاتية المخصصة.",
       "suggestions": "الاقتراحات",
       "inSection": "في {section}",
       "strengths": "نقاط القوة",

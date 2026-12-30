@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import { requirePremium } from "@/lib/paywall";
 import { chat, MODEL_SMART } from "@/lib/groq";
 import { cvToText, jobToText } from "@/lib/ats/rules";
+import { anchorSuggestions } from "@/lib/review-fixes";
 import { sanitizeAIObject } from "@/utils/sanitize-ai-text";
 
 // This route calls a model. Without this the platform default (10-15s) kills
@@ -20,14 +21,18 @@ Your job is the part rules cannot do: judge the writing.
 
 - Read the CV as a recruiter would.
 - Point out weak phrasing, vague claims, missing impact, and bullets that describe duties rather than outcomes.
-- Where you propose a rewrite, rewrite only what is already in the text.
+- Tie each suggestion to one line: a single bullet, or the whole summary. Copy that line word for word into "original". Never give two suggestions for the same line.
+- Propose a rewrite for that line whenever the wording can be improved with the facts already in it. The user can swap it into the CV with one click, so it must be finished text, on one line.
 - Note genuine strengths. Do not manufacture them.
 - If a job description is supplied, say how well the candidate's actual experience lines up with what the role asks for. Judge substance, not keyword counts.
 
 ## Hard rules
 
 - Never output a score, rating, grade, or percentage. The rule-based report carries the only number in this feature, and any number you produce would be invented.
-- Never invent facts. No employers, dates, titles, technologies, or metrics that are not in the text. If a bullet would be stronger with a number, say so, but do not supply the number.
+- Never invent facts. No employers, dates, titles, technologies, or metrics that are not in the text. If a bullet would be stronger with a number, say in "issue" which number to add, but do not supply it.
+- Never put a blank or placeholder in a rewrite, such as "X users", "Y %" or "[number]". Use only numbers that are in the original line, and never spell out a new one ("five services").
+- Never add a result, benefit, scope or seniority the CV does not state. "Helped with bug fixes" must not become "Resolved bugs, improving stability", and "Worked on" must not become "Led". The user has to be able to defend every word in an interview. Improve the verb, the order and the clarity instead, and name the missing result in "issue" for the user to add.
+- If an honest rewrite would barely differ from the original line, set "rewrite" to null.
 - Do not repeat the rule findings back. They are context, so your advice does not contradict them.
 - Do not comment on layout, fonts, templates, or page count.
 - Never use em dashes, en dashes, or double hyphens. Use a full stop, a comma, or a colon.
@@ -42,8 +47,9 @@ Return only a JSON object with this structure. No markdown, no commentary, no ex
   "suggestions": [
     {
       "section": "the section the suggestion applies to, or null",
+      "original": "the full bullet without its leading dash, or the full summary, copied word for word, or null for advice about the CV as a whole",
       "issue": "what is weak, concretely",
-      "rewrite": "a stronger version of the same claim, or null",
+      "rewrite": "the finished replacement for original, or null",
       "impact": "high" | "medium" | "low"
     }
   ],
@@ -71,6 +77,7 @@ const reviewSchema = z.object({
     .array(
       z.object({
         section: z.string().nullable().catch(null),
+        original: z.string().nullable().catch(null),
         issue: z.string().catch(""),
         rewrite: z.string().nullable().catch(null),
         impact: z.enum(["high", "medium", "low"]).catch("medium"),
@@ -132,7 +139,7 @@ export async function POST(request) {
       ],
       response_format: { type: "json_object" },
       temperature: 0.3,
-      max_tokens: 3000,
+      max_tokens: 4096,
     });
 
     const responseText = completion.choices[0]?.message?.content;
@@ -143,7 +150,9 @@ export async function POST(request) {
     const review = reviewSchema.parse(JSON.parse(responseText));
     if (!jobText) review.jdAlignment = null;
 
-    return Response.json({ data: sanitizeAIObject(review) });
+    const clean = sanitizeAIObject(review);
+    clean.suggestions = anchorSuggestions(cv, clean.suggestions);
+    return Response.json({ data: clean });
   } catch (error) {
     console.error("ATS review error:", error);
     return Response.json({ error: "Couldn't review your CV. Try again." }, { status: 500 });

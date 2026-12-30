@@ -49,11 +49,11 @@ const Navbar1 = () => {
         </Link>
 
         <nav aria-label={r("resources")} className="public-nav-primary hidden items-center xl:flex">
-          <Link href="/how-it-works" aria-current={pathname === "/how-it-works" ? "page" : undefined} className="public-nav-link">{t("howItWorks")}</Link>
           {navLinks.map((item) => (
             <Link key={item.key} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="public-nav-link">{r(item.key)}</Link>
           ))}
-          <Link href="/remote-job-boards" aria-current={pathname === "/remote-job-boards" ? "page" : undefined} className="public-nav-link">{t("remoteJobs")}</Link>
+          <Link href="/jobs" aria-current={pathname === "/jobs" ? "page" : undefined} className="public-nav-link">{t("remoteJobs")}</Link>
+          <Link href="/how-it-works" aria-current={pathname === "/how-it-works" ? "page" : undefined} className="public-nav-link">{t("howItWorks")}</Link>
           <PublicNavGroups />
           <Link href="/pricing" aria-current={pathname === "/pricing" ? "page" : undefined} className="public-nav-link">{t("pricing")}</Link>
         </nav>
@@ -123,15 +123,6 @@ const Navbar1 = () => {
           if (event.key === "Escape") { setIsOpen(false); document.getElementById("public-menu-button")?.focus(); }
         }}>
           <div className="flex flex-col gap-4">
-            <Link
-              href="/how-it-works"
-              aria-current={pathname === "/how-it-works" ? "page" : undefined}
-              className="public-mobile-primary-link"
-              onClick={() => setIsOpen(false)}
-            >
-              <ListNumbersIcon size={20} aria-hidden="true" />
-              {t("howItWorks")}
-            </Link>
             {navLinks.map((item) => (
               <Link
                 key={item.key}
@@ -145,13 +136,22 @@ const Navbar1 = () => {
               </Link>
             ))}
             <Link
-              href="/remote-job-boards"
-              aria-current={pathname === "/remote-job-boards" ? "page" : undefined}
+              href="/jobs"
+              aria-current={pathname === "/jobs" ? "page" : undefined}
               className="public-mobile-primary-link"
               onClick={() => setIsOpen(false)}
             >
               <BriefcaseIcon size={20} aria-hidden="true" />
               {t("remoteJobs")}
+            </Link>
+            <Link
+              href="/how-it-works"
+              aria-current={pathname === "/how-it-works" ? "page" : undefined}
+              className="public-mobile-primary-link"
+              onClick={() => setIsOpen(false)}
+            >
+              <ListNumbersIcon size={20} aria-hidden="true" />
+              {t("howItWorks")}
             </Link>
             <PublicNavGroups mobile onNavigate={() => setIsOpen(false)} />
             <Link href="/pricing" onClick={() => setIsOpen(false)} aria-current={pathname === "/pricing" ? "page" : undefined} className="public-nav-link">{t("pricing")}</Link>

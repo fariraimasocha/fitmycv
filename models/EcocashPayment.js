@@ -13,6 +13,9 @@ const ecocashPaymentSchema = new mongoose.Schema(
     status: { type: String, enum: ["pending", "paid", "failed"], default: "pending" },
     providerStatus: String,
     paidAt: Date,
+    // Analytika credits the payment to this visit (the cookies the Polar checkout sends too).
+    analytikaVisitorId: String,
+    analytikaSessionId: String,
   },
   { timestamps: true },
 );

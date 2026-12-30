@@ -33,7 +33,7 @@ import {
   PenIcon,
 } from "@phosphor-icons/react";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
-import { DownloadButton } from "@/components/ui/download-button";
+import { DownloadButton, WordButton } from "@/components/ui/download-button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import JobRequirementsCard from "@/components/JobRequirementsCard";
@@ -56,6 +56,7 @@ import { SHOW_SINGLE } from "@/lib/pricing";
 import PreviewUnlockGate from "@/components/PreviewUnlockGate";
 import { ScaledDocument } from "@/components/cv/ScaledDocument";
 import { printDocument } from "@/utils/print-document";
+import { downloadDocx } from "@/utils/docx";
 import { openSupport } from "@/lib/open-support";
 import { buildPdfFilename } from "@/utils/pdf-filename";
 import {
@@ -722,7 +723,7 @@ function Tailor() {
       : buildResumeData(tailorResult.tailoredCV)
     : null;
 
-  const handleDownload = (tab) => {
+  const handleDownload = (tab, format = "pdf") => {
     if (!tailorResult) return false;
     const documentType = tab === "cv" ? "cv" : "cover_letter";
     const isPremium = !!session?.user?.isPremium;
@@ -735,9 +736,10 @@ function Tailor() {
       setShowUpgradeModal(true);
       return false;
     }
+    const save = format === "word" ? downloadDocx : printDocument;
     let printed;
     if (tab === "cv") {
-      printed = printDocument({
+      printed = save({
         kind: "cv",
         data: previewData,
         template: selectedTemplate,
@@ -745,7 +747,7 @@ function Tailor() {
         filename: buildPdfFilename(previewData.basics?.name, "cv", jobData?.title),
       });
     } else {
-      printed = printDocument({
+      printed = save({
         kind: "cover-letter",
         content: tailorResult.coverLetter || "",
         template: selectedTemplate,
@@ -760,7 +762,7 @@ function Tailor() {
     }
     // A blocked pop-up or full storage: DownloadButton shows why.
     if (printed !== true) return printed;
-    trackEvent("pdf_downloaded", {
+    trackEvent(format === "word" ? "word_downloaded" : "pdf_downloaded", {
       document_type: documentType,
       template: selectedTemplate,
     });
@@ -861,13 +863,15 @@ function Tailor() {
 
   const handleApplyFix = async (fix) => {
     if (!tailorResult) return;
+    // What is on screen, so an edit the user has not saved yet is kept.
+    const current = previewData;
     setApplyingFix(fix);
     try {
       const res = await fetch("/api/ats-apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          tailoredCV: tailorResult.tailoredCV,
+          tailoredCV: current,
           jobData,
           recommendation: fix,
         }),
@@ -880,10 +884,15 @@ function Tailor() {
       if (!res.ok || !json.data) {
         throw new Error(json.error || t("errors.fix"));
       }
+      // Nothing in the CV supports this fix. Say why, and don't mark it applied.
+      if (!json.data.changed) {
+        toast(json.data.changes?.[0] || t("fixNotApplied"));
+        return;
+      }
       const updated = json.data.tailoredCV;
       // Highlight the job terms the CV was missing before this fix.
       const gaps = [...(atsScore?.coverage?.skillsMissing || []), ...(atsScore?.coverage?.missing || [])];
-      setFixPairs(changedBullets(tailorResult.tailoredCV, updated, gaps));
+      setFixPairs(changedBullets(current, updated, gaps));
       setTailorResult((r) => ({ ...r, tailoredCV: updated }));
       setLiveValues(null);
       setAppliedFixes((list) => [...list, fix]);
@@ -1326,12 +1335,14 @@ function Tailor() {
               numbers from the tailor response and the two ATS runs. */}
           {(() => {
             // Reveal in sequence: the score climbs from where it was, then the keywords land.
-            const gained = typeof preAtsScore?.score === "number" && atsScore?.score > preAtsScore.score;
+            const scored = typeof preAtsScore?.score === "number" && typeof atsScore?.score === "number";
+            const change = scored ? atsScore.score - preAtsScore.score : 0;
+            const gained = change > 0;
             const keywords = tailorResult.keywordsInjected?.length ?? 0;
-            if (!gained && !keywords) return null;
+            if (!scored && !keywords) return null;
             return (
               <div className={cn("flex flex-col gap-1 rounded-plate", gained && "peak-glow")}>
-                {gained && (
+                {scored && (
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span className="text-xs font-medium text-muted-foreground">{t("result.peakLabel")}</span>
                     <span className="sr-only">
@@ -1340,10 +1351,12 @@ function Tailor() {
                     <span aria-hidden="true" className="flex items-baseline gap-2 text-2xl font-bold text-ink-0">
                       <span className="text-muted-foreground">{preAtsScore.score}</span>
                       <ArrowRightIcon size={18} className="self-center text-muted-foreground rtl:-scale-x-100" />
-                      <AnimatedNumber from={preAtsScore.score} value={atsScore.score} className="text-[var(--landing-success)]" />
-                      <span className="landing-rise-delayed rounded-full bg-[var(--landing-success)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--landing-success)]">
-                        +{atsScore.score - preAtsScore.score}
-                      </span>
+                      <AnimatedNumber from={preAtsScore.score} value={atsScore.score} className={gained ? "text-[var(--landing-success)]" : undefined} />
+                      {gained && (
+                        <span className="landing-rise-delayed rounded-full bg-[var(--landing-success)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--landing-success)]">
+                          +{change}
+                        </span>
+                      )}
                     </span>
                   </div>
                 )}
@@ -1388,6 +1401,7 @@ function Tailor() {
                   <LinkedinLogoIcon size={16} aria-hidden="true" />
                   {t("result.linkedin")}
                 </button>
+                <WordButton className="dashboard-secondary-btn-sm" onClick={() => handleDownload(activeTab, "word")} />
                 <DownloadButton
                   className="h-control-sm w-full sm:w-auto"
                   label={activeTab === "cv" ? t("result.downloadPdf") : t("result.downloadLetter")}
@@ -1405,7 +1419,7 @@ function Tailor() {
 
           {activeTab === "cv" && (
             <>
-              <BeforeAfterCard pairs={bulletPairs} droppedSkills={tailorResult?.droppedSkills} />
+              <BeforeAfterCard pairs={bulletPairs} droppedSkills={tailorResult?.droppedSkills} rewrite={tailorResult?.rewrite} />
               <DashboardTabBar
                 ariaLabel={t("mobileTabs.ariaLabel")}
                 tabs={mobileTabs}
@@ -1439,6 +1453,8 @@ function Tailor() {
                       onSaved={(data) => {
                         setTailorResult((r) => ({ ...r, tailoredCV: data }));
                         setLiveValues(null);
+                        // Free accounts hold a shortened copy, which would score wrong.
+                        if (isPremium) runAtsScore(data);
                       }}
                     />
                   )}

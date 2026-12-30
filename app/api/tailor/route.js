@@ -51,7 +51,7 @@ export async function POST(request) {
       throw error;
     }
 
-    const { tailoredCV, coverLetter, keywordsInjected, droppedSkills } = result;
+    const { tailoredCV, coverLetter, keywordsInjected, droppedSkills, rewrite } = result;
     const visible = tailoredForViewer(session, { ...tailoredCV, coverLetter });
     const { coverLetter: visibleLetter, locked, ...visibleCV } = visible;
     return Response.json({
@@ -63,6 +63,8 @@ export async function POST(request) {
         // Skills the model added that the CV never claimed, so the page can say
         // what was removed instead of hiding it.
         droppedSkills,
+        // Counted by comparing the two CVs: { total, rewritten }.
+        rewrite,
         // Scored on the full CV, so free users see the real number.
         atsScore: atsReport(tailoredCV, jobData),
         locked: Boolean(locked),

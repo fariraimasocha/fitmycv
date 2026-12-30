@@ -55,14 +55,16 @@ function extractBasics(raw) {
 function mapWork(raw) {
   const work = raw.work || [];
   return work.map((w) => {
-    const highlights = Array.isArray(w.highlights) ? w.highlights : [];
-    if (highlights.length > 0 && highlights.length < 2) {
-      console.warn(
-        `Tailored work entry "${w.position || w.title || "unknown"}" has only ${highlights.length} highlight(s)`,
-      );
-    }
+    // Each highlight is { from, text }, where `from` is the original line it
+    // rewrites. Plain strings still parse, with no `from`.
+    const points = (Array.isArray(w.highlights) ? w.highlights : [])
+      .map((h) => ({ from: h?.from, text: String(h?.text ?? (typeof h === "string" ? h : "")).replace(/\s+/g, " ").trim() }))
+      .filter((h) => h.text);
+    const highlights = points.map((h) => h.text);
 
     return {
+      id: w.id,
+      from: points.map((h) => h.from),
       company: w.company || w.name || "",
       position: w.position || w.title || "",
       location: w.location || "",

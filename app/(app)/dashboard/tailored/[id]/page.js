@@ -24,7 +24,7 @@ import {
   TagIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react";
-import { DownloadButton } from "@/components/ui/download-button";
+import { DownloadButton, WordButton } from "@/components/ui/download-button";
 import { ResumeTemplate } from "@/components/ResumePreview";
 import ResumeForm from "@/components/ResumeForm";
 import CoverLetterCard from "@/components/CoverLetterCard";
@@ -35,6 +35,7 @@ import UpgradePromptModal from "@/components/UpgradePromptModal";
 import PreviewUnlockGate from "@/components/PreviewUnlockGate";
 import { ScaledDocument } from "@/components/cv/ScaledDocument";
 import { printDocument } from "@/utils/print-document";
+import { downloadDocx } from "@/utils/docx";
 import { buildPdfFilename } from "@/utils/pdf-filename";
 import { DEFAULT_TEMPLATE, getTemplateDefaultStyle } from "@/utils/cv-templates/metadata";
 import { getTemplateFontOption, normalizeTemplateStyle } from "@/utils/cv-templates/style";
@@ -330,7 +331,7 @@ function TailoredCVDetail() {
   const hasCoverLetter = Boolean(cv.coverLetter && String(cv.coverLetter).trim());
   const hasWhyAnswer = Boolean(whyAnswer?.answer || cv.whyThisRole);
 
-  const handleDownload = (tab) => {
+  const handleDownload = (tab, format = "pdf") => {
     const documentType = tab === "cv" ? "cv" : "cover_letter";
     if (unlocking) {
       toast.info(t("unlock.stillWorking"));
@@ -345,9 +346,10 @@ function TailoredCVDetail() {
       setShowUpgradeModal(true);
       return false;
     }
+    const save = format === "word" ? downloadDocx : printDocument;
     let printed;
     if (tab === "cv") {
-      printed = printDocument({
+      printed = save({
         kind: "cv",
         data: previewData,
         template: selectedTemplate,
@@ -355,7 +357,7 @@ function TailoredCVDetail() {
         filename: buildPdfFilename(previewData.basics?.name, "cv", cv.jobTitle),
       });
     } else {
-      printed = printDocument({
+      printed = save({
         kind: "cover-letter",
         content: cv.coverLetter || "",
         template: selectedTemplate,
@@ -370,7 +372,7 @@ function TailoredCVDetail() {
     }
     // A blocked pop-up or full storage: DownloadButton shows why.
     if (printed !== true) return printed;
-    trackEvent("pdf_downloaded", {
+    trackEvent(format === "word" ? "word_downloaded" : "pdf_downloaded", {
       document_type: documentType,
       template: selectedTemplate,
     });
@@ -404,18 +406,21 @@ function TailoredCVDetail() {
           </span>
         }
         actions={
-          <DownloadButton
-            className="h-control px-4 font-medium"
-            label={downloadLabel}
-            idleIcon={
-              unlocked ? (
-                <DownloadSimpleIcon size={16} aria-hidden="true" />
-              ) : (
-                <CrownIcon size={16} aria-hidden="true" />
-              )
-            }
-            onDownload={() => handleDownload(downloadTab)}
-          />
+          <>
+            <WordButton onClick={() => handleDownload(downloadTab, "word")} />
+            <DownloadButton
+              className="h-control px-4 font-medium"
+              label={downloadLabel}
+              idleIcon={
+                unlocked ? (
+                  <DownloadSimpleIcon size={16} aria-hidden="true" />
+                ) : (
+                  <CrownIcon size={16} aria-hidden="true" />
+                )
+              }
+              onDownload={() => handleDownload(downloadTab)}
+            />
+          </>
         }
       />
 

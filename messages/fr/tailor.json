@@ -442,7 +442,11 @@
       "experience": "Années et niveau",
       "readability": "Lisible par un logiciel",
       "bullets": "Qualité des puces",
-      "weight": "{weight} % du score"
+      "weight": "{weight} % du score",
+      "was": "avant : {score}",
+      "roomTitle": "Points encore disponibles",
+      "roomPoints": "jusqu’à {points}",
+      "roomNote": "Chaque partie peut ajouter son poids multiplié par ce qui lui manque. Un point bloquant dans les vérifications ci-dessous peut plafonner le total."
     },
     "checksTitle": "Vérifications de lisibilité"
   },
@@ -454,23 +458,21 @@
       "fair": "Correspondance moyenne",
       "weak": "Faible correspondance"
     },
-    "dimensions": {
-      "cvMatch": "Correspondance du CV",
-      "compensation": "Rémunération",
-      "cultureSignals": "Culture",
-      "redFlags": "Signaux d’alerte"
-    },
     "title": "Correspondance avec l’offre",
     "scoring": "Évaluation de votre CV par rapport à cette offre",
     "description": "Comment votre CV correspond à cette offre",
     "gaugeLabel": "Score de correspondance : {score} sur 5",
-    "showDetails": "Afficher les détails",
-    "hideDetails": "Masquer les détails",
     "locked": {
       "description": "La correspondance avec l’offre est incluse dans Pro.",
-      "upsell": "Voyez comment votre CV correspond à cette offre, noté sur la correspondance du CV, la rémunération, la culture et les signaux d’alerte.",
+      "upsell": "Voyez comment votre CV correspond à cette offre, avec un score calculé à partir des exigences qu’il montre.",
       "seePlans": "Voir les forfaits Pro"
-    }
+    },
+    "how": "Une ligne que votre CV montre compte en entier. Une correspondance partielle compte pour moitié. Les exigences comptent double.",
+    "cap": "L’offre demande un diplôme que votre CV ne montre pas. Ce score s’arrête donc à {cap}.",
+    "checksTitle": "À vérifier vous-même",
+    "checksNote": "Un CV ne peut pas montrer ces points. Ils ne comptent donc pas dans le score.",
+    "pay": "Salaire indiqué dans l’offre : {pay}. Le salaire ne compte pas dans le score.",
+    "noPay": "L’offre n’indique pas de salaire. Le salaire ne compte pas dans le score."
   },
   "jobRequirements": {
     "atsVendor": "Cette offre passe par {name} pour trier les candidatures.",
@@ -503,7 +505,12 @@
     "save": "Enregistrer la lettre",
     "empty": "Votre lettre de motivation apparaîtra ici.",
     "emptyEditable": "Rédigez-en une maintenant, elle sera enregistrée avec ce CV.",
-    "writeOwn": "Rédiger la vôtre"
+    "writeOwn": "Rédiger la vôtre",
+    "evidenceTitle": "Lignes du CV reprises dans cette lettre",
+    "evidenceNote": "Chaque ligne vient de votre CV et partage ses mots avec une phrase de la lettre. Une phrase entièrement reformulée n’est pas repérée.",
+    "claimsTitle": "À vérifier avant l’envoi",
+    "claimsNote": "Ces phrases citent une compétence que votre CV ne montre pas. Gardez-les seulement si elles sont vraies.",
+    "claimTerms": "Absent de votre CV : {terms}"
   },
   "linkedin": {
     "error": "Impossible de rédiger votre message LinkedIn. Réessayez.",
@@ -846,5 +853,23 @@
     "downloadNextMatch": "Ensuite : {title}.",
     "tailorItNext": "L'adapter ensuite",
     "downloadMarkApplied": "Envoyée ? Marquez cette offre comme envoyée."
+  },
+  "gaps": {
+    "title": "Avez-vous déjà fait l’une de ces choses ?",
+    "description": "L’offre les demande. Votre CV ne les montre pas, elles ont donc été laissées de côté.",
+    "yes": "Oui, je l’ai fait",
+    "no": "Non",
+    "roleLabel": "Où l’avez-vous fait ?",
+    "noRole": "Pas dans un emploi",
+    "lineLabel": "Qu’avez-vous fait ? Une ligne.",
+    "honest": "Ne dites oui qu’à ce dont vous pouvez parler en entretien.",
+    "save": "Enregistrer dans mon CV",
+    "cancel": "Annuler",
+    "saved": "Enregistré dans votre CV. {term} peut désormais figurer dans chaque CV.",
+    "savedNo": "C’est noté. Nous ne vous poserons plus la question pour {term}.",
+    "error": "Impossible d’enregistrer votre réponse. Réessayez.",
+    "waitingTitle": "Vos réponses sont enregistrées",
+    "waitingNote": "Adaptez à nouveau le CV pour les utiliser. Cela remplace le CV et la lettre de cette page.",
+    "retailor": "Adapter à nouveau"
   }
 }

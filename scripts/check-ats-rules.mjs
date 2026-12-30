@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { checkCv, parseCvDate } from "../lib/ats/rules.js";
 import { scoreResumeJobMatch } from "../lib/resume-job-match.js";
+import { pointsAvailable } from "../lib/ats/score.js";
 
 const NOW = Date.UTC(2026, 8, 14);
 
@@ -131,5 +132,19 @@ assert.ok(skillFirst.indexOf("terraform") < skillFirst.indexOf("ledger"), `skill
 const job = "Requirements\nPython services";
 assert.deepEqual(scoreResumeJobMatch(job, "python ".repeat(10)).keywords.stuffed, ["python"]);
 assert.deepEqual(scoreResumeJobMatch(job, "Built Python services. Python tooling. Python tests.").keywords.stuffed, []);
+
+// Points still available: weight times what is missing, largest first
+assert.deepEqual(
+  pointsAvailable([
+    { key: "skills", score: 50, weight: 30 },
+    { key: "keywords", score: 20, weight: 25 },
+    { key: "readability", score: 100, weight: 20 },
+    { key: "bullets", score: 97, weight: 10 },
+  ]),
+  [
+    { key: "keywords", points: 20 },
+    { key: "skills", points: 15 },
+  ],
+);
 
 console.log("ats rules self-check OK");

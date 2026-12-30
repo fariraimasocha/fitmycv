@@ -543,6 +543,8 @@ function TailoredCVDetail() {
           >
             <CoverLetterCard
               content={cv.coverLetter || ""}
+              cv={cv}
+              jobTitle={cv.jobTitle}
               editable={unlocked}
               fontStack={getTemplateFontOption(selectedTemplateStyle.font).stack}
               onSave={(content) => coverLetterMutation.mutate(content)}

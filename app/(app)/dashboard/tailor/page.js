@@ -39,6 +39,7 @@ import { Textarea } from "@/components/ui/textarea";
 import JobRequirementsCard from "@/components/JobRequirementsCard";
 import CvHealthCard from "@/components/CvHealthCard";
 import BeforeAfterCard from "@/components/BeforeAfterCard";
+import GapQuestionsCard from "@/components/GapQuestionsCard";
 import { changedBullets } from "@/lib/bullet-diff";
 import { applyReviewFixes } from "@/lib/review-fixes";
 import JobMatchScoreCard from "@/components/JobMatchScoreCard";
@@ -251,6 +252,10 @@ function Tailor() {
   const [matchScore, setMatchScore] = useState(null);
   const [matchScoreLoading, setMatchScoreLoading] = useState(false);
   const [cachedReferenceCV, setCachedReferenceCV] = useState(null);
+  // A yes to a gap question changes the reference CV. Until the next tailor,
+  // the CV on the page does not use it.
+  const [gapAnswersWaiting, setGapAnswersWaiting] = useState(false);
+  const [tailorRuns, setTailorRuns] = useState(0);
   const [interviewPrep, setInterviewPrep] = useState(null);
   const [interviewPrepLoading, setInterviewPrepLoading] = useState(false);
   const [linkedInModalOpen, setLinkedInModalOpen] = useState(false);
@@ -479,19 +484,6 @@ function Tailor() {
           };
           setCachedReferenceCV(referenceCV);
 
-          // Fire match score and pre-ATS score in parallel
-          const scorePromise = canScoreMatch
-            ? fetch("/api/job/score", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ referenceCV, jobData: result.data }),
-              })
-                .then((res) => res.json())
-                .then((res) => {
-                  if (res?.data) setMatchScore(res.data);
-                })
-            : null;
-
           const preAtsPromise = fetch("/api/ats-score", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -504,15 +496,19 @@ function Tailor() {
 
           // Free for everyone: which requirements their CV already shows, with
           // the line that shows it. A failure just leaves the plain list.
+          // The Pro match score is worked out from these labels by the
+          // server, with no second model call.
+          // ponytail: no labels (model down or rate limited) means no match
+          // score. A keyword-only fallback is the upgrade path if that bites.
           setEvidenceLoading(true);
-          fetch("/api/job/evidence", {
+          const evidencePromise = fetch("/api/job/evidence", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ referenceCV, jobData: result.data }),
           })
             .then((res) => (res.ok ? res.json() : null))
             .then((res) => {
-              if (!res?.data) return;
+              if (!res?.data) return null;
               setEvidence(res.data);
               const all = [...res.data.requirements, ...res.data.qualifications];
               trackEvent("requirements_checked", {
@@ -520,9 +516,26 @@ function Tailor() {
                 met: all.filter((c) => c.status === "met").length,
                 partial: all.filter((c) => c.status === "partial").length,
               });
+              return res.data;
             })
-            .catch(() => {})
+            .catch(() => null)
             .finally(() => setEvidenceLoading(false));
+
+          const scorePromise = canScoreMatch
+            ? evidencePromise
+                .then((labels) =>
+                  labels
+                    ? fetch("/api/job/score", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ jobData: result.data, evidence: labels }),
+                      }).then((res) => res.json())
+                    : null,
+                )
+                .then((res) => {
+                  if (res?.data) setMatchScore(res.data);
+                })
+            : null;
 
           return Promise.all([scorePromise, preAtsPromise]);
         })
@@ -596,7 +609,7 @@ function Tailor() {
   // Takes the job as an argument: when chained from extract, `jobData` state
   // has not re-rendered yet.
   const tailorMutation = useMutation({
-    mutationFn: async (job) => {
+    mutationFn: async ({ job, replaceId }) => {
       // A dropped connection, a timeout or an HTML error page from the
       // worker all become the same plain message, never "Failed to fetch".
       const failed = () => Object.assign(new Error(t("errors.tailor")), { support: true });
@@ -627,6 +640,9 @@ function Tailor() {
           referenceCV,
           jobData: job,
           jobUrl: jobLink,
+          // Set when tailoring again after a gap answer: the saved CV is
+          // replaced, so the application is not filed twice.
+          replaceId,
           // ponytail: matchScore can still be loading if tailor finishes first;
           // then only the application's grade is missing.
           matchScore: matchScore?.globalScore,
@@ -651,6 +667,8 @@ function Tailor() {
       setTailorResult(result.data);
       // The tailor route saves the CV (and its application) itself.
       setSavedId(result.data.savedId);
+      setTailorRuns((n) => n + 1);
+      setGapAnswersWaiting(false);
       setTailoredUrl(jobLink);
       setAtsScore(result.data.atsScore);
       queryClient.invalidateQueries({ queryKey: ["tailored-cvs"] });
@@ -1028,13 +1046,26 @@ function Tailor() {
     extractMutation.mutate({ url: url.trim() });
   };
 
-  function startTailor(job = jobData) {
+  function startTailor(job = jobData, replaceId) {
     trackEvent("tailor_started", {
       is_premium: Boolean(session?.user?.isPremium),
       has_match_score: Boolean(matchScore),
     });
 
-    tailorMutation.mutate(job);
+    tailorMutation.mutate({ job, replaceId });
+  }
+
+  function handleGapAnswered(cv, answer) {
+    queryClient.setQueryData(["resume"], cv);
+    setCachedReferenceCV({
+      basics: cv.basics,
+      work: cv.work,
+      education: cv.education,
+      certifications: cv.certifications ?? [],
+      references: cv.references ?? [],
+      skills: cv.skills,
+    });
+    if (answer === "yes" && tailorResult) setGapAnswersWaiting(true);
   }
   const handleTailor = () => startTailor();
 
@@ -1367,6 +1398,14 @@ function Tailor() {
                     </button>
                   </DashboardPanel>
                 )}
+                {!tailorResult && (
+                  <GapQuestionsCard
+                    referenceCV={cachedReferenceCV}
+                    jobData={jobData}
+                    confirmations={referenceCVRecord?.confirmations}
+                    onAnswered={handleGapAnswered}
+                  />
+                )}
                 {!tailorResult && <CvHealthCard report={preAtsScore} delay={0.08} />}
                 {(!isPremium || matchScoreLoading || matchScore) && (
                   <Rise delay={0.1}>
@@ -1475,6 +1514,15 @@ function Tailor() {
           {activeTab === "cv" && (
             <>
               <BeforeAfterCard pairs={bulletPairs} droppedSkills={tailorResult?.droppedSkills} rewrite={tailorResult?.rewrite} />
+              <GapQuestionsCard
+                referenceCV={cachedReferenceCV}
+                jobData={jobData}
+                confirmations={referenceCVRecord?.confirmations}
+                onAnswered={handleGapAnswered}
+                answersWaiting={gapAnswersWaiting}
+                onRetailor={savedId ? () => startTailor(jobData, savedId) : undefined}
+                retailoring={tailorMutation.isPending}
+              />
               <DashboardTabBar
                 ariaLabel={t("mobileTabs.ariaLabel")}
                 tabs={mobileTabs}
@@ -1493,7 +1541,7 @@ function Tailor() {
                     <ResumeForm
                       // ResumeForm reads initialData once, so remount after an
                       // ATS fix or the form would save its stale values over it.
-                      key={`${savedId}-${appliedFixes.length}`}
+                      key={`${savedId}-${tailorRuns}-${appliedFixes.length}`}
                       initialData={tailorResult.tailoredCV}
                       saveEndpoint={`/api/tailored-cv/${savedId}`}
                       saveMethod="PUT"
@@ -1586,6 +1634,8 @@ function Tailor() {
             >
               <CoverLetterCard
                 content={tailorResult.coverLetter}
+                cv={tailorResult.tailoredCV}
+                jobTitle={jobData?.title}
                 fontStack={getTemplateFontOption(selectedTemplateStyle.font).stack}
               />
             </PreviewUnlockGate>
@@ -1601,6 +1651,7 @@ function Tailor() {
                 review={reviewMutation}
                 onReviewFixes={handleReviewFixes}
                 preScore={preAtsScore?.score}
+                preParts={preAtsScore?.parts}
                 onApplyFix={handleApplyFix}
                 locked={!isPremium}
                 applyingFix={applyingFix}

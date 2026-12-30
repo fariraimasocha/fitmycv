@@ -442,7 +442,11 @@
       "experience": "年限与级别",
       "readability": "软件可读性",
       "bullets": "要点质量",
-      "weight": "占分数的 {weight}%"
+      "weight": "占分数的 {weight}%",
+      "was": "之前 {score}",
+      "roomTitle": "还能拿到的分数",
+      "roomPoints": "最多 {points} 分",
+      "roomNote": "每一项最多能加的分数等于它的权重乘以缺少的部分。下方检查中的阻断项可能会限制总分。"
     },
     "checksTitle": "可读性检查"
   },
@@ -454,23 +458,21 @@
       "fair": "一般匹配",
       "weak": "匹配度低"
     },
-    "dimensions": {
-      "cvMatch": "简历匹配度",
-      "compensation": "薪酬",
-      "cultureSignals": "文化",
-      "redFlags": "风险信号"
-    },
     "title": "职位匹配度",
     "scoring": "正在对照此职位信息为你的简历评分",
     "description": "你的简历与此职位信息的契合程度",
     "gaugeLabel": "匹配度评分：{score}/5",
-    "showDetails": "显示详情",
-    "hideDetails": "隐藏详情",
     "locked": {
       "description": "职位匹配度是 Pro 功能。",
-      "upsell": "查看你的简历与此职位信息的契合程度，按简历匹配度、薪酬、文化和风险信号评分。",
+      "upsell": "查看你的简历与此职位的契合程度，分数根据简历体现的要求计算。",
       "seePlans": "查看 Pro 方案"
-    }
+    },
+    "how": "简历能体现的一条要求计满分，部分体现计一半。任职要求的权重加倍。",
+    "cap": "职位要求的学历在你的简历中没有体现，所以这个分数最高为 {cap}。",
+    "checksTitle": "这些需要你自己确认",
+    "checksNote": "简历无法体现这些内容，所以不计入分数。",
+    "pay": "职位信息中的薪酬：{pay}。薪酬不计入分数。",
+    "noPay": "职位信息没有列出薪酬。薪酬不计入分数。"
   },
   "jobRequirements": {
     "atsVendor": "该职位使用 {name} 筛选申请。",
@@ -503,7 +505,12 @@
     "save": "保存求职信",
     "empty": "你的求职信会显示在这里。",
     "emptyEditable": "现在就写一封，它会与这份简历一起保存。",
-    "writeOwn": "自己写"
+    "writeOwn": "自己写",
+    "evidenceTitle": "这封求职信引用的简历内容",
+    "evidenceNote": "每一行都来自你的简历，并与信中的某句话用词相近。完全换了说法的句子不会被匹配。",
+    "claimsTitle": "发送前请检查",
+    "claimsNote": "这些句子提到了你的简历中没有体现的技能。只有属实才保留。",
+    "claimTerms": "简历中没有：{terms}"
   },
   "linkedin": {
     "error": "无法撰写你的 LinkedIn 消息，请重试。",
@@ -846,5 +853,23 @@
     "downloadNextMatch": "下一个：{title}。",
     "tailorItNext": "接着定制",
     "downloadMarkApplied": "已经投递了？把这个职位标记为已投递。"
+  },
+  "gaps": {
+    "title": "这些你做过吗？",
+    "description": "职位要求这些内容。你的简历里没有体现，所以没有写进去。",
+    "yes": "做过",
+    "no": "没有",
+    "roleLabel": "你在哪里做的？",
+    "noRole": "不是在工作中",
+    "lineLabel": "你做了什么？写一行。",
+    "honest": "只对你能在面试中讲清楚的内容选“做过”。",
+    "save": "保存到我的简历",
+    "cancel": "取消",
+    "saved": "已保存到你的简历。以后每份简历都可以使用 {term}。",
+    "savedNo": "好的。我们不会再问 {term}。",
+    "error": "无法保存你的回答。请重试。",
+    "waitingTitle": "你的回答已保存",
+    "waitingNote": "重新定制即可使用这些回答。这会替换本页的简历和求职信。",
+    "retailor": "重新定制"
   }
 }

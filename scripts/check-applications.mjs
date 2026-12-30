@@ -3,7 +3,16 @@
 // Run: npm run check:applications
 
 import assert from "node:assert/strict";
-import { computeInsights, computeTimeline, pickApplicationFields } from "../lib/applications.js";
+import {
+  STAGE_WAIT_DAYS,
+  computeInsights,
+  computeTimeline,
+  daysInStage,
+  followUpDateFor,
+  followUpDraft,
+  goneQuiet,
+  pickApplicationFields,
+} from "../lib/applications.js";
 
 const history = (...stages) => stages.map((status) => ({ status }));
 
@@ -68,5 +77,41 @@ assert.deepEqual(picked.contacts, [{ name: "Sam", role: "", kind: "", email: "sa
 assert.ok(!("userId" in picked), "unknown keys are dropped");
 assert.ok(!("archived" in picked), "archived must be a real boolean");
 assert.equal(pickApplicationFields({ jobUrl: "https://jobs.example.com/1" }).jobUrl, "https://jobs.example.com/1");
+
+// Gone quiet: days are counted from the newest entry for the current stage.
+const day = 864e5;
+const at = Date.UTC(2026, 8, 30);
+const quiet = {
+  status: "screening",
+  jobTitle: "Data Analyst",
+  jobCompany: "Acme",
+  appliedAt: new Date(at - 40 * day),
+  contacts: [{ name: "Sam Jones" }],
+  statusHistory: [
+    { status: "applied", date: new Date(at - 40 * day) },
+    { status: "screening", date: new Date(at - 30 * day) },
+    { status: "screening", date: new Date(at - 18 * day) },
+    { kind: "note", date: new Date(at - day), note: "Called" },
+  ],
+};
+assert.equal(daysInStage(quiet, at), 18, "a note does not restart the count");
+assert.equal(goneQuiet(quiet, at), true);
+assert.equal(goneQuiet(quiet, at - day), false, "one day short of the wait");
+assert.equal(goneQuiet({ ...quiet, archived: true }, at), false);
+assert.equal(goneQuiet({ status: "evaluated", createdAt: new Date(0) }, at), false, "saved jobs have no wait");
+assert.equal(daysInStage({ status: "applied", appliedAt: new Date(at - 3 * day) }, at), 3, "falls back to appliedAt");
+assert.equal(daysInStage({ status: "applied" }, at), null);
+assert.equal(followUpDateFor("applied", at).getTime(), at + STAGE_WAIT_DAYS.applied * day);
+assert.equal(followUpDateFor("rejected", at), null);
+
+const draft = followUpDraft(quiet, { name: "Ada Obi" });
+assert.ok(draft.startsWith("Hi Sam,"), "greets the first contact by first name");
+assert.ok(draft.includes("Data Analyst role at Acme"));
+assert.ok(draft.endsWith("Thank you,\nAda Obi"));
+const first = followUpDraft({ ...quiet, status: "applied", contacts: [] }, {});
+assert.ok(first.startsWith("Hello,") && first.includes("on 21 August"), "names the day you applied");
+assert.ok(first.endsWith("Thank you,"), "no blank name line");
+assert.equal(followUpDraft({ ...quiet, status: "evaluated" }), "", "nothing to chase before you apply");
+assert.ok(!/[\u2013\u2014]|--/.test(draft + first), "no dashes in the draft");
 
 console.log("applications self-check OK");

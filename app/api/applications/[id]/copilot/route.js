@@ -1,6 +1,7 @@
 import { auth } from "@/lib/auth";
 import { requirePremium } from "@/lib/paywall";
-import { chat, MODEL_FAST, MODEL_SMART } from "@/lib/groq";
+import { chat, MODEL_SMART } from "@/lib/groq";
+import { followUpDraft } from "@/lib/applications";
 import { cvToText, jobToText } from "@/lib/ats/rules";
 import { scoreResumeJobMatch } from "@/lib/resume-job-match";
 import { sanitizeAIText } from "@/utils/sanitize-ai-text";
@@ -20,11 +21,6 @@ const RULES = `Rules:
 - Return only the message text, with no heading, no quotes, and no commentary.`;
 
 const DRAFTS = {
-  "follow-up": {
-    model: MODEL_FAST,
-    max_tokens: 400,
-    system: `You write a short follow-up from a job candidate to a recruiter about an application they already sent. 80 to 120 words. Warm but not pushy. Name the role and the company, and mention one relevant strength from the CV.\n\n${RULES}`,
-  },
   "cover-letter": {
     model: MODEL_SMART,
     max_tokens: 1200,
@@ -45,7 +41,7 @@ export async function POST(request, { params }) {
     const { id } = await params;
     const { kind } = await request.json();
 
-    if (kind !== "match" && !DRAFTS[kind]) {
+    if (kind !== "match" && kind !== "follow-up" && !DRAFTS[kind]) {
       return Response.json({ error: "That request isn't available. Refresh the page and try again." }, { status: 400 });
     }
 
@@ -55,6 +51,19 @@ export async function POST(request, { params }) {
     const application = await Application.findOne({ _id: id, userId }).lean();
     if (!application) {
       return Response.json({ error: "This application no longer exists." }, { status: 404 });
+    }
+
+    // A follow-up is a template filled from the application: no model call,
+    // so it works without a CV and does not spend the daily model budget.
+    if (kind === "follow-up") {
+      const text = followUpDraft(application, { name: session.user.name });
+      if (!text) {
+        return Response.json(
+          { error: "Follow-ups start once you have applied. Move this application to Applied first." },
+          { status: 400 },
+        );
+      }
+      return Response.json({ data: { text } });
     }
 
     // The CV tailored for this job when there is one, otherwise the main CV.

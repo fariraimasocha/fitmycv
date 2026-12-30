@@ -269,8 +269,8 @@ export const ghostJobChecker = {
     name: "How to check if a job posting is a ghost job",
     description: "Read a job posting for signs it is closed, old or not tied to an open seat.",
     steps: [
-      { name: "Paste the link or the posting", text: "A link is opened once to read the page. Pasted text is read in your browser." },
-      { name: "Read the signals", text: "Each sign shows the line in the posting that raised it." },
+      { name: "Paste the link or the posting", text: "A link is opened once to read the page. For links on Greenhouse, Lever and Ashby, the employer's own job board is asked if the job is still listed. Pasted text is read in your browser." },
+      { name: "Read the signals", text: "A sign from the posting shows the line that raised it. One weak sign alone is not a red warning. It takes two." },
       { name: "Check the source", text: "If anything looks off, find the same job on the company's own careers page before you apply." },
     ],
   },
@@ -281,7 +281,7 @@ export const ghostJobChecker = {
     },
     {
       q: "Can this tool prove a job is fake?",
-      a: "No. It reads only what the posting shows: dates, repost notes, closing dates, talent pool wording, pay and length. A posting can pass every check and still be on hold, or fail one and be real. Use it to decide where to look closer.",
+      a: "No. It reads what the posting shows: dates, repost notes, closing dates, talent pool wording, pay and length. For links on Greenhouse, Lever and Ashby it also asks the employer's own job board if the job is still listed. A posting can pass every check and still be on hold, or fail one and be real. Use it to decide where to look closer.",
     },
     {
       q: "Why does a missing pay range count?",
@@ -303,6 +303,7 @@ export const ghostJobChecker = {
         head: ["Signal", "Why it matters"],
         rows: [
           ["Closed notice", "The page says it no longer accepts applications"],
+          ["Employer's job board", "For Greenhouse, Lever and Ashby links: whether the employer still lists the job"],
           ["Posting age", "A posting from weeks ago may already be filled or paused"],
           ["Reposted", "The ad may run all the time, or the first round found no one"],
           ["Closing date", "If it has passed, the application will most likely go nowhere"],

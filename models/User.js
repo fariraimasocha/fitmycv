@@ -120,6 +120,15 @@ const userSchema = new mongoose.Schema(
       remoteOnly: { type: Boolean, default: true },
       emailDigest: { type: Boolean, default: true }, // the real unsubscribe toggle
     },
+    // Answers to the questions application forms repeat (lib/form-answers.js).
+    formAnswers: {
+      rightToWork: String,
+      sponsorship: String,
+      relocation: String,
+      salary: String,
+      noticePeriod: String,
+      startDate: String,
+    },
     // Off by default. The Gmail connection itself lives in the Auth.js
     // `accounts` collection, not here, so disconnecting Gmail is one delete.
     autopilot: {

@@ -1,50 +1,19 @@
 import { auth } from "@/lib/auth";
 import { requirePremium } from "@/lib/paywall";
-import { parseJobScoreResponse } from "@/utils/job-score-parser";
-import { chat, MODEL_FAST } from "@/lib/groq";
+import { fitScore, MAX_LINES } from "@/lib/fit-score";
 
-const SYSTEM_PROMPT = `You are a career matching expert. Given a candidate's reference CV and a job description, assess the match quality BEFORE the CV is tailored. This helps the candidate decide if the job is worth pursuing.
+const MAX_LINE_CHARS = 600;
 
-Score across 4 dimensions with letter grades (A+, A, B+, B, C+, C, D, F). Return ONLY valid JSON:
+const strings = (list) =>
+  (Array.isArray(list) ? list : [])
+    .slice(0, MAX_LINES)
+    .map((item) => (typeof item === "string" ? item.slice(0, MAX_LINE_CHARS) : ""));
 
-{
-  "globalScore": 3.8,
-  "globalGrade": "B+",
-  "recommendation": "Strong match — your backend and API experience align well. Worth tailoring.",
-  "dimensions": {
-    "cvMatch": {
-      "grade": "B+",
-      "reasoning": "You have 7/10 required skills. Missing: Kubernetes, Terraform. Your Node.js and Python experience directly maps to their stack."
-    },
-    "compensation": {
-      "grade": "A",
-      "reasoning": "Listed range $130K-160K aligns well with your experience level and market rates for this role."
-    },
-    "cultureSignals": {
-      "grade": "B",
-      "reasoning": "Remote-friendly, fast-paced startup. Engineering blog shows strong technical culture. No red flags."
-    },
-    "redFlags": {
-      "grade": "A",
-      "reasoning": "No concerning patterns. Clear job description, reasonable requirements, fair compensation range."
-    }
-  }
-}
+const labels = (list) =>
+  (Array.isArray(list) ? list : []).slice(0, MAX_LINES).map((item) => ({ status: item?.status }));
 
-Scoring guide:
-- globalScore: 1-5 scale (5 = perfect match)
-- cvMatch: How well does the candidate's existing experience match the requirements? Count matched vs missing skills.
-- compensation: If salary is listed, how does it compare to market? If not listed, grade based on company stage/industry norms.
-- cultureSignals: What can be inferred about culture from the JD language, benefits, and company description?
-- redFlags: Look for unrealistic requirements, too many hats, vague responsibilities, concerning language. A = no red flags, F = major concerns.
-
-Rules:
-- Be honest and specific in reasoning — cite actual skills/requirements
-- If salary is not listed, say so in compensation reasoning and give a B grade
-- Recommendation should be actionable: "worth tailoring", "consider skipping", "strong match", etc.
-- Keep reasoning to 1-2 sentences per dimension
-- Return ONLY the JSON object`;
-
+// The score is worked out from the requirement labels (/api/job/evidence), so
+// this makes no model call. Body: { jobData, evidence }.
 export async function POST(request) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -54,63 +23,24 @@ export async function POST(request) {
   const paywallResponse = requirePremium(session);
   if (paywallResponse) return paywallResponse;
 
-  try {
-    const { referenceCV, jobData } = await request.json();
-
-    if (!referenceCV || !jobData) {
-      return Response.json(
-        { error: "Upload your CV and add a job first." },
-        { status: 400 }
-      );
-    }
-
-    const userMessage = `## Candidate's Current CV
-${JSON.stringify(referenceCV, null, 2)}
-
-## Job Posting
-Title: ${jobData.title || "Not specified"}
-Company: ${jobData.company || "Not specified"}
-Location: ${jobData.location || "Not specified"}
-Type: ${jobData.type || "Not specified"}
-Salary: ${jobData.salary || "Not listed"}
-
-Requirements:
-${(jobData.requirements || []).map((r) => `- ${r}`).join("\n")}
-
-Responsibilities:
-${(jobData.responsibilities || []).map((r) => `- ${r}`).join("\n")}
-
-Qualifications:
-${(jobData.qualifications || []).map((q) => `- ${q}`).join("\n")}
-
-Assess how well this candidate matches this job BEFORE any tailoring.`;
-
-    const completion = await chat({
-      model: MODEL_FAST,
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: userMessage },
-      ],
-      temperature: 0.2,
-      max_tokens: 1024,
-    });
-
-    const responseText = completion.choices[0]?.message?.content;
-    if (!responseText) {
-      return Response.json(
-        { error: "Couldn't score your match for this job. Try again." },
-        { status: 500 }
-      );
-    }
-
-    const scoreResult = parseJobScoreResponse(responseText);
-
-    return Response.json({ data: scoreResult });
-  } catch (error) {
-    console.error("Job score error:", error);
-    return Response.json(
-      { error: "Couldn't score your match for this job. Try again." },
-      { status: 500 }
-    );
+  const body = await request.json().catch(() => null);
+  const { jobData, evidence } = body ?? {};
+  if (!jobData || typeof jobData !== "object" || !evidence || typeof evidence !== "object") {
+    return Response.json({ error: "Upload your CV and add a job first." }, { status: 400 });
   }
+
+  const data = fitScore(
+    {
+      requirements: strings(jobData.requirements),
+      qualifications: strings(jobData.qualifications),
+      salary: typeof jobData.salary === "string" ? jobData.salary : "",
+    },
+    {
+      requirements: labels(evidence.requirements),
+      qualifications: labels(evidence.qualifications),
+    },
+  );
+
+  // null when the posting has no line a CV can be checked against.
+  return Response.json({ data });
 }

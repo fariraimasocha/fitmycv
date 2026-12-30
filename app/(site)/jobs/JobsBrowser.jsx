@@ -37,6 +37,15 @@ const CATEGORY_OPTIONS = [
   { value: "Data & AI", label: "Data & AI" },
   { value: "Design", label: "Design" },
   { value: "Product", label: "Product" },
+  { value: "Sales", label: "Sales" },
+  { value: "Marketing", label: "Marketing" },
+  { value: "Customer support", label: "Customer support" },
+  { value: "Finance", label: "Finance" },
+  { value: "People & HR", label: "People & HR" },
+  { value: "Legal", label: "Legal" },
+  { value: "Healthcare", label: "Healthcare" },
+  { value: "Education", label: "Education" },
+  { value: "Operations", label: "Operations" },
   { value: "Other", label: "Other" },
 ];
 
@@ -252,7 +261,12 @@ function JobRow({ job, upgradeHref, now }) {
   );
 }
 
-export default function JobsBrowser({ className = "landing-container flex flex-col gap-5 pb-20" }) {
+// `startRemote` is for the public page, which is titled Remote jobs. The pool
+// also holds on-site ones, so there the filter starts on.
+export default function JobsBrowser({
+  className = "landing-container flex flex-col gap-5 pb-20",
+  startRemote = false,
+}) {
   const { data: session } = useSession();
   const reduceMotion = useReducedMotion();
   const [now] = useState(() => Date.now());
@@ -261,7 +275,7 @@ export default function JobsBrowser({ className = "landing-container flex flex-c
   const [category, setCategory] = useState(ALL);
   const [period, setPeriod] = useState(ALL);
   const [jobType, setJobType] = useState(ALL);
-  const [remoteOnly, setRemoteOnly] = useState(false);
+  const [remoteOnly, setRemoteOnly] = useState(startRemote);
   const [paidOnly, setPaidOnly] = useState(false);
   const [page, setPage] = useState(1);
 
@@ -272,7 +286,7 @@ export default function JobsBrowser({ className = "landing-container flex flex-c
     category !== ALL ||
     period !== ALL ||
     jobType !== ALL ||
-    remoteOnly ||
+    remoteOnly !== startRemote ||
     paidOnly;
 
   useEffect(() => {
@@ -313,7 +327,7 @@ export default function JobsBrowser({ className = "landing-container flex flex-c
     setCategory(ALL);
     setPeriod(ALL);
     setJobType(ALL);
-    setRemoteOnly(false);
+    setRemoteOnly(startRemote);
     setPaidOnly(false);
     setPage(1);
   };

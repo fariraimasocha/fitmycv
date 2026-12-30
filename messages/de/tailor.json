@@ -296,6 +296,13 @@
       "apply": "Anwenden"
     },
     "review": {
+      "now": "Jetzt",
+      "before": "Vorher",
+      "suggested": "Vorschlag",
+      "applyAll": "Alle anwenden ({count})",
+      "undo": "Rückgängig",
+      "undoAria": "Diese Korrektur rückgängig machen: {fix}",
+      "editYourself": "Bearbeite das selbst im Tab „Angepasster CV“.",
       "suggestions": "Vorschläge",
       "inSection": "In {section}",
       "strengths": "Stärken",

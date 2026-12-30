@@ -135,6 +135,9 @@ const userSchema = new mongoose.Schema(
       hideHowItWorks: { type: Boolean, default: false },
       lastRunAt: { type: Date, default: null },
     },
+    // Answers reused on application forms. The shape is readProfile in
+    // lib/apply-answers.js. Left out of every query that does not ask for it.
+    applyProfile: { type: mongoose.Schema.Types.Mixed, select: false },
   },
   { timestamps: true },
 );

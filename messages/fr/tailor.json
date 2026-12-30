@@ -296,6 +296,13 @@
       "apply": "Appliquer"
     },
     "review": {
+      "now": "Actuel",
+      "before": "Avant",
+      "suggested": "Suggestion",
+      "applyAll": "Tout appliquer ({count})",
+      "undo": "Annuler",
+      "undoAria": "Annuler cette correction : {fix}",
+      "editYourself": "Modifiez ce point vous-même dans l’onglet CV adapté.",
       "suggestions": "Suggestions",
       "inSection": "Dans {section}",
       "strengths": "Points forts",

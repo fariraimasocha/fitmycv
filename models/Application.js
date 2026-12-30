@@ -96,6 +96,12 @@ const applicationSchema = new mongoose.Schema(
     contacts: [contactSchema],
     // Hidden from the board without losing the record or its history.
     archived: { type: Boolean, default: false },
+    // The employer's form with our answers: { source, preparedAt, fields }.
+    // Holds personal answers, so only queries that ask for it get it.
+    form: { type: mongoose.Schema.Types.Mixed, select: false },
+    // The automatic submit test: { state, runId, workspaceId, startedAt,
+    // finishedAt, detail, costUsd }. States are in lib/auto-submit-rules.js.
+    submission: { type: mongoose.Schema.Types.Mixed, select: false },
   },
   { timestamps: true }
 );

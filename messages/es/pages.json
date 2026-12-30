@@ -363,5 +363,77 @@
     "ctaTitle": "¿Tienes un puesto por cubrir?",
     "ctaBody": "Cuéntanoslo y te responderemos con las opciones.",
     "ctaButton": "Escríbenos"
+  },
+  "howItWorks": {
+    "metaTitle": "Cómo funciona FitMyCV, paso a paso",
+    "metaDescription": "Crea una cuenta gratis, sube tu CV, encuentra un empleo, adapta tu CV, descárgalo y postúlate. Mira qué haces en cada paso.",
+    "eyebrow": "Cómo funciona",
+    "title": "De tu CV a una candidatura enviada, en seis pasos.",
+    "intro": "Sube tu CV una sola vez. Después, cada empleo nuevo empieza en el paso tres.",
+    "cta": "Crear una cuenta gratis",
+    "stepLabel": "Paso {number}",
+    "faqHeading": "Preguntas sobre cómo funciona",
+    "seeAll": "Ver los seis pasos",
+    "steps": {
+      "account": {
+        "title": "Crea tu cuenta",
+        "body": "Continúa con Google o escribe tu correo y te enviamos un enlace de acceso. No hay contraseña que recordar.",
+        "note": "Gratis. No hace falta pagar para registrarte.",
+        "link": "Crear mi cuenta",
+        "alt": "Opciones de acceso: Google o un enlace por correo"
+      },
+      "upload": {
+        "title": "Sube tu CV",
+        "body": "Añade tu CV en PDF o pega el texto. Lo ordenamos en secciones y tú revisas los datos y guardas.",
+        "note": "Gratis. Solo PDF, hasta 8 MB.",
+        "alt": "El recuadro para subir el CV"
+      },
+      "find": {
+        "title": "Encuentra un empleo",
+        "body": "¿Viste un puesto en otro sitio? Copia su enlace. O abre la búsqueda de empleos en la aplicación para ver puestos remotos ordenados según encajan con tu CV.",
+        "note": "Explorar es gratis. Los nombres de empresa y los enlaces para postularte requieren Pro.",
+        "link": "Explorar empleos",
+        "alt": "Tres empleos de ejemplo, cada uno con un botón para adaptar el CV"
+      },
+      "tailor": {
+        "title": "Adapta tu CV al empleo",
+        "body": "Pega el enlace del empleo e inicia la adaptación. Leemos la oferta, reescribimos tu CV para el puesto y redactamos una carta de presentación a juego.",
+        "note": "Vista previa gratis. Si un sitio bloquea el enlace, pega la descripción del empleo.",
+        "link": "Cómo funciona la adaptación",
+        "alt": "La página para adaptar el CV con un enlace de empleo pegado"
+      },
+      "download": {
+        "title": "Revisa y descarga",
+        "body": "Lee cada línea y edita lo que quieras. Elige una plantilla y descarga tu CV y tu carta en PDF o Word.",
+        "note": "Los documentos completos y las descargas requieren Pro.",
+        "link": "Ver precios",
+        "alt": "Un CV adaptado en el editor, con vista previa en vivo y botón de descarga"
+      },
+      "apply": {
+        "title": "Postúlate y haz seguimiento",
+        "body": "Envía tu CV y tu carta en el sitio de la empresa. Luego mueve el empleo por tu tablero según te respondan, de postulado a oferta.",
+        "note": "El tablero de candidaturas es parte de Pro.",
+        "link": "Ver el seguimiento de candidaturas",
+        "alt": "El tablero de candidaturas con empleos guardados y enviados"
+      }
+    },
+    "faqs": {
+      "free": {
+        "q": "¿Qué puedo hacer gratis?",
+        "a": "Puedes crear una cuenta, subir tu CV, explorar empleos y ver una vista previa del CV y la carta adaptados. Pro desbloquea los documentos completos, las descargas y el seguimiento de candidaturas."
+      },
+      "ownJob": {
+        "q": "¿Puedo usar un empleo que encontré en otro sitio?",
+        "a": "Sí. Pega el enlace de la oferta. Si el sitio no nos deja leerla, pega la descripción del empleo."
+      },
+      "submit": {
+        "q": "¿FitMyCV se postula por mí?",
+        "a": "No en estos seis pasos. Tú descargas tus documentos y te postulas. Autopilot, parte de Pro, puede enviar candidaturas desde tu Gmail si lo activas."
+      },
+      "invent": {
+        "q": "¿Inventará experiencia que no tengo?",
+        "a": "La IA tiene la instrucción de usar solo lo que hay en tu CV y no inventar empresas, puestos ni cifras. Lee siempre el resultado antes de enviarlo."
+      }
+    }
   }
 }

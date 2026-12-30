@@ -21,7 +21,8 @@
       "parsing": "Erfahrung wird in Abschnitte sortiert",
       "saving": "Angaben werden vorbereitet",
       "complete": "Fertig. Prüf deine Angaben."
-    }
+    },
+    "missingDates": "{count, plural, one {Wir konnten die Daten einer Position nicht bestätigen. Ergänze sie unter Mein Lebenslauf.} other {Wir konnten die Daten von # Positionen nicht bestätigen. Ergänze sie unter Mein Lebenslauf.}}"
   },
   "templatePicker": {
     "title": "Vorlage wählen",
@@ -277,12 +278,11 @@
     "capped": "Die Punktzahl ist wegen eines blockierenden Problems gedeckelt: {title}",
     "toFix": "{count} zu beheben",
     "nothingToFix": "Hier gibt es nichts zu beheben.",
-    "notScored": "Nicht bewertet",
     "nothingToSuggest": "Keine Vorschläge.",
     "coverage": {
       "empty": "Aus dieser Anzeige ließen sich keine konkreten Begriffe herauslesen, sie besteht also vielleicht vor allem aus Standardtext.",
       "found": "{matched} von {total} Begriffen gefunden",
-      "note": "Wird getrennt von der Punktzahl gezählt. Die Abdeckung sagt nichts voraus.",
+      "note": "Das sind die Teile Fähigkeiten und Keywords deiner Punktzahl.",
       "missing": "Nicht in deinem Lebenslauf",
       "matched": "Bereits abgedeckt",
       "stuffed": "Viel häufiger wiederholt als in der Anzeige: {terms}. Starke Wiederholung kann wie Keyword-Stuffing wirken."
@@ -320,7 +320,7 @@
     },
     "checking": "Dein Lebenslauf wird geprüft…",
     "empty": "Dein ATS-Check erscheint hier, nachdem du deinen Lebenslauf angepasst hast.",
-    "footer": "Hier wird geprüft, ob Software die Angaben in deinem Lebenslauf lesen kann: Kontaktdaten, Abschnitte und Daten. Ob eine Bewerbung abgelehnt wird, sagt das nicht voraus, und kein Tool kann das.",
+    "footer": "Das ist die eigene Punktzahl von FitMyCV, berechnet aus deinem Lebenslauf und dieser Anzeige. Es ist nicht die Punktzahl eines Arbeitgebersystems, und sie sagt nicht voraus, ob eine Bewerbung abgelehnt wird.",
     "categories": {
       "contact": {
         "label": "Kontaktdaten",
@@ -336,7 +336,7 @@
       },
       "content": {
         "label": "Text",
-        "description": "Tipps für die Person, die ihn liest. Nichts davon beeinflusst die Punktzahl."
+        "description": "Wie sich deine Stichpunkte lesen: Zahlen, erste Wörter und Länge. Das fließt in den Teil Qualität der Stichpunkte ein."
       }
     },
     "findings": {
@@ -361,8 +361,8 @@
         "action": "Füg mindestens eine Stadt und ein Land hinzu."
       },
       "MALFORMED_URL": {
-        "title": "Diesem Link fehlt https://.",
-        "action": "Schreib die vollständige Adresse, inklusive https://."
+        "title": "Das sieht nicht wie eine Webadresse aus.",
+        "action": "Prüfe sie auf Tippfehler. Eine Kurzform wie linkedin.com/in/deinname ist in Ordnung."
       },
       "NO_EXPERIENCE": {
         "title": "Dein Lebenslauf zeigt keine Berufserfahrung.",
@@ -427,9 +427,24 @@
       "EMPLOYMENT_GAP": {
         "title": "Zwischen zwei Positionen liegt eine Lücke von mehr als sechs Monaten.",
         "action": "Eine Lücke ist in Ordnung. Füg nur dann eine kurze Zeile dazu hinzu, wenn du möchtest."
+      },
+      "REPEATED_DATES": {
+        "title": "Zwei oder mehr Positionen haben dieselben Daten.",
+        "action": "Vergleiche sie mit deinem ursprünglichen Lebenslauf. Wenn du beide gleichzeitig hattest, lass sie so."
       }
     },
-    "aimFor": "Ziel: 80 oder mehr. Ab da wird der Wert grün."
+    "aimFor": "Fang mit dem niedrigsten Teil oben an. Ergänze eine fehlende Fähigkeit nur, wenn du sie wirklich hast.",
+    "downFrom": "{delta} weniger als {preScore}",
+    "parts": {
+      "title": "So entsteht diese Punktzahl",
+      "skills": "Fähigkeiten aus der Anzeige im Lebenslauf",
+      "keywords": "Keywords aus der Anzeige im Lebenslauf",
+      "experience": "Berufsjahre und Senioritätsstufe",
+      "readability": "Lesbar für Software",
+      "bullets": "Qualität der Stichpunkte",
+      "weight": "{weight} % der Punktzahl"
+    },
+    "checksTitle": "Prüfungen zur Lesbarkeit"
   },
   "jobMatch": {
     "levels": {
@@ -584,6 +599,7 @@
     "download": "PDF herunterladen"
   },
   "downloadButton": {
+    "word": "Word herunterladen",
     "errors": {
       "blocked": "Dein Browser hat den PDF-Tab blockiert. Erlaube Pop-ups für diese Seite und versuche es erneut.",
       "storage": "Dein PDF konnte nicht vorbereitet werden. Versuche es in einem normalen Browserfenster erneut."
@@ -689,7 +705,7 @@
       "sectionsAria": "Bereiche des angepassten Lebenslaufs",
       "linkedin": "LinkedIn-Nachricht schreiben",
       "peakKeywords": "{count, plural, one {# Schlüsselwort} other {# Schlüsselwörter}} aus der Anzeige ergänzt.",
-      "peakScore": "ATS-Score von {preScore} auf <score></score> gestiegen.",
+      "peakScore": "ATS-Score vorher {preScore}, jetzt <score></score>.",
       "peakBefore": "Dein Lebenslauf erreicht für diese Stelle gerade {score}. Der neue Score erscheint, sobald das fertig ist.",
       "peakLabel": "ATS-Score für diese Stelle",
       "nextLetter": "Dein Anschreiben für diese Stelle ist auch fertig.",
@@ -701,7 +717,8 @@
       "saveTailored": "Angepassten Lebenslauf speichern",
       "liveUpdates": "Aktualisiert sich beim Tippen",
       "keywordsAdded": "Aus der Anzeige hinzugefügte Keywords"
-    }
+    },
+    "fixNotApplied": "Nichts in deinem Lebenslauf stützt diese Korrektur, deshalb haben wir ihn so gelassen."
   },
   "tailoredList": {
     "title": "Angepasste Lebensläufe",
@@ -802,7 +819,8 @@
     "before": "Vorher",
     "after": "Nachher",
     "skillsKept": "Jede aufgeführte Fähigkeit stammt aus dem Lebenslauf, den du hochgeladen hast.",
-    "skillsRemoved": "Wir haben {count, plural, one {# Fähigkeit} other {# Fähigkeiten}} entfernt, die dein Lebenslauf nicht nennt: {skills}. Wenn du sie hast, ergänze sie unter Mein Lebenslauf und passe erneut an."
+    "skillsRemoved": "Wir haben {count, plural, one {# Fähigkeit} other {# Fähigkeiten}} entfernt, die dein Lebenslauf nicht nennt: {skills}. Wenn du sie hast, ergänze sie unter Mein Lebenslauf und passe erneut an.",
+    "rewritten": "{rewritten} von {total} Stichpunkten für diese Stelle umgeschrieben."
   },
   "whatNext": {
     "title": "Wie geht es weiter",

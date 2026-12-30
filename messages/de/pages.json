@@ -363,5 +363,77 @@
     "ctaTitle": "Eine Stelle zu besetzen?",
     "ctaBody": "Erzähl uns davon und wir melden uns mit den Optionen.",
     "ctaButton": "Schreib uns"
+  },
+  "howItWorks": {
+    "metaTitle": "So funktioniert FitMyCV, Schritt für Schritt",
+    "metaDescription": "Erstelle ein kostenloses Konto, lade deinen Lebenslauf hoch, finde eine Stelle, passe ihn an, lade ihn herunter und bewirb dich.",
+    "eyebrow": "So funktioniert's",
+    "title": "Vom Lebenslauf zur Bewerbung in sechs Schritten.",
+    "intro": "Lade deinen Lebenslauf einmal hoch. Danach beginnt jede neue Stelle bei Schritt drei.",
+    "cta": "Kostenloses Konto erstellen",
+    "stepLabel": "Schritt {number}",
+    "faqHeading": "Fragen zum Ablauf",
+    "seeAll": "Alle sechs Schritte ansehen",
+    "steps": {
+      "account": {
+        "title": "Erstelle dein Konto",
+        "body": "Melde dich mit Google an oder gib deine E-Mail-Adresse ein und wir senden dir einen Anmeldelink. Du brauchst kein Passwort.",
+        "note": "Kostenlos. Für die Anmeldung ist keine Zahlung nötig.",
+        "link": "Konto erstellen",
+        "alt": "Anmeldung mit Google oder per E-Mail-Link"
+      },
+      "upload": {
+        "title": "Lade deinen Lebenslauf hoch",
+        "body": "Füge deinen Lebenslauf als PDF hinzu oder füge den Text ein. Wir ordnen ihn in Abschnitte, du prüfst die Angaben und speicherst.",
+        "note": "Kostenlos. Nur PDF, bis 8 MB.",
+        "alt": "Das Feld zum Hochladen des Lebenslaufs"
+      },
+      "find": {
+        "title": "Finde eine Stelle",
+        "body": "Du hast woanders eine Stelle gefunden? Kopiere den Link. Oder öffne die Jobsuche in der App und sieh Remote-Stellen, sortiert danach, wie gut sie zu deinem Lebenslauf passen.",
+        "note": "Stöbern ist kostenlos. Firmennamen und Bewerbungslinks gibt es mit Pro.",
+        "link": "Stellen ansehen",
+        "alt": "Drei Beispielstellen, jeweils mit einer Schaltfläche zum Anpassen"
+      },
+      "tailor": {
+        "title": "Passe deinen Lebenslauf an",
+        "body": "Füge den Stellenlink ein und starte die Anpassung. Wir lesen die Anzeige, schreiben deinen Lebenslauf für die Stelle um und verfassen ein passendes Anschreiben.",
+        "note": "Vorschau kostenlos. Blockiert eine Seite den Link, füge die Stellenbeschreibung ein.",
+        "link": "So funktioniert die Anpassung",
+        "alt": "Die Seite zum Anpassen mit eingefügtem Stellenlink"
+      },
+      "download": {
+        "title": "Prüfe und lade herunter",
+        "body": "Lies jede Zeile und ändere, was du möchtest. Wähle eine Vorlage und lade Lebenslauf und Anschreiben als PDF oder Word herunter.",
+        "note": "Vollständige Dokumente und Downloads gibt es mit Pro.",
+        "link": "Preise ansehen",
+        "alt": "Ein angepasster Lebenslauf im Editor mit Live-Vorschau und Download"
+      },
+      "apply": {
+        "title": "Bewirb dich und behalte den Überblick",
+        "body": "Sende Lebenslauf und Anschreiben über die Website des Arbeitgebers. Verschiebe die Stelle dann auf deinem Board, von der Bewerbung bis zum Angebot.",
+        "note": "Das Bewerbungsboard gehört zu Pro.",
+        "link": "Bewerbungstracker ansehen",
+        "alt": "Das Bewerbungsboard mit gespeicherten und gesendeten Bewerbungen"
+      }
+    },
+    "faqs": {
+      "free": {
+        "q": "Was ist kostenlos?",
+        "a": "Du kannst ein Konto erstellen, deinen Lebenslauf hochladen, Stellen ansehen und eine Vorschau von Lebenslauf und Anschreiben erhalten. Pro schaltet vollständige Dokumente, Downloads und den Bewerbungstracker frei."
+      },
+      "ownJob": {
+        "q": "Kann ich eine Stelle von einer anderen Seite nutzen?",
+        "a": "Ja. Füge den Link zur Anzeige ein. Wenn die Seite uns das Lesen nicht erlaubt, füge die Stellenbeschreibung ein."
+      },
+      "submit": {
+        "q": "Bewirbt sich FitMyCV für mich?",
+        "a": "Nicht in diesen sechs Schritten. Du lädst deine Dokumente herunter und bewirbst dich selbst. Autopilot, Teil von Pro, kann Bewerbungen über dein Gmail senden, wenn du es einschaltest."
+      },
+      "invent": {
+        "q": "Erfindet die KI Erfahrung, die ich nicht habe?",
+        "a": "Die KI hat die Anweisung, nur deinen Lebenslauf zu nutzen und keine Arbeitgeber, Stellen oder Zahlen zu erfinden. Lies das Ergebnis immer, bevor du es sendest."
+      }
+    }
   }
 }

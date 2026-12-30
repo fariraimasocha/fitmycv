@@ -21,7 +21,8 @@
     },
     "pasteToggle": "Ou cole o texto do seu currículo",
     "pasteLabel": "Texto do seu currículo",
-    "pastePlaceholder": "Cole aqui seu currículo completo, do seu nome até o último emprego."
+    "pastePlaceholder": "Cole aqui seu currículo completo, do seu nome até o último emprego.",
+    "missingDates": "{count, plural, one {Não conseguimos confirmar as datas de um cargo. Adicione-as em Meu currículo.} other {Não conseguimos confirmar as datas de # cargos. Adicione-as em Meu currículo.}}"
   },
   "templatePicker": {
     "title": "Escolha um modelo",
@@ -277,12 +278,11 @@
     "capped": "A pontuação está limitada por causa de um problema que bloqueia: {title}",
     "toFix": "{count} para corrigir",
     "nothingToFix": "Nada para corrigir aqui.",
-    "notScored": "Sem pontuação",
     "nothingToSuggest": "Nada para sugerir.",
     "coverage": {
       "empty": "Não conseguimos extrair termos específicos desse anúncio, então ele pode ser quase todo texto genérico.",
       "found": "{matched} de {total} termos encontrados",
-      "note": "Contado separadamente da pontuação. A cobertura não prevê nada.",
+      "note": "Estas são as partes de habilidades e palavras-chave da sua pontuação.",
       "missing": "Não está no seu currículo",
       "matched": "Já incluído",
       "stuffed": "Repetidos muito mais vezes do que o anúncio usa: {terms}. Repetir demais pode parecer excesso de palavras-chave."
@@ -320,7 +320,7 @@
     },
     "checking": "Verificando seu currículo…",
     "empty": "Sua verificação ATS aparece aqui depois que você adaptar seu currículo.",
-    "footer": "Isto verifica se um software consegue ler os dados do seu currículo: contato, seções e datas. Não prevê se uma candidatura será rejeitada, e nenhuma ferramenta consegue prever.",
+    "footer": "Esta é a pontuação do próprio FitMyCV, calculada a partir do seu currículo e desta vaga. Não é a que o sistema de uma empresa dá, e não pode prever se uma candidatura será rejeitada.",
     "categories": {
       "contact": {
         "label": "Dados de contato",
@@ -336,7 +336,7 @@
       },
       "content": {
         "label": "Texto",
-        "description": "Conselhos para a pessoa que vai ler. Nada disso afeta a pontuação."
+        "description": "Como seus tópicos são lidos: números, primeiras palavras e tamanho. Isso conta na parte de qualidade dos tópicos."
       }
     },
     "findings": {
@@ -361,8 +361,8 @@
         "action": "Adicione pelo menos uma cidade e um país."
       },
       "MALFORMED_URL": {
-        "title": "Falta https:// neste link.",
-        "action": "Escreva o endereço completo, incluindo https://."
+        "title": "Isto não parece um endereço web.",
+        "action": "Veja se há um erro de digitação. Uma forma curta como linkedin.com/in/seunome serve."
       },
       "NO_EXPERIENCE": {
         "title": "Seu currículo não mostra experiência profissional.",
@@ -427,9 +427,24 @@
       "EMPLOYMENT_GAP": {
         "title": "Há um intervalo de mais de seis meses entre dois cargos.",
         "action": "Um intervalo não é problema. Adicione uma linha curta sobre ele só se quiser."
+      },
+      "REPEATED_DATES": {
+        "title": "Dois ou mais cargos têm as mesmas datas.",
+        "action": "Compare com o seu currículo original. Se você teve os dois ao mesmo tempo, deixe assim."
       }
     },
-    "aimFor": "Mire em 80 ou mais. É aí que a pontuação fica verde."
+    "aimFor": "Comece pela parte mais baixa acima. Adicione uma habilidade que falta só se você realmente a tiver.",
+    "downFrom": "Caiu {delta} de {preScore}",
+    "parts": {
+      "title": "Como esta pontuação é calculada",
+      "skills": "Habilidades da vaga no seu currículo",
+      "keywords": "Palavras-chave da vaga no seu currículo",
+      "experience": "Anos e senioridade",
+      "readability": "Legível por software",
+      "bullets": "Qualidade dos tópicos",
+      "weight": "{weight}% da pontuação"
+    },
+    "checksTitle": "Verificações de leitura"
   },
   "jobMatch": {
     "levels": {
@@ -584,6 +599,7 @@
     "download": "Baixar PDF"
   },
   "downloadButton": {
+    "word": "Baixar Word",
     "errors": {
       "blocked": "Seu navegador bloqueou a aba do PDF. Permita pop-ups para este site e tente de novo.",
       "storage": "Não foi possível preparar seu PDF. Tente de novo em uma janela normal do navegador."
@@ -701,7 +717,8 @@
     "addedToApplications": "Adicionamos esta vaga às Candidaturas para você acompanhar.",
     "openApplications": "Abrir candidaturas",
     "uploadCv": "Enviar CV",
-    "contactSupport": "Falar com o suporte"
+    "contactSupport": "Falar com o suporte",
+    "fixNotApplied": "Nada no seu currículo sustenta esta correção, então o deixamos como está."
   },
   "tailoredList": {
     "title": "Currículos adaptados",
@@ -802,7 +819,8 @@
     "before": "Antes",
     "after": "Depois",
     "skillsKept": "Cada competência listada vem do currículo que você enviou.",
-    "skillsRemoved": "Removemos {count, plural, one {# competência} other {# competências}} que seu currículo não menciona: {skills}. Se você as tem, adicione em Meu currículo e adapte de novo."
+    "skillsRemoved": "Removemos {count, plural, one {# competência} other {# competências}} que seu currículo não menciona: {skills}. Se você as tem, adicione em Meu currículo e adapte de novo.",
+    "rewritten": "{rewritten} de {total} tópicos reescritos para esta vaga."
   },
   "whatNext": {
     "title": "O que fazer agora",

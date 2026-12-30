@@ -109,13 +109,40 @@ function NothingHere({ children }) {
   );
 }
 
+/** Every part of the number, so a user can redo the sum. */
+function ScoreParts({ parts }) {
+  const t = useTranslations("tailor.ats.parts");
+  return (
+    <div className={cn("space-y-3 p-3", CARD)}>
+      <p className="text-sm leading-none font-semibold text-foreground">{t("title")}</p>
+      <ul className="space-y-3">
+        {parts.map(({ key, score, weight }) => {
+          const tone = scoreTone(score);
+          return (
+            <li key={key} className="space-y-1">
+              <div className="flex items-baseline gap-2 text-xs">
+                <span className="min-w-0 flex-1 font-medium text-foreground">{t(key)}</span>
+                <span className="shrink-0 text-muted-foreground">{t("weight", { weight })}</span>
+                <span className={cn("w-8 shrink-0 text-end font-semibold tabular-nums", tone.text)}>{score}</span>
+              </div>
+              <div className="h-1 overflow-hidden rounded-full bg-[var(--landing-paper-strong)]" aria-hidden="true">
+                <div className={cn("h-full rounded-full", tone.bar)} style={{ width: `${score}%` }} />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function ScoreHeader({ report, preScore, checking = false, fixGain = 0 }) {
   const t = useTranslations("tailor.ats");
   const tone = scoreTone(report.score);
   const capCode = report.cappedBy?.[0];
   const capFinding = capCode && report.findings.find((f) => f.code === capCode);
   const capTitle = capFinding?.title && findingText(t, capFinding, "title");
-  const delta = typeof preScore === "number" && report.score > preScore ? report.score - preScore : 0;
+  const delta = typeof preScore === "number" ? report.score - preScore : 0;
 
   return (
     <div className={cn("space-y-3 p-3", CARD)}>
@@ -138,9 +165,12 @@ function ScoreHeader({ report, preScore, checking = false, fixGain = 0 }) {
             {t("fixGain", { delta: fixGain })}
           </Badge>
         ) : (
-          delta > 0 && (
-            <Badge variant="secondary" className="ms-auto bg-[var(--dash-surface)] text-[var(--landing-success)]">
-              {t("upFrom", { delta, preScore })}
+          delta !== 0 && (
+            <Badge
+              variant="secondary"
+              className={cn("ms-auto bg-[var(--dash-surface)]", delta > 0 && "text-[var(--landing-success)]")}
+            >
+              {t(delta > 0 ? "upFrom" : "downFrom", { delta: Math.abs(delta), preScore })}
             </Badge>
           )
         )}
@@ -151,9 +181,6 @@ function ScoreHeader({ report, preScore, checking = false, fixGain = 0 }) {
           style={{ transform: `scaleX(${report.score / 100})` }}
         />
       </div>
-      <p className="text-xs text-muted-foreground">
-        {t("checksPassed", { passed: report.passedChecks, total: report.totalChecks })}
-      </p>
       {report.score < 80 && <p className="text-xs font-medium text-foreground">{t("aimFor")}</p>}
       {capTitle && (
         <p className="rounded-md bg-[var(--landing-paper-soft)] p-2 text-xs leading-normal text-muted-foreground">
@@ -200,7 +227,7 @@ function CategorySection({ category, findings }) {
   );
 }
 
-/** Unscored advice, kept visually apart so nobody reads it as part of the number. */
+/** Writing tips behind the bullet quality part of the score. */
 function WritingSection({ tips }) {
   const t = useTranslations("tailor.ats");
   return (
@@ -208,9 +235,6 @@ function WritingSection({ tips }) {
       <AccordionTrigger className="hover:no-underline">
         <span className="flex min-w-0 flex-1 items-center gap-2 pe-2">
           <span className="min-w-0 truncate">{categoryText(t, "content", "label", CATEGORIES.content.label)}</span>
-          <Badge variant="outline" className="shrink-0 font-normal">
-            {t("notScored")}
-          </Badge>
         </span>
       </AccordionTrigger>
       <AccordionContent className="space-y-3">
@@ -229,6 +253,9 @@ function WritingSection({ tips }) {
   );
 }
 
+// The skill list and the keyword list overlap: "Tableau" and "tableau".
+const uniqueTerms = (terms) => [...new Map(terms.map((term) => [term.toLowerCase(), term]).reverse()).values()].reverse();
+
 function JdCoverage({ coverage }) {
   const t = useTranslations("tailor.ats");
   if (coverage.total === 0) {
@@ -239,8 +266,8 @@ function JdCoverage({ coverage }) {
     );
   }
 
-  const missing = [...new Set([...coverage.skillsMissing, ...coverage.missing])];
-  const matched = [...new Set([...coverage.skillsMatched, ...coverage.matched])];
+  const missing = uniqueTerms([...coverage.skillsMissing, ...coverage.missing]);
+  const matched = uniqueTerms([...coverage.skillsMatched, ...coverage.matched]);
 
   return (
     <div className={cn("space-y-3 p-3", CARD)}>
@@ -522,13 +549,20 @@ export default function ATSScoreCard({
     );
   }
 
-  const { findings = [], categories = [], coverage, recommendations = [] } = atsData;
+  const { findings = [], categories = [], parts = [], coverage, recommendations = [] } = atsData;
   const inCategory = (key) => findings.filter((f) => f.category === key);
   const openCategories = categories.filter((c) => inCategory(c.key).length > 0).map((c) => c.key);
 
   return (
     <div className="space-y-4">
       <ScoreHeader report={atsData} preScore={preScore} checking={isLoading} fixGain={fixGain} />
+      {parts.length > 0 && <ScoreParts parts={parts} />}
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="text-sm font-semibold text-foreground">{t("checksTitle")}</h4>
+        <p className="text-xs text-muted-foreground">
+          {t("checksPassed", { passed: atsData.passedChecks, total: atsData.totalChecks })}
+        </p>
+      </div>
       <Accordion type="multiple" defaultValue={openCategories} className={cn("rounded-md border px-3", LINE)}>
         {categories.map((category) => (
           <CategorySection key={category.key} category={category} findings={inCategory(category.key)} />

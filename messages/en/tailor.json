@@ -21,7 +21,8 @@
     },
     "pasteToggle": "Or paste your CV text",
     "pasteLabel": "Your CV text",
-    "pastePlaceholder": "Paste your whole CV here, from your name to your last job."
+    "pastePlaceholder": "Paste your whole CV here, from your name to your last job.",
+    "missingDates": "{count, plural, one {We couldn't confirm the dates for one position. Add them in My CV.} other {We couldn't confirm the dates for # positions. Add them in My CV.}}"
   },
   "templatePicker": {
     "title": "Choose a template",
@@ -273,17 +274,16 @@
     "upFrom": "Up {delta} from {preScore}",
     "fixGain": "Up {delta} points from this fix",
     "checksPassed": "{passed} of {total} checks passed",
-    "aimFor": "Aim for 80 or more. That is where the score turns green.",
+    "aimFor": "Start with the lowest part above. Add a missing skill only if you really have it.",
     "checksPassedSentence": "{passed} of {total} checks passed.",
     "capped": "The score is capped because of a blocking problem: {title}",
     "toFix": "{count} to fix",
     "nothingToFix": "Nothing to fix here.",
-    "notScored": "Not scored",
     "nothingToSuggest": "Nothing to suggest.",
     "coverage": {
       "empty": "No specific terms could be pulled out of that posting, so it may be mostly boilerplate.",
       "found": "{matched} of {total} terms found",
-      "note": "Counted separately from the score. Coverage doesn't predict anything.",
+      "note": "These are the job skills and keywords parts of your score.",
       "missing": "Not in your CV",
       "matched": "Already covered",
       "stuffed": "Repeated far more often than the posting uses them: {terms}. Heavy repetition can read as keyword stuffing."
@@ -321,7 +321,7 @@
     },
     "checking": "Checking your CV…",
     "empty": "Your ATS check appears here after you tailor your CV.",
-    "footer": "This checks whether software can read your CV's details: contact information, sections and dates. It doesn't predict whether an application will be rejected, and no tool can.",
+    "footer": "This is FitMyCV's own score, worked out from your CV and this posting. It isn't the score an employer's system gives, and it can't predict whether an application will be rejected.",
     "categories": {
       "contact": {
         "label": "Contact details",
@@ -337,7 +337,7 @@
       },
       "content": {
         "label": "Writing",
-        "description": "Advice for the person reading it. None of this affects the score."
+        "description": "How your bullets read: numbers, opening words and length. This feeds the bullet quality part of the score."
       }
     },
     "findings": {
@@ -362,8 +362,8 @@
         "action": "Add at least a city and country."
       },
       "MALFORMED_URL": {
-        "title": "This link is missing https://.",
-        "action": "Write the full address, including https://."
+        "title": "This does not look like a web address.",
+        "action": "Check it for a typo. A short form such as linkedin.com/in/yourname is fine."
       },
       "NO_EXPERIENCE": {
         "title": "Your CV shows no work experience.",
@@ -428,8 +428,23 @@
       "EMPLOYMENT_GAP": {
         "title": "There is a gap of more than six months between two positions.",
         "action": "A gap is fine. Add a short line about it only if you want to."
+      },
+      "REPEATED_DATES": {
+        "title": "Two or more positions have the same dates.",
+        "action": "Check them against your original CV. If you held both at once, leave them."
       }
-    }
+    },
+    "downFrom": "Down {delta} from {preScore}",
+    "parts": {
+      "title": "How this score is made",
+      "skills": "Job skills in your CV",
+      "keywords": "Job keywords in your CV",
+      "experience": "Years and seniority",
+      "readability": "Readable by software",
+      "bullets": "Bullet quality",
+      "weight": "{weight}% of the score"
+    },
+    "checksTitle": "Readability checks"
   },
   "jobMatch": {
     "levels": {
@@ -584,6 +599,7 @@
     "download": "Download PDF"
   },
   "downloadButton": {
+    "word": "Download Word",
     "errors": {
       "blocked": "Your browser blocked the PDF tab. Allow pop-ups for this site and try again.",
       "storage": "Couldn't prepare your PDF. Try again in a normal browser window."
@@ -701,7 +717,8 @@
     "addedToApplications": "We added this role to Applications so you can track it.",
     "openApplications": "Open Applications",
     "uploadCv": "Upload CV",
-    "contactSupport": "Contact support"
+    "contactSupport": "Contact support",
+    "fixNotApplied": "Nothing in your CV supports this fix, so we left it as it is."
   },
   "tailoredList": {
     "title": "Tailored CVs",
@@ -802,7 +819,8 @@
     "before": "Before",
     "after": "After",
     "skillsKept": "Every skill listed comes from the CV you uploaded.",
-    "skillsRemoved": "We removed {count, plural, one {# skill} other {# skills}} your CV doesn't mention: {skills}. If you have {count, plural, one {it} other {them}}, add {count, plural, one {it} other {them}} on My CV and tailor again."
+    "skillsRemoved": "We removed {count, plural, one {# skill} other {# skills}} your CV doesn't mention: {skills}. If you have {count, plural, one {it} other {them}}, add {count, plural, one {it} other {them}} on My CV and tailor again.",
+    "rewritten": "{rewritten} of {total} bullets rewritten for this job."
   },
   "whatNext": {
     "title": "What next",

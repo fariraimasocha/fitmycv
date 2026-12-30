@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLineDownIcon, CheckIcon, SpinnerGapIcon } from "@phosphor-icons/react";
+import { ArrowLineDownIcon, CheckIcon, FileDocIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -115,6 +115,17 @@ export function DownloadButton({
           </span>
         ))}
       </span>
+    </button>
+  );
+}
+
+/** The same document as an editable Word file. Always beside a PDF download. */
+export function WordButton({ className, ...props }) {
+  const t = useTranslations("tailor.downloadButton");
+  return (
+    <button type="button" className={cn("dashboard-secondary-btn", className)} {...props}>
+      <FileDocIcon size={16} aria-hidden="true" />
+      {t("word")}
     </button>
   );
 }

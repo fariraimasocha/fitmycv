@@ -23,13 +23,27 @@ const PRINT_CSS = `
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   }
 }
+.print-top, .print-bottom { display: none; }
 @media print {
   /* margin:0 removes the browser's auto header/footer (page title, date, URL).
-     Page margins are applied as padding on the content instead. */
+     The side margins are padding. The top and bottom ones are a table header
+     and footer, because browsers repeat those on every page. Padding alone
+     left page two starting at the very edge of the paper. */
   @page { size: A4; margin: 0; }
   html, body { margin: 0 !important; background: #fff !important; }
   .no-print { display: none !important; }
-  [data-resume-template] { padding: 14mm !important; }
+  [data-resume-template] { padding: 0 14mm !important; }
+  .print-page { display: table; width: 100%; }
+  .print-body { display: table-row-group; }
+  .print-top { display: table-header-group; break-inside: avoid; }
+  .print-bottom { display: table-footer-group; break-inside: avoid; }
+  /* A role may run on to the next page between two bullets, never inside one
+     and never right after its title. Kept whole, it left big gaps. */
+  .print-body .break-inside-avoid:not(.flex):has(li) { break-inside: auto; }
+  .print-body .break-inside-avoid:not(.flex):has(li) > :not(:has(li)) { break-after: avoid; }
+  .print-body h2, .print-body li:first-child { break-after: avoid; }
+  .print-body li { break-inside: avoid; }
+  .print-top::before, .print-bottom::before { content: ""; display: block; height: 14mm; }
 }
 `;
 
@@ -156,16 +170,20 @@ export default function PrintPage() {
         </button>
       </div>
       <div className="print-page">
-        {payload.kind === "cover-letter" ? (
-          <CoverLetterPrint
-            content={payload.content}
-            meta={payload.meta}
-            template={payload.template}
-            style={payload.style}
-          />
-        ) : (
-          <ResumeTemplate data={payload.data} template={payload.template} style={payload.style} />
-        )}
+        <div className="print-top" aria-hidden="true" />
+        <div className="print-body">
+          {payload.kind === "cover-letter" ? (
+            <CoverLetterPrint
+              content={payload.content}
+              meta={payload.meta}
+              template={payload.template}
+              style={payload.style}
+            />
+          ) : (
+            <ResumeTemplate data={payload.data} template={payload.template} style={payload.style} />
+          )}
+        </div>
+        <div className="print-bottom" aria-hidden="true" />
       </div>
     </div>
   );

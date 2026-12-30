@@ -21,7 +21,8 @@
       "parsing": "Classement de votre expérience par sections",
       "saving": "Préparation de vos informations",
       "complete": "Terminé. Vérifiez vos informations."
-    }
+    },
+    "missingDates": "{count, plural, one {Nous n'avons pas pu confirmer les dates d'un poste. Ajoutez-les dans Mon CV.} other {Nous n'avons pas pu confirmer les dates de # postes. Ajoutez-les dans Mon CV.}}"
   },
   "templatePicker": {
     "title": "Choisir un modèle",
@@ -277,12 +278,11 @@
     "capped": "Le score est plafonné à cause d’un problème bloquant : {title}",
     "toFix": "{count} à corriger",
     "nothingToFix": "Rien à corriger ici.",
-    "notScored": "Non noté",
     "nothingToSuggest": "Aucune suggestion.",
     "coverage": {
       "empty": "Aucun terme précis n’a pu être extrait de cette offre, elle contient peut-être surtout du texte générique.",
       "found": "{matched} termes trouvés sur {total}",
-      "note": "Compté séparément du score. La couverture ne prédit rien.",
+      "note": "Ce sont les parties compétences et mots-clés de votre score.",
       "missing": "Absent de votre CV",
       "matched": "Déjà présent",
       "stuffed": "Répétés bien plus souvent que dans l’offre : {terms}. Une forte répétition peut passer pour du bourrage de mots-clés."
@@ -320,7 +320,7 @@
     },
     "checking": "Vérification de votre CV…",
     "empty": "Votre vérification ATS apparaîtra ici une fois votre CV adapté.",
-    "footer": "Ceci vérifie si un logiciel peut lire les informations de votre CV : coordonnées, sections et dates. Cela ne prédit pas si une candidature sera rejetée, et aucun outil ne le peut.",
+    "footer": "Ce score est propre à FitMyCV, calculé à partir de votre CV et de cette offre. Ce n'est pas celui du système d'un employeur, et il ne peut pas prédire si une candidature sera rejetée.",
     "categories": {
       "contact": {
         "label": "Coordonnées",
@@ -336,7 +336,7 @@
       },
       "content": {
         "label": "Rédaction",
-        "description": "Des conseils pour la personne qui le lit. Rien de tout cela n’affecte le score."
+        "description": "La lecture de vos puces : chiffres, premiers mots et longueur. Cela compte dans la partie qualité des puces."
       }
     },
     "findings": {
@@ -361,8 +361,8 @@
         "action": "Ajoutez au moins une ville et un pays."
       },
       "MALFORMED_URL": {
-        "title": "Il manque https:// à ce lien.",
-        "action": "Écrivez l’adresse complète, avec https://."
+        "title": "Ceci ne ressemble pas à une adresse web.",
+        "action": "Vérifiez qu’il n’y a pas de faute. Une forme courte comme linkedin.com/in/votrenom convient."
       },
       "NO_EXPERIENCE": {
         "title": "Votre CV ne montre aucune expérience professionnelle.",
@@ -427,9 +427,24 @@
       "EMPLOYMENT_GAP": {
         "title": "Il y a un écart de plus de six mois entre deux postes.",
         "action": "Un écart n’est pas un problème. Ajoutez une courte ligne à ce sujet seulement si vous le souhaitez."
+      },
+      "REPEATED_DATES": {
+        "title": "Deux postes ou plus ont les mêmes dates.",
+        "action": "Comparez-les avec votre CV d'origine. Si vous occupiez les deux en même temps, laissez-les."
       }
     },
-    "aimFor": "Visez 80 ou plus. C'est là que le score passe au vert."
+    "aimFor": "Commencez par la partie la plus basse ci-dessus. Ajoutez une compétence manquante seulement si vous l'avez vraiment.",
+    "downFrom": "{delta} de moins que {preScore}",
+    "parts": {
+      "title": "Comment ce score est calculé",
+      "skills": "Compétences du poste dans votre CV",
+      "keywords": "Mots-clés du poste dans votre CV",
+      "experience": "Années et niveau",
+      "readability": "Lisible par un logiciel",
+      "bullets": "Qualité des puces",
+      "weight": "{weight} % du score"
+    },
+    "checksTitle": "Vérifications de lisibilité"
   },
   "jobMatch": {
     "levels": {
@@ -584,6 +599,7 @@
     "download": "Télécharger le PDF"
   },
   "downloadButton": {
+    "word": "Télécharger en Word",
     "errors": {
       "blocked": "Votre navigateur a bloqué l'onglet du PDF. Autorisez les fenêtres pop-up pour ce site et réessayez.",
       "storage": "Impossible de préparer votre PDF. Réessayez dans une fenêtre de navigation normale."
@@ -701,7 +717,8 @@
       "saveTailored": "Enregistrer le CV adapté",
       "liveUpdates": "Mis à jour pendant la saisie",
       "keywordsAdded": "Mots-clés ajoutés depuis l’offre"
-    }
+    },
+    "fixNotApplied": "Rien dans votre CV ne justifie cette correction, nous l'avons donc laissé tel quel."
   },
   "tailoredList": {
     "title": "CV adaptés",
@@ -802,7 +819,8 @@
     "before": "Avant",
     "after": "Après",
     "skillsKept": "Chaque compétence listée vient du CV que vous avez importé.",
-    "skillsRemoved": "Nous avons retiré {count, plural, one {# compétence} other {# compétences}} que votre CV ne mentionne pas : {skills}. Si vous les avez, ajoutez-les dans Mon CV et relancez l'adaptation."
+    "skillsRemoved": "Nous avons retiré {count, plural, one {# compétence} other {# compétences}} que votre CV ne mentionne pas : {skills}. Si vous les avez, ajoutez-les dans Mon CV et relancez l'adaptation.",
+    "rewritten": "{rewritten} puces sur {total} réécrites pour ce poste."
   },
   "whatNext": {
     "title": "Et maintenant",

@@ -142,6 +142,9 @@ export default function ResumeUpload({ onParsed }) {
         ? { source: "paste", chars: pastedText.length }
         : { source: "pdf", file_size_bytes: file.size });
       onParsed({ ...result.data, rawText: result.rawText });
+      // The upload route empties a date the CV text does not back up.
+      const undated = (result.data.work || []).filter((role) => !role.startDate).length;
+      if (undated) toast.warning(t("missingDates", { count: undated }), { duration: 12000 });
     } catch (error) {
       trackEvent("resume_upload_failed", {
         source: pasting ? "paste" : "pdf",

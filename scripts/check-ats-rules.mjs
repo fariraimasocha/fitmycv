@@ -63,13 +63,23 @@ assert.ok(noEmailReport.score <= 60, `blocker cap ignored: ${noEmailReport.score
 
 // Paths point at the field
 const broken = clean();
-broken.basics.profiles[0].url = "linkedin.com/in/ada";
+broken.basics.profiles[0].url = "my linkedin page";
 broken.work[1].endDate = "2018-01";
 broken.work[0].startDate = "Spring 2022";
 const brokenReport = checkCv(broken, NOW);
 assert.equal(at(brokenReport, "MALFORMED_URL"), "basics.profiles.0.url");
 assert.equal(at(brokenReport, "REVERSED_PERIOD"), "work.1.endDate");
 assert.equal(at(brokenReport, "UNPARSEABLE_DATE"), "work.0.startDate");
+
+// A link is fine without https://, and a bad one is only a tip
+for (const url of ["linkedin.com/in/ada", "www.ada.dev", "https://ada.dev/cv?x=1", "http://ada.co.uk"]) {
+  const cv = clean();
+  cv.basics.profiles[0].url = url;
+  assert.deepEqual(codes(checkCv(cv, NOW)), [], url);
+}
+const badLink = clean();
+badLink.basics.profiles[0].url = "my linkedin page";
+assert.equal(checkCv(badLink, NOW).score, 100);
 
 // A warning is charged once, however often it fires
 const oneEmpty = clean();

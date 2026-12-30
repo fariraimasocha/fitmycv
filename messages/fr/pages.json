@@ -363,5 +363,77 @@
     "ctaTitle": "Un poste à pourvoir ?",
     "ctaBody": "Parlez-nous-en et nous reviendrons vers vous avec les options.",
     "ctaButton": "Écrivez-nous"
+  },
+  "howItWorks": {
+    "metaTitle": "Comment fonctionne FitMyCV, étape par étape",
+    "metaDescription": "Créez un compte gratuit, importez votre CV, trouvez une offre, adaptez votre CV, téléchargez-le et postulez. Voyez quoi faire à chaque étape.",
+    "eyebrow": "Comment ça marche",
+    "title": "De votre CV à la candidature envoyée, en six étapes.",
+    "intro": "Importez votre CV une seule fois. Ensuite, chaque nouvelle offre commence à l'étape trois.",
+    "cta": "Créer un compte gratuit",
+    "stepLabel": "Étape {number}",
+    "faqHeading": "Questions sur le fonctionnement",
+    "seeAll": "Voir les six étapes",
+    "steps": {
+      "account": {
+        "title": "Créez votre compte",
+        "body": "Continuez avec Google, ou saisissez votre e-mail et nous vous envoyons un lien de connexion. Aucun mot de passe à retenir.",
+        "note": "Gratuit. Aucun paiement pour s'inscrire.",
+        "link": "Créer mon compte",
+        "alt": "Options de connexion : Google ou un lien par e-mail"
+      },
+      "upload": {
+        "title": "Importez votre CV",
+        "body": "Ajoutez votre CV en PDF ou collez le texte. Nous le classons en sections, puis vous vérifiez les détails et enregistrez.",
+        "note": "Gratuit. PDF uniquement, 8 Mo maximum.",
+        "alt": "La zone d'import du CV"
+      },
+      "find": {
+        "title": "Trouvez une offre",
+        "body": "Vous avez repéré un poste ailleurs ? Copiez son lien. Ou ouvrez la recherche d'offres dans l'application pour voir des postes à distance classés selon leur adéquation avec votre CV.",
+        "note": "La consultation est gratuite. Les noms d'entreprise et les liens de candidature nécessitent Pro.",
+        "link": "Parcourir les offres",
+        "alt": "Trois exemples d'offres, chacune avec un bouton pour adapter un CV"
+      },
+      "tailor": {
+        "title": "Adaptez votre CV à l'offre",
+        "body": "Collez le lien de l'offre et lancez l'adaptation. Nous lisons l'annonce, réécrivons votre CV pour le poste et rédigeons une lettre de motivation assortie.",
+        "note": "Aperçu gratuit. Si un site bloque le lien, collez la description du poste.",
+        "link": "Comment fonctionne l'adaptation",
+        "alt": "La page d'adaptation du CV avec un lien d'offre collé"
+      },
+      "download": {
+        "title": "Relisez et téléchargez",
+        "body": "Lisez chaque ligne et modifiez ce que vous voulez. Choisissez un modèle, puis téléchargez votre CV et votre lettre en PDF ou Word.",
+        "note": "Les documents complets et les téléchargements nécessitent Pro.",
+        "link": "Voir les tarifs",
+        "alt": "Un CV adapté dans l'éditeur, avec un aperçu en direct et un bouton de téléchargement"
+      },
+      "apply": {
+        "title": "Postulez et suivez",
+        "body": "Envoyez votre CV et votre lettre sur le site de l'employeur. Déplacez ensuite l'offre sur votre tableau au fil des réponses, de la candidature à la proposition.",
+        "note": "Le tableau des candidatures fait partie de Pro.",
+        "link": "Voir le suivi des candidatures",
+        "alt": "Le tableau des candidatures avec des offres enregistrées et envoyées"
+      }
+    },
+    "faqs": {
+      "free": {
+        "q": "Que puis-je faire gratuitement ?",
+        "a": "Vous pouvez créer un compte, importer votre CV, parcourir les offres et prévisualiser un CV et une lettre adaptés. Pro débloque les documents complets, les téléchargements et le suivi des candidatures."
+      },
+      "ownJob": {
+        "q": "Puis-je utiliser une offre trouvée sur un autre site ?",
+        "a": "Oui. Collez le lien de l'annonce. Si le site nous empêche de la lire, collez la description du poste."
+      },
+      "submit": {
+        "q": "FitMyCV postule-t-il à ma place ?",
+        "a": "Pas dans ces six étapes. Vous téléchargez vos documents et postulez vous-même. Autopilot, inclus dans Pro, peut envoyer des candidatures depuis votre Gmail si vous l'activez."
+      },
+      "invent": {
+        "q": "L'IA peut-elle inventer de l'expérience ?",
+        "a": "L'IA a pour consigne d'utiliser uniquement votre CV et de ne jamais inventer d'employeurs, de postes ou de chiffres. Relisez toujours le résultat avant de l'envoyer."
+      }
+    }
   }
 }

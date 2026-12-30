@@ -363,5 +363,77 @@
     "ctaTitle": "Tem uma vaga para preencher?",
     "ctaBody": "Conte para a gente e responderemos com as opções.",
     "ctaButton": "Envie um e-mail"
+  },
+  "howItWorks": {
+    "metaTitle": "Como funciona o FitMyCV, passo a passo",
+    "metaDescription": "Crie uma conta grátis, envie seu currículo, encontre uma vaga, adapte o currículo, baixe e candidate-se. Veja o que fazer em cada passo.",
+    "eyebrow": "Como funciona",
+    "title": "Do seu currículo à candidatura enviada, em seis passos.",
+    "intro": "Envie seu currículo uma vez. Depois, cada nova vaga começa no passo três.",
+    "cta": "Criar conta grátis",
+    "stepLabel": "Passo {number}",
+    "faqHeading": "Perguntas sobre como funciona",
+    "seeAll": "Ver os seis passos",
+    "steps": {
+      "account": {
+        "title": "Crie sua conta",
+        "body": "Continue com o Google ou digite seu e-mail e enviamos um link de acesso. Não há senha para lembrar.",
+        "note": "Grátis. Não é preciso pagar para se cadastrar.",
+        "link": "Criar minha conta",
+        "alt": "Opções de acesso: Google ou link por e-mail"
+      },
+      "upload": {
+        "title": "Envie seu currículo",
+        "body": "Adicione seu currículo em PDF ou cole o texto. Nós o organizamos em seções, e você confere os dados e salva.",
+        "note": "Grátis. Somente PDF, até 8 MB.",
+        "alt": "A área de envio do currículo"
+      },
+      "find": {
+        "title": "Encontre uma vaga",
+        "body": "Achou uma vaga em outro site? Copie o link. Ou abra a busca de vagas no aplicativo para ver vagas remotas ordenadas pelo quanto combinam com seu currículo.",
+        "note": "Explorar é grátis. Nomes de empresas e links de candidatura exigem o Pro.",
+        "link": "Explorar vagas",
+        "alt": "Três vagas de exemplo, cada uma com um botão para adaptar o currículo"
+      },
+      "tailor": {
+        "title": "Adapte o currículo à vaga",
+        "body": "Cole o link da vaga e inicie a adaptação. Lemos o anúncio, reescrevemos seu currículo para a vaga e escrevemos uma carta de apresentação que combina.",
+        "note": "Prévia grátis. Se um site bloquear o link, cole a descrição da vaga.",
+        "link": "Como funciona a adaptação",
+        "alt": "A página de adaptação com um link de vaga colado"
+      },
+      "download": {
+        "title": "Revise e baixe",
+        "body": "Leia cada linha e edite o que quiser. Escolha um modelo e baixe o currículo e a carta em PDF ou Word.",
+        "note": "Documentos completos e downloads exigem o Pro.",
+        "link": "Ver preços",
+        "alt": "Um currículo adaptado no editor, com prévia ao vivo e botão de download"
+      },
+      "apply": {
+        "title": "Candidate-se e acompanhe",
+        "body": "Envie o currículo e a carta no site da empresa. Depois mova a vaga no seu quadro conforme as respostas chegam, da candidatura à proposta.",
+        "note": "O quadro de candidaturas faz parte do Pro.",
+        "link": "Ver o acompanhamento de vagas",
+        "alt": "O quadro de candidaturas com vagas salvas e enviadas"
+      }
+    },
+    "faqs": {
+      "free": {
+        "q": "O que posso fazer de graça?",
+        "a": "Você pode criar uma conta, enviar seu currículo, explorar vagas e ver uma prévia do currículo e da carta adaptados. O Pro libera os documentos completos, os downloads e o acompanhamento de candidaturas."
+      },
+      "ownJob": {
+        "q": "Posso usar uma vaga que achei em outro site?",
+        "a": "Sim. Cole o link do anúncio. Se o site não nos deixar ler a página, cole a descrição da vaga."
+      },
+      "submit": {
+        "q": "O FitMyCV se candidata por mim?",
+        "a": "Não nestes seis passos. Você baixa os documentos e se candidata. O Autopilot, parte do Pro, pode enviar candidaturas pelo seu Gmail se você o ativar."
+      },
+      "invent": {
+        "q": "A IA vai inventar experiência que não tenho?",
+        "a": "A IA é instruída a usar apenas o que está no seu currículo e a nunca inventar empresas, cargos ou números. Leia sempre o resultado antes de enviar."
+      }
+    }
   }
 }

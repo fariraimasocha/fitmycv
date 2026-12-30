@@ -363,5 +363,77 @@
     "ctaTitle": "Have a role to fill?",
     "ctaBody": "Tell us about it and we will get back to you with the options.",
     "ctaButton": "Email us"
+  },
+  "howItWorks": {
+    "metaTitle": "How FitMyCV Works, Step by Step",
+    "metaDescription": "Create a free account, upload your CV, find a job, tailor your CV to it, download it and apply. See what you do at each step.",
+    "eyebrow": "How it works",
+    "title": "From your CV to a sent application, in six steps.",
+    "intro": "Upload your CV once. After that, each new job starts at step three.",
+    "cta": "Create a free account",
+    "stepLabel": "Step {number}",
+    "faqHeading": "Questions about how it works",
+    "seeAll": "See all six steps",
+    "steps": {
+      "account": {
+        "title": "Create your account",
+        "body": "Continue with Google, or enter your email and we send you a sign-in link. There is no password to remember.",
+        "note": "Free. No payment needed to sign up.",
+        "link": "Create your account",
+        "alt": "Sign-in options: Google or an email link"
+      },
+      "upload": {
+        "title": "Upload your CV",
+        "body": "Add your CV as a PDF, or paste the text. We sort it into sections, then you check the details and save.",
+        "note": "Free. PDF only, up to 8MB.",
+        "alt": "The CV upload box"
+      },
+      "find": {
+        "title": "Find a job",
+        "body": "Found a role somewhere else? Copy its link. Or open Find jobs in the app to see remote roles ranked by how well they fit your CV.",
+        "note": "Browsing is free. Company names and apply links need Pro.",
+        "link": "Browse jobs",
+        "alt": "Three example jobs, each with a button to tailor a CV to it"
+      },
+      "tailor": {
+        "title": "Tailor your CV to the job",
+        "body": "Paste the job link and select Tailor my CV. We read the listing, rewrite your CV for the role and write a cover letter to match.",
+        "note": "Free to preview. If a site blocks the link, paste the job description.",
+        "link": "How tailoring works",
+        "alt": "The Tailor CV page with a job link pasted in"
+      },
+      "download": {
+        "title": "Review and download",
+        "body": "Read every line and edit anything. Pick a template, then download your CV and cover letter as PDF or Word files.",
+        "note": "Full documents and downloads need Pro.",
+        "link": "See pricing",
+        "alt": "A tailored CV in the editor, with a live preview and a download button"
+      },
+      "apply": {
+        "title": "Apply and track it",
+        "body": "Send your CV and cover letter on the employer's site. Then move the job across your board as you hear back, from applied to offer.",
+        "note": "The applications board is part of Pro.",
+        "link": "See the job tracker",
+        "alt": "The applications board with saved and applied jobs"
+      }
+    },
+    "faqs": {
+      "free": {
+        "q": "What can I do for free?",
+        "a": "You can create an account, upload your CV, browse jobs and preview a tailored CV and cover letter. Pro unlocks the full documents, downloads and application tracking."
+      },
+      "ownJob": {
+        "q": "Can I use a job I found on another site?",
+        "a": "Yes. Paste the link to the listing. If the site blocks us from reading it, paste the job description instead."
+      },
+      "submit": {
+        "q": "Does FitMyCV apply for me?",
+        "a": "Not in these six steps. You download your documents and apply yourself. Autopilot, part of Pro, can email applications from your Gmail if you turn it on."
+      },
+      "invent": {
+        "q": "Will it make up experience I don't have?",
+        "a": "The AI is told to use only what is in your CV and never to invent employers, roles or numbers. Always read the result before you send it."
+      }
+    }
   }
 }

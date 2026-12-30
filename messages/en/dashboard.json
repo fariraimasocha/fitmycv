@@ -279,7 +279,11 @@
     "card": {
       "needsFollowUp": "Needs follow-up",
       "cvLinked": "CV linked",
-      "readyToApply": "Ready to apply"
+      "readyToApply": "Ready to apply",
+      "stageDaysShort": "{days}d",
+      "stageDays": "Days in this stage: {days}",
+      "quiet": "Quiet {days}d",
+      "quietTitle": "Days with no change: {days}. Time to follow up."
     },
     "actions": {
       "deleted": "Application deleted",
@@ -497,7 +501,58 @@
       "popupBlocked": "Allow pop-ups to download your CV.",
       "storageFailed": "Your browser blocked the download. Try a normal window.",
       "loadError": "Couldn't load the CV for this application. Open the tailored CV instead.",
-      "trackNote": "When the employer replies, the confirmation email moves this application forward on its own."
+      "trackNote": "When the employer replies, the confirmation email moves this application forward on its own.",
+      "answers": {
+        "title": "Your saved answers",
+        "description": "Forms ask these again and again. Save each answer once, then copy it into the form.",
+        "topics": {
+          "rightToWork": "Right to work",
+          "sponsorship": "Visa sponsorship",
+          "relocation": "Relocation",
+          "salary": "Salary expectation",
+          "noticePeriod": "Notice period",
+          "startDate": "Earliest start date"
+        },
+        "placeholders": {
+          "rightToWork": "Example: I can work in the UK without a visa.",
+          "sponsorship": "Example: I do not need sponsorship now or later.",
+          "relocation": "Example: I can relocate within 4 weeks.",
+          "salary": "Example: 55,000 to 60,000 GBP a year.",
+          "noticePeriod": "Example: 1 month.",
+          "startDate": "Example: 4 weeks after an offer."
+        },
+        "empty": "Not saved yet",
+        "save": "Save",
+        "cancel": "Cancel",
+        "saved": "Answers updated",
+        "copied": "Answer copied",
+        "copyFailed": "Couldn't copy. Select the text and copy it by hand.",
+        "loadError": "Couldn't load your saved answers. Refresh the page.",
+        "copyLabel": "Copy your answer: {topic}",
+        "editLabel": "Edit your answer: {topic}",
+        "addLabel": "Add your answer: {topic}"
+      }
+    },
+    "debrief": {
+      "title": "Interview debrief",
+      "intro": "Write down what you were asked while you still remember it. Each question is saved to your story bank.",
+      "start": "Log an interview",
+      "startAnother": "Log another interview",
+      "resume": "Continue your debrief",
+      "question": "Question {number}",
+      "questionPlaceholder": "What they asked",
+      "answer": "What you said",
+      "change": "What you would change",
+      "addQuestion": "Add another question",
+      "removeQuestion": "Remove question {number}",
+      "limit": "You can save {max} questions at a time.",
+      "draftKept": "Your draft stays on this device until you save it.",
+      "close": "Close",
+      "save": "Save to story bank",
+      "saving": "Saving…",
+      "saved": "Debrief saved",
+      "savedNote": "Saved to your story bank. Questions: {count}",
+      "openStoryBank": "Open story bank"
     }
   },
   "agent": {
@@ -756,7 +811,7 @@
   },
   "storyBank": {
     "title": "Story bank",
-    "description": "STAR stories you saved from interview prep, in one place. Open one to rehearse it before an interview.",
+    "description": "Stories from interview prep and from your interview debriefs, in one place. Open one to rehearse it before an interview.",
     "fields": {
       "situation": {
         "label": "Situation",

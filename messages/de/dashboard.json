@@ -279,7 +279,11 @@
     "card": {
       "needsFollowUp": "Nachfassen nötig",
       "cvLinked": "CV verknüpft",
-      "readyToApply": "Bereit zum Senden"
+      "readyToApply": "Bereit zum Senden",
+      "stageDaysShort": "{days} T.",
+      "stageDays": "Tage in dieser Phase: {days}",
+      "quiet": "Still seit {days} T.",
+      "quietTitle": "Tage ohne Änderung: {days}. Zeit zum Nachfassen."
     },
     "actions": {
       "deleted": "Bewerbung gelöscht",
@@ -497,7 +501,58 @@
       "popupBlocked": "Erlaube Pop-ups, um deinen Lebenslauf zu laden.",
       "storageFailed": "Dein Browser hat den Download blockiert. Versuche ein normales Fenster.",
       "loadError": "Der Lebenslauf zu dieser Bewerbung ließ sich nicht laden. Öffne den zugeschnittenen Lebenslauf.",
-      "trackNote": "Antwortet der Arbeitgeber, bringt die Bestätigungsmail diese Bewerbung von selbst voran."
+      "trackNote": "Antwortet der Arbeitgeber, bringt die Bestätigungsmail diese Bewerbung von selbst voran.",
+      "answers": {
+        "title": "Deine gespeicherten Antworten",
+        "description": "Formulare stellen diese Fragen immer wieder. Speichere jede Antwort einmal und kopiere sie dann ins Formular.",
+        "topics": {
+          "rightToWork": "Arbeitserlaubnis",
+          "sponsorship": "Visum-Sponsoring",
+          "relocation": "Umzug",
+          "salary": "Gehaltsvorstellung",
+          "noticePeriod": "Kündigungsfrist",
+          "startDate": "Frühester Starttermin"
+        },
+        "placeholders": {
+          "rightToWork": "Beispiel: Ich darf in Deutschland ohne Visum arbeiten.",
+          "sponsorship": "Beispiel: Ich brauche weder jetzt noch später ein Sponsoring.",
+          "relocation": "Beispiel: Ich kann innerhalb von 4 Wochen umziehen.",
+          "salary": "Beispiel: 55.000 bis 60.000 EUR im Jahr.",
+          "noticePeriod": "Beispiel: 1 Monat.",
+          "startDate": "Beispiel: 4 Wochen nach einem Angebot."
+        },
+        "empty": "Noch nicht gespeichert",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "saved": "Antworten aktualisiert",
+        "copied": "Antwort kopiert",
+        "copyFailed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand.",
+        "loadError": "Deine gespeicherten Antworten konnten nicht geladen werden. Lade die Seite neu.",
+        "copyLabel": "Deine Antwort kopieren: {topic}",
+        "editLabel": "Deine Antwort bearbeiten: {topic}",
+        "addLabel": "Deine Antwort hinzufügen: {topic}"
+      }
+    },
+    "debrief": {
+      "title": "Nachbereitung des Gesprächs",
+      "intro": "Schreib auf, was du gefragt wurdest, solange du es noch weißt. Jede Frage wird in deiner Story-Sammlung gespeichert.",
+      "start": "Gespräch festhalten",
+      "startAnother": "Weiteres Gespräch festhalten",
+      "resume": "Nachbereitung fortsetzen",
+      "question": "Frage {number}",
+      "questionPlaceholder": "Was gefragt wurde",
+      "answer": "Was du gesagt hast",
+      "change": "Was du ändern würdest",
+      "addQuestion": "Weitere Frage hinzufügen",
+      "removeQuestion": "Frage {number} entfernen",
+      "limit": "Du kannst {max} Fragen auf einmal speichern.",
+      "draftKept": "Dein Entwurf bleibt auf diesem Gerät, bis du ihn speicherst.",
+      "close": "Schließen",
+      "save": "In Story-Sammlung speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Nachbereitung gespeichert",
+      "savedNote": "In deiner Story-Sammlung gespeichert. Fragen: {count}",
+      "openStoryBank": "Story-Sammlung öffnen"
     }
   },
   "agent": {
@@ -756,7 +811,7 @@
   },
   "storyBank": {
     "title": "Story-Sammlung",
-    "description": "Deine STAR-Storys aus der Interviewvorbereitung an einem Ort. Öffne eine, um sie vor einem Interview zu üben.",
+    "description": "Storys aus der Interviewvorbereitung und aus deinen Gesprächsnachbereitungen an einem Ort. Öffne eine, um sie vor einem Interview zu üben.",
     "fields": {
       "situation": {
         "label": "Situation",

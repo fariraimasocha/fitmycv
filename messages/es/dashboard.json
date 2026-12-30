@@ -279,7 +279,11 @@
     "card": {
       "needsFollowUp": "Requiere seguimiento",
       "cvLinked": "CV vinculado",
-      "readyToApply": "Lista para enviar"
+      "readyToApply": "Lista para enviar",
+      "stageDaysShort": "{days} d",
+      "stageDays": "Días en esta etapa: {days}",
+      "quiet": "Sin noticias: {days} d",
+      "quietTitle": "Días sin cambios: {days}. Es momento de hacer seguimiento."
     },
     "actions": {
       "deleted": "Candidatura eliminada",
@@ -497,7 +501,58 @@
       "popupBlocked": "Permite las ventanas emergentes para descargar tu CV.",
       "storageFailed": "Tu navegador bloqueó la descarga. Prueba en una ventana normal.",
       "loadError": "No se pudo cargar el CV de esta candidatura. Abre el CV adaptado.",
-      "trackNote": "Cuando la empresa responda, el correo de confirmación hará avanzar esta candidatura sola."
+      "trackNote": "Cuando la empresa responda, el correo de confirmación hará avanzar esta candidatura sola.",
+      "answers": {
+        "title": "Tus respuestas guardadas",
+        "description": "Los formularios preguntan esto una y otra vez. Guarda cada respuesta una vez y luego cópiala en el formulario.",
+        "topics": {
+          "rightToWork": "Permiso de trabajo",
+          "sponsorship": "Patrocinio de visa",
+          "relocation": "Reubicación",
+          "salary": "Expectativa salarial",
+          "noticePeriod": "Plazo de preaviso",
+          "startDate": "Fecha de inicio más temprana"
+        },
+        "placeholders": {
+          "rightToWork": "Ejemplo: Puedo trabajar en España sin visa.",
+          "sponsorship": "Ejemplo: No necesito patrocinio ni ahora ni más adelante.",
+          "relocation": "Ejemplo: Puedo mudarme en 4 semanas.",
+          "salary": "Ejemplo: 55.000 a 60.000 EUR al año.",
+          "noticePeriod": "Ejemplo: 1 mes.",
+          "startDate": "Ejemplo: 4 semanas después de una oferta."
+        },
+        "empty": "Aún no guardada",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "saved": "Respuestas actualizadas",
+        "copied": "Respuesta copiada",
+        "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo a mano.",
+        "loadError": "No se pudieron cargar tus respuestas guardadas. Actualiza la página.",
+        "copyLabel": "Copiar tu respuesta: {topic}",
+        "editLabel": "Editar tu respuesta: {topic}",
+        "addLabel": "Añadir tu respuesta: {topic}"
+      }
+    },
+    "debrief": {
+      "title": "Repaso de la entrevista",
+      "intro": "Anota lo que te preguntaron mientras lo recuerdas. Cada pregunta se guarda en tu banco de historias.",
+      "start": "Registrar una entrevista",
+      "startAnother": "Registrar otra entrevista",
+      "resume": "Continuar tu repaso",
+      "question": "Pregunta {number}",
+      "questionPlaceholder": "Lo que te preguntaron",
+      "answer": "Lo que respondiste",
+      "change": "Lo que cambiarías",
+      "addQuestion": "Añadir otra pregunta",
+      "removeQuestion": "Quitar la pregunta {number}",
+      "limit": "Puedes guardar {max} preguntas a la vez.",
+      "draftKept": "Tu borrador se queda en este dispositivo hasta que lo guardes.",
+      "close": "Cerrar",
+      "save": "Guardar en el banco de historias",
+      "saving": "Guardando…",
+      "saved": "Repaso guardado",
+      "savedNote": "Guardado en tu banco de historias. Preguntas: {count}",
+      "openStoryBank": "Abrir el banco de historias"
     }
   },
   "agent": {
@@ -756,7 +811,7 @@
   },
   "storyBank": {
     "title": "Banco de historias",
-    "description": "Las historias STAR que guardaste en la preparación de entrevistas, en un solo lugar. Abre una para ensayarla antes de una entrevista.",
+    "description": "Las historias de la preparación de entrevistas y de tus repasos de entrevista, en un solo lugar. Abre una para ensayarla antes de una entrevista.",
     "fields": {
       "situation": {
         "label": "Situación",

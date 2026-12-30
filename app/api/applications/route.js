@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import { auth } from "@/lib/auth";
 import { listApplications } from "@/lib/dashboard-data";
 import { requirePremium } from "@/lib/paywall";
-import { STAGE_LABEL, pickApplicationFields } from "@/lib/applications";
+import { STAGE_LABEL, followUpDateFor, pickApplicationFields } from "@/lib/applications";
 import Application from "@/models/Application";
 import TailoredCV from "@/models/TailoredCV";
 import CompanyResearch from "@/models/CompanyResearch";
@@ -97,7 +97,10 @@ export async function POST(request) {
         { kind: "stage", status, date: stageDate, note: body.tailoredCVId && !body.stageEnteredAt ? "CV tailored" : "" },
       ],
       appliedAt: status === "evaluated" ? undefined : stageDate,
-      followUpDate: followUp && !Number.isNaN(followUp.getTime()) ? followUp : undefined,
+      followUpDate:
+        followUp && !Number.isNaN(followUp.getTime())
+          ? followUp
+          : followUpDateFor(status, stageDate) ?? undefined,
       matchScore: body.matchScore || undefined,
       matchGrade: body.matchGrade || undefined,
     });

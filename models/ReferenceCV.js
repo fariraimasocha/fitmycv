@@ -65,6 +65,19 @@ const referenceCVSchema = new mongoose.Schema(
       },
     ],
     rawText: String,
+    // Answers to "the posting asks for this, have you done it?". A yes is
+    // also written onto skills and work above. This is the record of who said
+    // so and when, and a no stops the question coming back.
+    confirmations: [
+      {
+        _id: false,
+        term: String,
+        answer: { type: String, enum: ["yes", "no"] },
+        company: String,
+        line: String,
+        at: { type: Date, default: Date.now },
+      },
+    ],
     template: { type: String, default: "modern" },
     templateStyle: {
       color: { type: String, default: "black" },

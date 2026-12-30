@@ -11,6 +11,7 @@ import {
   PaperPlaneTiltIcon,
   SpinnerGapIcon,
 } from "@phosphor-icons/react";
+import { FormAnswers } from "@/components/applications/FormAnswers";
 import { detectAts } from "@/lib/ats-detect";
 import { requestJson } from "@/lib/request-json";
 import { printDocument } from "@/utils/print-document";
@@ -172,6 +173,8 @@ export function SubmissionPack({ application }) {
           {t("copyDetails")}
         </button>
       </div>
+
+      <FormAnswers />
 
       <p className="border-t border-line pt-3 text-xs leading-5 text-ink-3">{t("trackNote")}</p>
     </section>

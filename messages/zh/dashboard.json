@@ -279,7 +279,11 @@
     "card": {
       "needsFollowUp": "需要跟进",
       "cvLinked": "已关联简历",
-      "readyToApply": "可以投递"
+      "readyToApply": "可以投递",
+      "stageDaysShort": "{days} 天",
+      "stageDays": "在此阶段的天数：{days}",
+      "quiet": "{days} 天无进展",
+      "quietTitle": "已 {days} 天无变化。该跟进了。"
     },
     "actions": {
       "deleted": "申请已删除",
@@ -497,7 +501,58 @@
       "popupBlocked": "请允许弹窗，才能下载简历。",
       "storageFailed": "浏览器阻止了下载。请用普通窗口再试。",
       "loadError": "无法加载这份申请的简历。请打开定制简历。",
-      "trackNote": "雇主回复后，确认邮件会自动推进这份申请。"
+      "trackNote": "雇主回复后，确认邮件会自动推进这份申请。",
+      "answers": {
+        "title": "你保存的回答",
+        "description": "申请表会反复问这些问题。每个回答保存一次，然后复制到表单里。",
+        "topics": {
+          "rightToWork": "工作许可",
+          "sponsorship": "签证担保",
+          "relocation": "搬迁",
+          "salary": "期望薪资",
+          "noticePeriod": "离职通知期",
+          "startDate": "最早入职日期"
+        },
+        "placeholders": {
+          "rightToWork": "示例：我可以在英国工作，无需签证。",
+          "sponsorship": "示例：我现在和以后都不需要担保。",
+          "relocation": "示例：我可以在 4 周内搬迁。",
+          "salary": "示例：年薪 55,000 到 60,000 英镑。",
+          "noticePeriod": "示例：1 个月。",
+          "startDate": "示例：收到录用通知后 4 周。"
+        },
+        "empty": "尚未保存",
+        "save": "保存",
+        "cancel": "取消",
+        "saved": "回答已更新",
+        "copied": "回答已复制",
+        "copyFailed": "无法复制。请选中文本后手动复制。",
+        "loadError": "无法加载你保存的回答。请刷新页面。",
+        "copyLabel": "复制你的回答：{topic}",
+        "editLabel": "编辑你的回答：{topic}",
+        "addLabel": "添加你的回答：{topic}"
+      }
+    },
+    "debrief": {
+      "title": "面试复盘",
+      "intro": "趁还记得，写下面试官问了什么。每个问题都会保存到你的故事库。",
+      "start": "记录一次面试",
+      "startAnother": "再记录一次面试",
+      "resume": "继续你的复盘",
+      "question": "问题 {number}",
+      "questionPlaceholder": "面试官问了什么",
+      "answer": "你是怎么回答的",
+      "change": "你会怎么改",
+      "addQuestion": "再添加一个问题",
+      "removeQuestion": "删除问题 {number}",
+      "limit": "一次可以保存 {max} 个问题。",
+      "draftKept": "草稿会留在这台设备上，直到你保存。",
+      "close": "关闭",
+      "save": "保存到故事库",
+      "saving": "正在保存…",
+      "saved": "复盘已保存",
+      "savedNote": "已保存到你的故事库。问题数：{count}",
+      "openStoryBank": "打开故事库"
     }
   },
   "agent": {
@@ -756,7 +811,7 @@
   },
   "storyBank": {
     "title": "故事库",
-    "description": "你从面试准备中保存的 STAR 故事，集中在一处。面试前打开一个来练习。",
+    "description": "来自面试准备和面试复盘的故事，集中在一处。面试前打开一个来练习。",
     "fields": {
       "situation": {
         "label": "情境",

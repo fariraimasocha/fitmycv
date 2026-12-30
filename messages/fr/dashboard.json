@@ -279,7 +279,11 @@
     "card": {
       "needsFollowUp": "Relance à faire",
       "cvLinked": "CV lié",
-      "readyToApply": "Prête à envoyer"
+      "readyToApply": "Prête à envoyer",
+      "stageDaysShort": "{days} j",
+      "stageDays": "Jours à cette étape : {days}",
+      "quiet": "Sans nouvelles : {days} j",
+      "quietTitle": "Jours sans changement : {days}. C’est le moment de relancer."
     },
     "actions": {
       "deleted": "Candidature supprimée",
@@ -497,7 +501,58 @@
       "popupBlocked": "Autorisez les pop-ups pour télécharger votre CV.",
       "storageFailed": "Votre navigateur a bloqué le téléchargement. Essayez une fenêtre normale.",
       "loadError": "Impossible de charger le CV de cette candidature. Ouvrez le CV adapté.",
-      "trackNote": "Quand l'employeur répond, l'e-mail de confirmation fait avancer cette candidature tout seul."
+      "trackNote": "Quand l'employeur répond, l'e-mail de confirmation fait avancer cette candidature tout seul.",
+      "answers": {
+        "title": "Vos réponses enregistrées",
+        "description": "Les formulaires posent ces questions encore et encore. Enregistrez chaque réponse une fois, puis copiez-la dans le formulaire.",
+        "topics": {
+          "rightToWork": "Droit de travailler",
+          "sponsorship": "Parrainage de visa",
+          "relocation": "Déménagement",
+          "salary": "Prétentions salariales",
+          "noticePeriod": "Préavis",
+          "startDate": "Date de début au plus tôt"
+        },
+        "placeholders": {
+          "rightToWork": "Exemple : Je peux travailler en France sans visa.",
+          "sponsorship": "Exemple : Je n’ai pas besoin de parrainage, ni maintenant ni plus tard.",
+          "relocation": "Exemple : Je peux déménager sous 4 semaines.",
+          "salary": "Exemple : 55 000 à 60 000 EUR par an.",
+          "noticePeriod": "Exemple : 1 mois.",
+          "startDate": "Exemple : 4 semaines après une offre."
+        },
+        "empty": "Pas encore enregistrée",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "saved": "Réponses mises à jour",
+        "copied": "Réponse copiée",
+        "copyFailed": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+        "loadError": "Impossible de charger vos réponses enregistrées. Actualisez la page.",
+        "copyLabel": "Copier votre réponse : {topic}",
+        "editLabel": "Modifier votre réponse : {topic}",
+        "addLabel": "Ajouter votre réponse : {topic}"
+      }
+    },
+    "debrief": {
+      "title": "Bilan de l’entretien",
+      "intro": "Notez ce qu’on vous a demandé tant que vous vous en souvenez. Chaque question est enregistrée dans votre banque d’histoires.",
+      "start": "Noter un entretien",
+      "startAnother": "Noter un autre entretien",
+      "resume": "Reprendre votre bilan",
+      "question": "Question {number}",
+      "questionPlaceholder": "Ce qu’on vous a demandé",
+      "answer": "Ce que vous avez répondu",
+      "change": "Ce que vous changeriez",
+      "addQuestion": "Ajouter une autre question",
+      "removeQuestion": "Retirer la question {number}",
+      "limit": "Vous pouvez enregistrer {max} questions à la fois.",
+      "draftKept": "Votre brouillon reste sur cet appareil jusqu’à l’enregistrement.",
+      "close": "Fermer",
+      "save": "Enregistrer dans la banque d’histoires",
+      "saving": "Enregistrement…",
+      "saved": "Bilan enregistré",
+      "savedNote": "Enregistré dans votre banque d’histoires. Questions : {count}",
+      "openStoryBank": "Ouvrir la banque d’histoires"
     }
   },
   "agent": {
@@ -756,7 +811,7 @@
   },
   "storyBank": {
     "title": "Banque d'histoires",
-    "description": "Les histoires STAR enregistrées depuis la préparation aux entretiens, au même endroit. Ouvrez-en une pour la répéter avant un entretien.",
+    "description": "Les histoires issues de la préparation aux entretiens et de vos bilans d’entretien, au même endroit. Ouvrez-en une pour la répéter avant un entretien.",
     "fields": {
       "situation": {
         "label": "Situation",

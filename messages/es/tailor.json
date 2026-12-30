@@ -435,7 +435,11 @@
       "experience": "Años y nivel",
       "readability": "Legible para el software",
       "bullets": "Calidad de las viñetas",
-      "weight": "{weight} % de la puntuación"
+      "weight": "{weight} % de la puntuación",
+      "was": "antes {score}",
+      "roomTitle": "Puntos aún disponibles",
+      "roomPoints": "hasta {points}",
+      "roomNote": "Cada parte puede sumar su peso por lo que le falta. Un bloqueo en las comprobaciones de abajo puede limitar el total."
     },
     "checksTitle": "Comprobaciones de legibilidad"
   },
@@ -447,23 +451,21 @@
       "fair": "Coincidencia aceptable",
       "weak": "Coincidencia débil"
     },
-    "dimensions": {
-      "cvMatch": "Coincidencia del CV",
-      "compensation": "Salario",
-      "cultureSignals": "Cultura",
-      "redFlags": "Señales de alerta"
-    },
     "title": "Coincidencia con la oferta",
     "scoring": "Puntuando tu CV frente a esta oferta",
     "description": "Cómo encaja tu CV en esta oferta",
     "gaugeLabel": "Puntuación de coincidencia: {score} de 5",
-    "showDetails": "Mostrar detalles",
-    "hideDetails": "Ocultar detalles",
     "locked": {
       "description": "La coincidencia con la oferta está en Pro.",
-      "upsell": "Mira cómo encaja tu CV en esta oferta, con notas para coincidencia del CV, salario, cultura y señales de alerta.",
+      "upsell": "Mira cómo encaja tu CV en esta oferta, con una nota calculada a partir de los requisitos que demuestra.",
       "seePlans": "Ver planes Pro"
-    }
+    },
+    "how": "Una línea que tu CV demuestra cuenta entera. Una coincidencia parcial cuenta la mitad. Los requisitos cuentan el doble.",
+    "cap": "La oferta pide un título que tu CV no muestra. Por eso esta nota se queda en {cap}.",
+    "checksTitle": "Comprueba esto tú",
+    "checksNote": "Un CV no puede mostrar estos puntos. Por eso no entran en la nota.",
+    "pay": "Salario en la oferta: {pay}. El salario no entra en la nota.",
+    "noPay": "La oferta no indica salario. El salario no entra en la nota."
   },
   "jobRequirements": {
     "atsVendor": "Esta oferta usa {name} para filtrar candidaturas.",
@@ -496,7 +498,12 @@
     "save": "Guardar carta de presentación",
     "empty": "Tu carta de presentación aparecerá aquí.",
     "emptyEditable": "Escribe una ahora y se guardará con este CV.",
-    "writeOwn": "Escribir la tuya"
+    "writeOwn": "Escribir la tuya",
+    "evidenceTitle": "Líneas del CV en las que se apoya esta carta",
+    "evidenceNote": "Cada línea viene de tu CV y comparte palabras con una frase de la carta. Una frase con palabras nuevas no se detecta.",
+    "claimsTitle": "Revisa antes de enviar",
+    "claimsNote": "Estas frases nombran una habilidad que tu CV no muestra. Consérvalas solo si son ciertas.",
+    "claimTerms": "No está en tu CV: {terms}"
   },
   "linkedin": {
     "error": "No se pudo redactar tu mensaje de LinkedIn. Inténtalo de nuevo.",
@@ -839,5 +846,23 @@
     "downloadNextMatch": "Siguiente: {title}.",
     "tailorItNext": "Adaptar ahora",
     "downloadMarkApplied": "¿Ya la enviaste? Marca este empleo como enviado."
+  },
+  "gaps": {
+    "title": "¿Has hecho algo de esto?",
+    "description": "La oferta lo pide. Tu CV no lo muestra, así que se dejó fuera.",
+    "yes": "Sí, lo he hecho",
+    "no": "No",
+    "roleLabel": "¿Dónde lo hiciste?",
+    "noRole": "No fue en un trabajo",
+    "lineLabel": "¿Qué hiciste? Una línea.",
+    "honest": "Di que sí solo a lo que puedas explicar en una entrevista.",
+    "save": "Guardar en mi CV",
+    "cancel": "Cancelar",
+    "saved": "Guardado en tu CV. {term} se puede usar en todos tus CV a partir de ahora.",
+    "savedNo": "Entendido. No volveremos a preguntar por {term}.",
+    "error": "No se pudo guardar tu respuesta. Inténtalo de nuevo.",
+    "waitingTitle": "Tus respuestas están guardadas",
+    "waitingNote": "Adapta el CV otra vez para usarlas. Esto reemplaza el CV y la carta de esta página.",
+    "retailor": "Adaptar otra vez"
   }
 }

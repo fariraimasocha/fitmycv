@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
 import { CATEGORIES } from "@/lib/ats/rules";
+import { pointsAvailable } from "@/lib/ats/score";
 import { cn } from "@/lib/utils";
 
 // Ported from Reactive Resume's ATS report (report-view, score-header,
@@ -109,9 +110,15 @@ function NothingHere({ children }) {
   );
 }
 
-/** Every part of the number, so a user can redo the sum. */
-function ScoreParts({ parts }) {
+/**
+ * Every part of the number, so a user can redo the sum. With `preParts` (the
+ * same parts scored on the CV before tailoring) each row also shows where it
+ * started.
+ */
+function ScoreParts({ parts, preParts = [] }) {
   const t = useTranslations("tailor.ats.parts");
+  const before = new Map(preParts.map((part) => [part.key, part.score]));
+  const room = pointsAvailable(parts);
   return (
     <div className={cn("space-y-3 p-3", CARD)}>
       <p className="text-sm leading-none font-semibold text-foreground">{t("title")}</p>
@@ -123,6 +130,9 @@ function ScoreParts({ parts }) {
               <div className="flex items-baseline gap-2 text-xs">
                 <span className="min-w-0 flex-1 font-medium text-foreground">{t(key)}</span>
                 <span className="shrink-0 text-muted-foreground">{t("weight", { weight })}</span>
+                {before.has(key) && before.get(key) !== score && (
+                  <span className="shrink-0 text-muted-foreground tabular-nums">{t("was", { score: before.get(key) })}</span>
+                )}
                 <span className={cn("w-8 shrink-0 text-end font-semibold tabular-nums", tone.text)}>{score}</span>
               </div>
               <div className="h-1 overflow-hidden rounded-full bg-[var(--landing-paper-strong)]" aria-hidden="true">
@@ -132,6 +142,20 @@ function ScoreParts({ parts }) {
           );
         })}
       </ul>
+      {room.length > 0 && (
+        <div className={cn("space-y-2 border-t pt-3", LINE)}>
+          <p className="text-xs font-medium text-foreground">{t("roomTitle")}</p>
+          <ul className="space-y-1">
+            {room.map(({ key, points }) => (
+              <li key={key} className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
+                <span className="min-w-0">{t(key)}</span>
+                <span className="shrink-0 font-medium tabular-nums text-foreground">{t("roomPoints", { points })}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs leading-normal text-muted-foreground">{t("roomNote")}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -483,6 +507,8 @@ export default function ATSScoreCard({
   atsData,
   isLoading,
   preScore,
+  // Parts of the score for the CV before tailoring, from the same posting.
+  preParts,
   cv,
   jobData,
   onApplyFix,
@@ -520,7 +546,7 @@ export default function ATSScoreCard({
   return (
     <div className="space-y-4">
       <ScoreHeader report={atsData} preScore={preScore} checking={isLoading} fixGain={fixGain} />
-      {parts.length > 0 && <ScoreParts parts={parts} />}
+      {parts.length > 0 && <ScoreParts parts={parts} preParts={preParts} />}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-sm font-semibold text-foreground">{t("checksTitle")}</h4>
         <p className="text-xs text-muted-foreground">

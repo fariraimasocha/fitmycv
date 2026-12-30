@@ -25,6 +25,7 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    { path: "/how-it-works", changeFrequency: "monthly", priority: 0.8 },
     { path: "/job-tracker", changeFrequency: "monthly", priority: 0.9 },
     { path: "/jobs", changeFrequency: "daily", priority: 0.9 },
     { path: "/remote-job-boards", changeFrequency: "monthly", priority: 0.8 },

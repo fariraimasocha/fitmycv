@@ -328,6 +328,7 @@ function useDashboardData(isPremium, today) {
     activationSteps,
     showActivation,
     hasCV: referenceCVLoading || Boolean(referenceCV),
+    referenceCV,
   };
 }
 
@@ -469,7 +470,7 @@ export default function DashboardHome() {
         meta={formattedDate}
       />
 
-      <HomeJobLinkForm hasCV={hasCV} />
+      <HomeJobLinkForm hasCV={hasCV} cv={data.referenceCV} />
 
       {/* What to apply to next, and how this week is going. */}
       <div className="grid items-stretch gap-4 lg:grid-cols-12 lg:gap-6">

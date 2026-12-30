@@ -49,7 +49,6 @@ const Navbar1 = () => {
         </Link>
 
         <nav aria-label={r("resources")} className="public-nav-primary hidden items-center xl:flex">
-          <Link href="/how-it-works" aria-current={pathname === "/how-it-works" ? "page" : undefined} className="public-nav-link">{t("howItWorks")}</Link>
           {navLinks.map((item) => (
             <Link key={item.key} href={item.href} aria-current={pathname === item.href ? "page" : undefined} className="public-nav-link">{r(item.key)}</Link>
           ))}
@@ -124,15 +123,6 @@ const Navbar1 = () => {
           if (event.key === "Escape") { setIsOpen(false); document.getElementById("public-menu-button")?.focus(); }
         }}>
           <div className="flex flex-col gap-4">
-            <Link
-              href="/how-it-works"
-              aria-current={pathname === "/how-it-works" ? "page" : undefined}
-              className="public-mobile-primary-link"
-              onClick={() => setIsOpen(false)}
-            >
-              <ListNumbersIcon size={20} aria-hidden="true" />
-              {t("howItWorks")}
-            </Link>
             {navLinks.map((item) => (
               <Link
                 key={item.key}

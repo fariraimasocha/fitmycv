@@ -11,7 +11,6 @@
       "applications": "Candidatures",
       "storyBank": "Banque d'histoires",
       "compare": "Comparer les offres",
-      "saved": "Offres enregistrées",
       "preferences": "Préférences",
       "agent": "Agent CV",
       "jobs": "Trouver un emploi",
@@ -42,7 +41,6 @@
       "storyBank": "Banque d'histoires",
       "findJobs": "Trouver des offres",
       "applications": "Candidatures",
-      "saved": "Offres enregistrées",
       "companyResearch": "Recherche d'entreprise",
       "compare": "Comparer les offres",
       "preferences": "Préférences",
@@ -836,8 +834,6 @@
     "keyTradeoffs": "Compromis clés"
   },
   "saved": {
-    "title": "Offres enregistrées",
-    "description": "Les postes que vous avez enregistrés depuis vos e-mails quotidiens d'offres.",
     "remote": "Télétravail",
     "untitledRole": "Poste sans titre",
     "apply": "Postuler",
@@ -852,7 +848,7 @@
     "proDescription": "Passez à Pro pour recevoir chaque jour des offres par e-mail et enregistrer celles qui vous plaisent.",
     "proAction": "Voir les offres Pro",
     "emptyTitle": "Vos offres enregistrées apparaîtront ici",
-    "emptyDescription": "Appuyez sur Enregistrer pour un poste dans votre e-mail quotidien d'offres et il s'affichera sur cette page.",
+    "emptyDescription": "Appuyez sur Enregistrer pour une offre dans Pour vous ou dans votre e-mail quotidien et elle s'affichera ici.",
     "allTitle": "Toutes les offres enregistrées",
     "jobCount": "{count, plural, one {# offre} other {# offres}}",
     "browseJobs": "Voir les offres"
@@ -1078,7 +1074,9 @@
     "tabForYou": "Pour vous",
     "tabAll": "Toutes les offres",
     "forYouDescription": "Offres classées selon leur adéquation avec le CV que vous avez importé.",
-    "tabsLabel": "Vues des offres"
+    "tabsLabel": "Vues des offres",
+    "tabSaved": "Enregistrées",
+    "savedDescription": "Les offres enregistrées depuis vos suggestions et vos e-mails quotidiens."
   },
   "autopilot": {
     "title": "Autopilot",
@@ -1224,7 +1222,7 @@
   },
   "tools": {
     "title": "Tous les outils",
-    "description": "Tout FitMyCV au même endroit.",
+    "description": "Vos outils de CV et de recherche d'emploi au même endroit.",
     "descriptions": {
       "resume": "Votre CV de base et son modèle.",
       "tailor": "Adaptez un CV et une lettre à une offre.",
@@ -1234,7 +1232,6 @@
       "findJobs": "Des postes qui correspondent à votre CV.",
       "autopilot": "Préparez des candidatures et suivez les réponses.",
       "applications": "Suivez chaque candidature.",
-      "saved": "Les offres mises de côté.",
       "companyResearch": "Une fiche sur chaque entreprise.",
       "compare": "Comparez deux offres côte à côte."
     }

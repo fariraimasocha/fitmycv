@@ -6,13 +6,10 @@ import {
   PenIcon,
   StackIcon,
   RobotIcon,
-  BookOpenIcon,
   MagnifyingGlassIcon,
   LightningIcon,
   KanbanIcon,
-  BookmarkSimpleIcon,
   BinocularsIcon,
-  ScalesIcon,
 } from "@phosphor-icons/react";
 import {
   DashboardPageHeader,
@@ -21,7 +18,9 @@ import {
   DashboardTileGrid,
 } from "@/components/dashboard";
 
-// Every tool in one grid, so the sidebar can stay short. Labels reuse the
+// Story bank and Compare offers are left out because nobody used them. Their
+// pages still work, and the applications board still links to them.
+// Every other tool is in one grid, so the sidebar can stay short. Labels reuse the
 // sidebar item keys so a tool has one name everywhere; the one line under each
 // label comes from dashboard.tools.descriptions.
 const SECTIONS = [
@@ -32,7 +31,6 @@ const SECTIONS = [
       { key: "tailor", href: "/dashboard/tailor", icon: PenIcon, tone: "accent" },
       { key: "tailored", href: "/dashboard/tailored", icon: StackIcon },
       { key: "agent", href: "/dashboard/agent", icon: RobotIcon },
-      { key: "storyBank", href: "/dashboard/story-bank", icon: BookOpenIcon },
     ],
   },
   {
@@ -41,9 +39,7 @@ const SECTIONS = [
       { key: "findJobs", href: "/dashboard/jobs", icon: MagnifyingGlassIcon },
       { key: "autopilot", href: "/dashboard/autopilot", icon: LightningIcon },
       { key: "applications", href: "/dashboard/applications", icon: KanbanIcon },
-      { key: "saved", href: "/dashboard/saved", icon: BookmarkSimpleIcon },
       { key: "companyResearch", href: "/dashboard/company-research", icon: BinocularsIcon },
-      { key: "compare", href: "/dashboard/compare", icon: ScalesIcon },
     ],
   },
 ];

@@ -13,7 +13,7 @@ export async function GET(request) {
   const s = searchParams.get("s");
 
   const redirect = (ok) =>
-    NextResponse.redirect(`${SITE_URL}/dashboard/saved?saved=${ok ? 1 : 0}`);
+    NextResponse.redirect(`${SITE_URL}/dashboard/jobs?tab=saved&saved=${ok ? 1 : 0}`);
 
   if (!u || !j || !verify(`${u}:${j}`, s)) {
     return redirect(false);

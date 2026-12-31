@@ -16,6 +16,7 @@ export { ProGate } from "./ProGate";
 export { DashboardLoadError } from "./DashboardLoadError";
 export { DashboardTile, DashboardTileGrid } from "./DashboardTile";
 export { CvMatchesCard } from "./CvMatchesCard";
+export { SavedJobsList } from "./SavedJobsList";
 export { HomeJobLinkForm } from "./HomeJobLinkForm";
 export { HomeMatchesCard } from "./HomeMatchesCard";
 export { HomeWeeklyGoal } from "./HomeWeeklyGoal";

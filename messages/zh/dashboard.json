@@ -11,7 +11,6 @@
       "applications": "求职申请",
       "storyBank": "故事库",
       "compare": "比较录用通知",
-      "saved": "已保存的职位",
       "preferences": "偏好设置",
       "agent": "简历助手",
       "jobs": "查找职位",
@@ -42,7 +41,6 @@
       "storyBank": "故事库",
       "findJobs": "查找职位",
       "applications": "求职申请",
-      "saved": "已保存的职位",
       "companyResearch": "公司调研",
       "compare": "比较录用通知",
       "preferences": "偏好设置",
@@ -836,8 +834,6 @@
     "keyTradeoffs": "主要取舍"
   },
   "saved": {
-    "title": "已保存的职位",
-    "description": "你从每日职位推荐邮件中保存的职位。",
     "remote": "远程",
     "untitledRole": "未命名职位",
     "apply": "申请",
@@ -852,7 +848,7 @@
     "proDescription": "升级后即可每天通过邮件接收职位推荐，并保存你喜欢的职位。",
     "proAction": "查看 Pro 方案",
     "emptyTitle": "你保存的职位会显示在这里",
-    "emptyDescription": "在每日职位推荐邮件中点按某个职位的“保存”，它就会出现在此页面。",
+    "emptyDescription": "在“为你推荐”或每日职位推荐邮件中点按某个职位的“保存”，它就会出现在这里。",
     "allTitle": "所有已保存的职位",
     "jobCount": "{count, plural, one {# 个职位} other {# 个职位}}",
     "browseJobs": "浏览职位"
@@ -1078,7 +1074,9 @@
     "tabForYou": "为你推荐",
     "tabAll": "全部职位",
     "forYouDescription": "按与你上传的简历的匹配程度排序的职位。",
-    "tabsLabel": "职位视图"
+    "tabsLabel": "职位视图",
+    "tabSaved": "已保存",
+    "savedDescription": "你从推荐职位和每日邮件中保存的职位。"
   },
   "autopilot": {
     "title": "Autopilot",
@@ -1224,7 +1222,7 @@
   },
   "tools": {
     "title": "全部工具",
-    "description": "FitMyCV 的所有功能都在这里。",
+    "description": "你的简历和求职工具都在这里。",
     "descriptions": {
       "resume": "你的基础简历和模板。",
       "tailor": "为职位定制简历和求职信。",
@@ -1234,7 +1232,6 @@
       "findJobs": "与你的简历匹配的职位。",
       "autopilot": "准备申请并跟踪回复。",
       "applications": "跟踪每一份申请。",
-      "saved": "稍后再看的职位。",
       "companyResearch": "每家公司的调研简报。",
       "compare": "并排比较两份录用。"
     }

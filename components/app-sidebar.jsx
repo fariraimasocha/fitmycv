@@ -94,7 +94,6 @@ const SHELL_TITLE_KEYS = {
   "/dashboard/applications": "applications",
   "/dashboard/story-bank": "storyBank",
   "/dashboard/compare": "compare",
-  "/dashboard/saved": "saved",
   "/dashboard/jobs": "jobs",
   "/dashboard/autopilot": "autopilot",
   "/dashboard/preferences": "preferences",

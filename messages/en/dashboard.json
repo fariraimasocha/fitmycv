@@ -11,7 +11,6 @@
       "applications": "Applications",
       "storyBank": "Story bank",
       "compare": "Compare offers",
-      "saved": "Saved jobs",
       "preferences": "Preferences",
       "agent": "CV agent",
       "jobs": "Find jobs",
@@ -42,7 +41,6 @@
       "storyBank": "Story bank",
       "findJobs": "Find jobs",
       "applications": "Applications",
-      "saved": "Saved jobs",
       "companyResearch": "Company research",
       "compare": "Compare offers",
       "preferences": "Preferences",
@@ -836,8 +834,6 @@
     "keyTradeoffs": "Key tradeoffs"
   },
   "saved": {
-    "title": "Saved jobs",
-    "description": "Roles you saved from your daily job-match emails.",
     "remote": "Remote",
     "untitledRole": "Untitled role",
     "apply": "Apply",
@@ -852,7 +848,7 @@
     "proDescription": "Upgrade to get daily job matches by email and save the ones you like.",
     "proAction": "See Pro plans",
     "emptyTitle": "Your saved jobs will appear here",
-    "emptyDescription": "Press Save on a role in your daily job-match email and it shows up on this page.",
+    "emptyDescription": "Press Save on a job in For you or in your daily job-match email and it shows up here.",
     "allTitle": "All saved jobs",
     "jobCount": "{count, plural, one {# job} other {# jobs}}",
     "browseJobs": "Browse jobs"
@@ -1078,7 +1074,9 @@
     "tabForYou": "For you",
     "tabAll": "All jobs",
     "forYouDescription": "Jobs ranked by how well they fit the CV you uploaded.",
-    "tabsLabel": "Job views"
+    "tabsLabel": "Job views",
+    "tabSaved": "Saved",
+    "savedDescription": "Jobs you saved from your matches and daily emails."
   },
   "autopilot": {
     "title": "Autopilot",
@@ -1224,7 +1222,7 @@
   },
   "tools": {
     "title": "All tools",
-    "description": "Everything in FitMyCV, in one place.",
+    "description": "Your CV and job search tools, in one place.",
     "descriptions": {
       "resume": "Your base CV and its template.",
       "tailor": "Match a CV and cover letter to a job.",
@@ -1234,7 +1232,6 @@
       "findJobs": "Roles that match your CV.",
       "autopilot": "Prepare applications and track replies.",
       "applications": "Track every application.",
-      "saved": "Jobs you saved for later.",
       "companyResearch": "A brief on each company.",
       "compare": "Weigh two offers side by side."
     }

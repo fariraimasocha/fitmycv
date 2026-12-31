@@ -24,7 +24,7 @@ export async function POST(request) {
     const job = await Job.findOne({ url }).select("-description").lean();
     if (!job) return Response.json({ error: "That job is no longer listed." }, { status: 404 });
 
-    // The snapshot is what /dashboard/saved renders, so it uses the same
+    // The snapshot is what the Saved tab renders, so it uses the same
     // field names the digest rows have.
     await JobDigestItem.updateOne(
       { userId: session.user.id, jobId: String(job._id) },

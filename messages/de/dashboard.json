@@ -11,7 +11,6 @@
       "applications": "Bewerbungen",
       "storyBank": "Story-Sammlung",
       "compare": "Angebote vergleichen",
-      "saved": "Gespeicherte Jobs",
       "preferences": "Einstellungen",
       "agent": "Lebenslauf-Agent",
       "jobs": "Jobs finden",
@@ -42,7 +41,6 @@
       "storyBank": "Story-Sammlung",
       "findJobs": "Jobs finden",
       "applications": "Bewerbungen",
-      "saved": "Gespeicherte Jobs",
       "companyResearch": "Unternehmensrecherche",
       "compare": "Angebote vergleichen",
       "preferences": "Einstellungen",
@@ -836,8 +834,6 @@
     "keyTradeoffs": "Wichtige Abwägungen"
   },
   "saved": {
-    "title": "Gespeicherte Jobs",
-    "description": "Stellen, die du aus deinen täglichen Job-E-Mails gespeichert hast.",
     "remote": "Remote",
     "untitledRole": "Stelle ohne Titel",
     "apply": "Bewerben",
@@ -852,7 +848,7 @@
     "proDescription": "Upgrade, um täglich passende Jobs per E-Mail zu bekommen und die zu speichern, die dir gefallen.",
     "proAction": "Pro-Pläne ansehen",
     "emptyTitle": "Hier erscheinen deine gespeicherten Jobs",
-    "emptyDescription": "Tippe in deiner täglichen Job-E-Mail bei einer Stelle auf Speichern, dann erscheint sie auf dieser Seite.",
+    "emptyDescription": "Tippe unter „Für dich“ oder in deiner täglichen Job-E-Mail bei einer Stelle auf Speichern, dann erscheint sie hier.",
     "allTitle": "Alle gespeicherten Jobs",
     "jobCount": "{count, plural, one {# Job} other {# Jobs}}",
     "browseJobs": "Jobs ansehen"
@@ -1078,7 +1074,9 @@
     "tabForYou": "Für dich",
     "tabAll": "Alle Jobs",
     "forYouDescription": "Jobs, sortiert danach, wie gut sie zu deinem hochgeladenen Lebenslauf passen.",
-    "tabsLabel": "Jobansichten"
+    "tabsLabel": "Jobansichten",
+    "tabSaved": "Gespeichert",
+    "savedDescription": "Jobs, die du aus deinen Treffern und täglichen E-Mails gespeichert hast."
   },
   "autopilot": {
     "title": "Autopilot",
@@ -1224,7 +1222,7 @@
   },
   "tools": {
     "title": "Alle Tools",
-    "description": "Alles aus FitMyCV an einem Ort.",
+    "description": "Deine Tools für Lebenslauf und Jobsuche an einem Ort.",
     "descriptions": {
       "resume": "Dein Basis-Lebenslauf und sein Template.",
       "tailor": "CV und Anschreiben auf eine Stelle zuschneiden.",
@@ -1234,7 +1232,6 @@
       "findJobs": "Stellen, die zu deinem Lebenslauf passen.",
       "autopilot": "Bewerbungen vorbereiten und Antworten verfolgen.",
       "applications": "Jede Bewerbung im Blick.",
-      "saved": "Gemerkte Stellen für später.",
       "companyResearch": "Ein Briefing zu jeder Firma.",
       "compare": "Zwei Angebote nebeneinander abwägen."
     }

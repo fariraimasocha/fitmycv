@@ -11,7 +11,6 @@
       "applications": "Candidaturas",
       "storyBank": "Banco de histórias",
       "compare": "Comparar ofertas",
-      "saved": "Vagas salvas",
       "preferences": "Preferências",
       "agent": "Agente de currículo",
       "jobs": "Encontrar vagas",
@@ -42,7 +41,6 @@
       "storyBank": "Banco de histórias",
       "findJobs": "Encontrar vagas",
       "applications": "Candidaturas",
-      "saved": "Vagas salvas",
       "companyResearch": "Pesquisa de empresas",
       "compare": "Comparar ofertas",
       "preferences": "Preferências",
@@ -836,8 +834,6 @@
     "keyTradeoffs": "Principais prós e contras"
   },
   "saved": {
-    "title": "Vagas salvas",
-    "description": "Vagas que você salvou dos e-mails diários de vagas compatíveis.",
     "remote": "Remoto",
     "untitledRole": "Vaga sem título",
     "apply": "Candidatar-se",
@@ -852,7 +848,7 @@
     "proDescription": "Assine para receber vagas compatíveis por e-mail todos os dias e salvar as que você gostar.",
     "proAction": "Ver planos Pro",
     "emptyTitle": "Suas vagas salvas vão aparecer aqui",
-    "emptyDescription": "Toque em Salvar em uma vaga no seu e-mail diário de vagas compatíveis e ela aparece nesta página.",
+    "emptyDescription": "Toque em Salvar em uma vaga em Para você ou no seu e-mail diário de vagas e ela aparece aqui.",
     "allTitle": "Todas as vagas salvas",
     "jobCount": "{count, plural, one {# vaga} other {# vagas}}",
     "browseJobs": "Ver vagas"
@@ -1078,7 +1074,9 @@
     "tabForYou": "Para você",
     "tabAll": "Todas as vagas",
     "forYouDescription": "Vagas ordenadas pelo quanto combinam com o CV que você enviou.",
-    "tabsLabel": "Visualizações de vagas"
+    "tabsLabel": "Visualizações de vagas",
+    "tabSaved": "Salvas",
+    "savedDescription": "Vagas que você salvou das suas recomendações e dos e-mails diários."
   },
   "autopilot": {
     "title": "Autopilot",
@@ -1224,7 +1222,7 @@
   },
   "tools": {
     "title": "Todas as ferramentas",
-    "description": "Todo o FitMyCV em um só lugar.",
+    "description": "Suas ferramentas de currículo e busca de vagas em um só lugar.",
     "descriptions": {
       "resume": "Seu currículo base e o modelo.",
       "tailor": "Adapte currículo e carta a uma vaga.",
@@ -1234,7 +1232,6 @@
       "findJobs": "Vagas compatíveis com o seu currículo.",
       "autopilot": "Prepare candidaturas e acompanhe respostas.",
       "applications": "Acompanhe cada candidatura.",
-      "saved": "Vagas salvas para depois.",
       "companyResearch": "Um resumo de cada empresa.",
       "compare": "Compare duas propostas lado a lado."
     }

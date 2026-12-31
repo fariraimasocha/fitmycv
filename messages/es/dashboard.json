@@ -11,7 +11,6 @@
       "applications": "Candidaturas",
       "storyBank": "Banco de historias",
       "compare": "Comparar ofertas",
-      "saved": "Empleos guardados",
       "preferences": "Preferencias",
       "agent": "Agente de CV",
       "jobs": "Buscar empleo",
@@ -42,7 +41,6 @@
       "storyBank": "Banco de historias",
       "findJobs": "Buscar empleos",
       "applications": "Candidaturas",
-      "saved": "Empleos guardados",
       "companyResearch": "Investigación de empresas",
       "compare": "Comparar ofertas",
       "preferences": "Preferencias",
@@ -836,8 +834,6 @@
     "keyTradeoffs": "Compromisos clave"
   },
   "saved": {
-    "title": "Empleos guardados",
-    "description": "Puestos que guardaste desde tus correos diarios de ofertas.",
     "remote": "Remoto",
     "untitledRole": "Puesto sin título",
     "apply": "Postularme",
@@ -852,7 +848,7 @@
     "proDescription": "Mejora tu plan para recibir ofertas diarias por correo y guardar las que te gusten.",
     "proAction": "Ver planes Pro",
     "emptyTitle": "Tus empleos guardados aparecerán aquí",
-    "emptyDescription": "Pulsa Guardar en un puesto de tu correo diario de ofertas y aparecerá en esta página.",
+    "emptyDescription": "Pulsa Guardar en un empleo de Para ti o de tu correo diario de ofertas y aparecerá aquí.",
     "allTitle": "Todos los empleos guardados",
     "jobCount": "{count, plural, one {# empleo} other {# empleos}}",
     "browseJobs": "Ver empleos"
@@ -1078,7 +1074,9 @@
     "tabForYou": "Para ti",
     "tabAll": "Todos los empleos",
     "forYouDescription": "Empleos ordenados según lo bien que encajan con el CV que subiste.",
-    "tabsLabel": "Vistas de empleos"
+    "tabsLabel": "Vistas de empleos",
+    "tabSaved": "Guardados",
+    "savedDescription": "Empleos que guardaste de tus coincidencias y correos diarios."
   },
   "autopilot": {
     "title": "Autopilot",
@@ -1224,7 +1222,7 @@
   },
   "tools": {
     "title": "Todas las herramientas",
-    "description": "Todo FitMyCV en un solo lugar.",
+    "description": "Tus herramientas de CV y búsqueda de empleo en un solo lugar.",
     "descriptions": {
       "resume": "Tu CV base y su plantilla.",
       "tailor": "Adapta un CV y una carta a una oferta.",
@@ -1234,7 +1232,6 @@
       "findJobs": "Empleos que encajan con tu CV.",
       "autopilot": "Prepara candidaturas y sigue las respuestas.",
       "applications": "Sigue cada candidatura.",
-      "saved": "Ofertas guardadas para después.",
       "companyResearch": "Un resumen de cada empresa.",
       "compare": "Compara dos ofertas lado a lado."
     }

@@ -1,7 +1,7 @@
 "use client";
 
 import { ENTER } from "@/lib/motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useImperativeHandle, useMemo, useState } from "react";
 import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -108,6 +108,8 @@ const resumeSchema = z.object({
 });
 
 export default function ResumeForm({
+  // Holds goTo(path), so a parent can open and focus the field a finding is about.
+  ref,
   initialData,
   rawText,
   saveEndpoint = "/api/resume",
@@ -199,6 +201,8 @@ export default function ResumeForm({
     });
   };
 
+  useImperativeHandle(ref, () => ({ goTo: goToFinding }));
+
   const addProfile = () => {
     openSection("profiles");
     appendProfile({ network: "", url: "" });
@@ -277,12 +281,12 @@ export default function ResumeForm({
 
       return res.json();
     },
-    onSuccess: (_result, data) => {
+    onSuccess: (result, data) => {
       toast.success(t("saved"), savedAction ? { action: savedAction } : undefined);
       queryClient.invalidateQueries({ queryKey });
       // Saved values become the new baseline, so the dirty flag clears.
       reset(data);
-      onSaved?.(data);
+      onSaved?.(data, result);
     },
     onError: (error) => {
       if (error.code === "PREMIUM_REQUIRED" && onUnlock) {

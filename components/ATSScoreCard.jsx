@@ -1,11 +1,12 @@
 "use client";
 
+import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   ArrowRightIcon,
   CheckCircleIcon,
-  CrownIcon,
   MagicWandIcon,
+  PlusIcon,
   SparkleIcon,
   SpinnerGapIcon,
   ArrowCounterClockwiseIcon,
@@ -13,11 +14,14 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Input } from "@/components/ui/input";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
 import { CATEGORIES } from "@/lib/ats/rules";
-import { canApply, isApplied, reverseFix } from "@/lib/review-fixes";
-import { pointsAvailable } from "@/lib/ats/score";
+import { applyConfirmation } from "@/lib/cv-confirm";
+import { applyReviewFixes, canApply, isApplied, reverseFix } from "@/lib/review-fixes";
+import { isSkillTerm, missingTerms } from "@/lib/term-edits";
+import { isDateField, isOneField, readField } from "@/lib/cv-field";
+import { atsReport, pointsAvailable } from "@/lib/ats/score";
 import { cn } from "@/lib/utils";
 
 // Ported from Reactive Resume's ATS report (report-view, score-header,
@@ -40,12 +44,6 @@ const SEVERITY = {
 };
 
 export const SEVERITY_ORDER = ["blocker", "warning", "tip"];
-
-const IMPACT = {
-  high: { dot: "bg-[var(--landing-accent)]" },
-  medium: { dot: "bg-[var(--dash-muted)]" },
-  low: { dot: "bg-[var(--landing-success)]" },
-};
 
 // Finding copy comes from lib/ats/rules in English. Known codes have a
 // translation; anything new falls back to the rule's own text.
@@ -70,16 +68,84 @@ export function SeverityCount({ severity, count }) {
   );
 }
 
-/** One finding. With `onJump`, a button under it takes the user to the field. */
-export function FindingRow({ finding, location, onJump }) {
+/** "Engineer, Acme" for a finding on one role or course, so "this position" has a name. */
+function entryName(cv, path) {
+  const [section, index] = path.split(".");
+  const entry = cv?.[section]?.[index];
+  return [entry?.position || entry?.degree, entry?.company || entry?.institution].filter(Boolean).join(", ");
+}
+
+const INPUT_TYPE = { "basics.email": "email", "basics.phone": "tel" };
+
+/** Fills in the missing detail without leaving the finding. */
+function FieldFix({ finding, label, cv, onField }) {
+  const t = useTranslations("tailor.finish.field");
+  const id = useId();
+  const [value, setValue] = useState("");
+  const [error, setError] = useState(null);
+  const { path } = finding;
+  const isDate = isDateField(path);
+
+  const save = (next) => {
+    const change = readField(cv, { path, value: next });
+    setError(change.code ?? null);
+    if (!change.code) onField(change);
+  };
+
+  return (
+    <form
+      className="flex flex-col gap-2 ps-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        save(value);
+      }}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        {/^work\.\d+\.endDate$/.test(path) && (
+          <Button type="button" size="sm" variant="outline" className="min-h-11 sm:min-h-control-sm" onClick={() => save("Present")}>
+            {t("stillHere")}
+          </Button>
+        )}
+        <Input
+          // Browsers without a month picker show a text box, hence the placeholder.
+          type={isDate ? "month" : (INPUT_TYPE[path] ?? "text")}
+          placeholder={isDate ? "YYYY-MM" : undefined}
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          aria-label={label}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? id : undefined}
+          className="w-44 min-w-0"
+        />
+        <Button type="submit" size="sm" className="min-h-11 sm:min-h-control-sm" disabled={!value.trim()}>
+          {t("save")}
+        </Button>
+      </div>
+      {error && (
+        <p id={id} role="alert" className="text-xs text-destructive">
+          {t(`errors.${error}`)}
+        </p>
+      )}
+    </form>
+  );
+}
+
+/**
+ * One finding. With `onJump`, a button under it takes the user to the field.
+ * With `onField`, a finding about one field is fixed right in the row, and any
+ * other gets an edit button that calls `onEdit`.
+ */
+export function FindingRow({ finding, location, onJump, cv, onField, onEdit }) {
   const t = useTranslations("tailor.ats");
   const severity = SEVERITY[finding.severity];
+  const entry = entryName(cv, finding.path);
   return (
     <li className={cn("space-y-2 p-3", CARD)}>
       <div className="flex items-start gap-2">
         <span className={cn("mt-2 size-2 shrink-0 rounded-full", severity.dot)} aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-1">
           <p className="text-sm leading-snug font-medium">{findingText(t, finding, "title")}</p>
+          {entry && <p className="text-xs font-medium text-foreground">{entry}</p>}
           <p className="text-xs leading-normal text-muted-foreground">{findingText(t, finding, "action")}</p>
         </div>
         <Badge variant="secondary" className="shrink-0">
@@ -97,6 +163,16 @@ export function FindingRow({ finding, location, onJump }) {
           <ArrowRightIcon />
         </Button>
       )}
+      {onField && finding.severity !== "tip" && finding.code !== "REPEATED_DATES" && isOneField(finding.path) ? (
+        <FieldFix finding={finding} label={findingText(t, finding, "title")} cv={cv} onField={onField} />
+      ) : (
+        onEdit && (
+          <Button type="button" size="sm" variant="outline" className="ms-4 gap-2" onClick={() => onEdit(finding.path)}>
+            {t("editThis")}
+            <ArrowRightIcon className="rtl:rotate-180" />
+          </Button>
+        )
+      )}
     </li>
   );
 }
@@ -110,57 +186,77 @@ function NothingHere({ children }) {
   );
 }
 
+const KEYWORDS_ID = "ats-keywords";
+const REVIEW_ID = "ats-review";
+const CHECKS_ID = "ats-checks";
+const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
+
 /**
- * Every part of the number, so a user can redo the sum. With `preParts` (the
- * same parts scored on the CV before tailoring) each row also shows where it
- * started.
+ * Every part of the number, so a user can redo the sum. A part that is not full
+ * says what is holding it back and has a button to the place that raises it.
  */
-function ScoreParts({ parts, preParts = [] }) {
+function ScoreParts({ parts, preParts = [], experience, workField, onJump, onReview }) {
   const t = useTranslations("tailor.ats.parts");
   const before = new Map(preParts.map((part) => [part.key, part.score]));
-  const room = pointsAvailable(parts);
+  const room = new Map(pointsAvailable(parts).map((part) => [part.key, part.points]));
+  const { requiredYears, cvYears, levelGap } = experience ?? {};
+  const shortOfYears = requiredYears && (cvYears ?? 0) < requiredYears;
+  const raise = {
+    skills: { text: t("how.keywords"), label: t("do.keywords"), go: () => scrollTo(KEYWORDS_ID) },
+    keywords: { text: t("how.keywords"), label: t("do.keywords"), go: () => scrollTo(KEYWORDS_ID) },
+    experience: {
+      text: [
+        shortOfYears && t("how.years", { required: requiredYears, have: cvYears ?? 0 }),
+        levelGap && t("how.level"),
+        t("how.experience"),
+      ]
+        .filter(Boolean)
+        .join(" "),
+      label: t("do.experience"),
+      go: () => onJump(workField("startDate")),
+    },
+    readability: { text: t("how.readability"), label: t("do.readability"), go: () => scrollTo(CHECKS_ID) },
+    bullets: { text: t("how.bullets"), label: t("do.bullets"), go: onReview },
+  };
   return (
     <div className={cn("space-y-3 p-3", CARD)}>
       <p className="text-sm leading-none font-semibold text-foreground">{t("title")}</p>
-      <ul className="space-y-3">
+      <ul className="space-y-4">
         {parts.map(({ key, score, weight }) => {
           const tone = scoreTone(score);
           return (
-            <li key={key} className="space-y-1">
+            <li key={key} className="space-y-2">
               <div className="flex items-baseline gap-2 text-xs">
-                <span className="min-w-0 flex-1 font-medium text-foreground">{t(key)}</span>
-                <span className="shrink-0 text-muted-foreground">{t("weight", { weight })}</span>
+                <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{t(key)}</span>
+                <span className="hidden shrink-0 text-muted-foreground sm:inline">{t("weight", { weight })}</span>
                 {before.has(key) && before.get(key) !== score && (
                   <span className="shrink-0 text-muted-foreground tabular-nums">{t("was", { score: before.get(key) })}</span>
                 )}
-                <span className={cn("w-8 shrink-0 text-end font-semibold tabular-nums", tone.text)}>{score}</span>
+                <span className={cn("w-8 shrink-0 text-end text-sm font-semibold tabular-nums", tone.text)}>{score}</span>
               </div>
               <div className="h-1 overflow-hidden rounded-full bg-[var(--landing-paper-strong)]" aria-hidden="true">
                 <div className={cn("h-full rounded-full", tone.bar)} style={{ width: `${score}%` }} />
               </div>
+              {room.has(key) && (
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs leading-5 text-muted-foreground">
+                    <span className="font-medium text-foreground">{t("roomPoints", { points: room.get(key) })} </span>
+                    {raise[key].text}
+                  </p>
+                  <Button type="button" size="sm" variant="outline" className="shrink-0 self-start" onClick={raise[key].go}>
+                    {raise[key].label}
+                  </Button>
+                </div>
+              )}
             </li>
           );
         })}
       </ul>
-      {room.length > 0 && (
-        <div className={cn("space-y-2 border-t pt-3", LINE)}>
-          <p className="text-xs font-medium text-foreground">{t("roomTitle")}</p>
-          <ul className="space-y-1">
-            {room.map(({ key, points }) => (
-              <li key={key} className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
-                <span className="min-w-0">{t(key)}</span>
-                <span className="shrink-0 font-medium tabular-nums text-foreground">{t("roomPoints", { points })}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="text-xs leading-normal text-muted-foreground">{t("roomNote")}</p>
-        </div>
-      )}
     </div>
   );
 }
 
-function ScoreHeader({ report, preScore, checking = false, fixGain = 0 }) {
+function ScoreHeader({ report, preScore, fixGain = 0 }) {
   const t = useTranslations("tailor.ats");
   const tone = scoreTone(report.score);
   const capCode = report.cappedBy?.[0];
@@ -173,11 +269,7 @@ function ScoreHeader({ report, preScore, checking = false, fixGain = 0 }) {
       <div className="flex items-baseline gap-2">
         <AnimatedNumber value={report.score} className={cn("text-2xl leading-none font-bold tabular-nums", tone.text)} />
         <span className="text-sm text-muted-foreground">{t("outOf100")}</span>
-        {checking ? (
-          <span className="ms-auto text-xs text-muted-foreground" aria-live="polite">
-            {t("checking")}
-          </span>
-        ) : fixGain > 0 ? (
+        {fixGain > 0 ? (
           // The last applied fix raised the score: name the win, then let the
           // number above count up to it.
           <Badge
@@ -215,20 +307,16 @@ function ScoreHeader({ report, preScore, checking = false, fixGain = 0 }) {
   );
 }
 
-function CategorySection({ category, findings }) {
+function CategorySection({ category, findings, ...rowProps }) {
   const t = useTranslations("tailor.ats");
-  const tone = scoreTone(category.score);
   return (
     <AccordionItem value={category.key} className={LINE}>
       <AccordionTrigger className="hover:no-underline">
         <span className="flex min-w-0 flex-1 items-center gap-2 pe-2">
           <span className="min-w-0 truncate">{categoryText(t, category.key, "label", category.label)}</span>
           <Badge variant="secondary" className="shrink-0 tabular-nums">
-            <span className={tone.text}>{category.score}</span>
+            {findings.some((f) => f.severity !== "tip") ? t("toFix", { count: findings.length }) : t("passed")}
           </Badge>
-          {findings.length > 0 && (
-            <span className="shrink-0 text-xs font-normal text-muted-foreground">{t("toFix", { count: findings.length })}</span>
-          )}
         </span>
       </AccordionTrigger>
       <AccordionContent className="space-y-3">
@@ -242,7 +330,7 @@ function CategorySection({ category, findings }) {
         ) : (
           <ul className="space-y-2">
             {findings.map((finding) => (
-              <FindingRow key={`${finding.code}-${finding.path}`} finding={finding} />
+              <FindingRow key={`${finding.code}-${finding.path}`} finding={finding} {...rowProps} />
             ))}
           </ul>
         )}
@@ -277,55 +365,138 @@ function WritingSection({ tips }) {
   );
 }
 
-// The skill list and the keyword list overlap: "Tableau" and "tableau".
-const uniqueTerms = (terms) => [...new Map(terms.map((term) => [term.toLowerCase(), term]).reverse()).values()].reverse();
+/**
+ * Tick what is true, then add it. `gains` holds the points a term would add on
+ * its own.
+ */
+export function TermPicker({ terms, gains, onAdd, children }) {
+  const t = useTranslations("tailor.finish.terms");
+  const [picked, setPicked] = useState([]);
+  const ticked = picked.filter((term) => terms.includes(term));
+  return (
+    <>
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="sr-only">{t("title")}</legend>
+        {terms.map((term) => (
+          <label
+            key={term}
+            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-[var(--landing-line)] px-3 text-sm text-foreground has-checked:border-[var(--landing-ink)] has-checked:bg-[var(--landing-paper-soft)] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 sm:min-h-9"
+          >
+            <input
+              type="checkbox"
+              className="size-4 accent-[var(--landing-ink)]"
+              checked={ticked.includes(term)}
+              onChange={(event) =>
+                setPicked((list) => (event.target.checked ? [...list, term] : list.filter((other) => other !== term)))
+              }
+            />
+            {term}
+            {gains?.get(term) > 0 && (
+              <span className="text-xs font-medium tabular-nums text-[var(--landing-success)]">+{gains.get(term)}</span>
+            )}
+          </label>
+        ))}
+      </fieldset>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="dashboard-primary-btn dashboard-primary-btn-sm"
+          disabled={!ticked.length}
+          onClick={() => onAdd(ticked)}
+        >
+          <PlusIcon size={16} aria-hidden="true" />
+          {t("add")}
+        </button>
+        {/* With some ticked, declining the rest would throw the ticks away. */}
+        {!ticked.length && children}
+      </div>
+    </>
+  );
+}
 
-function JdCoverage({ coverage }) {
+/** The job's words, and a way to add every one the CV lacks. */
+function JdCoverage({ coverage, cv, jobData, score, edits, locked, workField, onAddTerms, onFixes, onJump }) {
   const t = useTranslations("tailor.ats");
   if (coverage.total === 0) {
     return (
-      <p className={cn("rounded-md border border-dashed p-3 text-xs leading-normal text-muted-foreground", LINE)}>
+      <p id={KEYWORDS_ID} className={cn("rounded-md border border-dashed p-3 text-xs leading-normal text-muted-foreground", LINE)}>
         {t("coverage.empty")}
       </p>
     );
   }
 
-  const missing = uniqueTerms([...coverage.skillsMissing, ...coverage.missing]);
-  const matched = uniqueTerms([...coverage.skillsMatched, ...coverage.matched]);
+  const missing = missingTerms(jobData, coverage);
+  const skills = missing.filter((term) => isSkillTerm(term, jobData));
+  const words = missing.filter((term) => !isSkillTerm(term, jobData));
+  const editFor = (word) => edits.find((edit) => edit.terms.includes(word) && canApply(cv, edit));
+  // The skill list and the keyword list overlap: "Tableau" and "tableau".
+  const matched = [...new Map([...coverage.matched, ...coverage.skillsMatched].map((term) => [term.toLowerCase(), term])).values()];
+  // A free account's page holds a shortened CV, so a sum on it would be wrong.
+  const gains = locked
+    ? null
+    : new Map(skills.map((term) => [term, atsReport(applyConfirmation(cv, { term }), jobData).score - score]));
 
   return (
-    <div className={cn("space-y-3 p-3", CARD)}>
+    <div id={KEYWORDS_ID} className={cn("scroll-mt-32 space-y-4 p-3", CARD)}>
       <div className="space-y-1">
-        <p className="text-sm leading-none font-semibold text-foreground">
+        <p className="text-sm font-semibold text-foreground">{t("coverage.title")}</p>
+        <p className="text-xs leading-normal text-muted-foreground">
           {t("coverage.found", { matched: coverage.matchedCount, total: coverage.total })}
         </p>
-        <p className="text-xs leading-normal text-muted-foreground">
-          {t("coverage.note")}
-        </p>
       </div>
-      {missing.length > 0 && (
-        <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground">{t("coverage.missing")}</p>
-          <div className="flex flex-wrap gap-2">
-            {missing.map((term) => (
-              <Badge key={term} variant="outline" className="font-normal">
-                {term}
-              </Badge>
-            ))}
+      {skills.length > 0 && (
+        <div className="space-y-3">
+          <p className="text-xs leading-5 text-muted-foreground">{t("coverage.skillsHint")}</p>
+          <TermPicker terms={skills} gains={gains} onAdd={onAddTerms} />
+        </div>
+      )}
+      {words.length > 0 && (
+        <div className="space-y-3">
+          <p className="text-xs leading-5 text-muted-foreground">
+            {t("coverage.wordsHint")} {words.some(editFor) && t("coverage.wandHint")}
+          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            {words.map((word) => {
+              const edit = editFor(word);
+              return edit ? (
+                <Button
+                  key={word}
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="font-normal"
+                  title={edit.rewrite}
+                  aria-label={t("fixes.applyAria", { fix: edit.rewrite })}
+                  onClick={() => onFixes([edit])}
+                >
+                  <MagicWandIcon aria-hidden="true" />
+                  {word}
+                </Button>
+              ) : (
+                <Badge key={word} variant="outline" className="font-normal">
+                  {word}
+                </Badge>
+              );
+            })}
           </div>
+          <Button type="button" size="sm" variant="outline" onClick={() => onJump(workField("description"))}>
+            {t("coverage.editLines")}
+          </Button>
         </div>
       )}
       {matched.length > 0 && (
-        <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground">{t("coverage.matched")}</p>
-          <div className="flex flex-wrap gap-2">
+        <details className="space-y-2">
+          <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
+            {t("coverage.matched")} ({matched.length})
+          </summary>
+          <div className="mt-2 flex flex-wrap gap-2">
             {matched.map((term) => (
               <Badge key={term} variant="secondary" className="font-normal">
                 {term}
               </Badge>
             ))}
           </div>
-        </div>
+        </details>
       )}
       {coverage.stuffed.length > 0 && (
         <p className="text-xs leading-normal text-muted-foreground">
@@ -336,210 +507,157 @@ function JdCoverage({ coverage }) {
   );
 }
 
-function FixesCard({ recommendations, onApplyFix, applyingFix, appliedFixes, locked, reviewing }) {
+/** One line edit: the line now, the new line, and one button that applies or undoes it. */
+export function EditRow({ edit, cv, note, onFixes, children }) {
   const t = useTranslations("tailor.ats");
+  const applied = isApplied(cv, edit);
   return (
-    <div className={cn("space-y-3 p-3", CARD)}>
-      <div className="space-y-1">
-        <p className="text-sm leading-none font-semibold text-foreground">{t("fixes.title")}</p>
-        <p className="text-xs leading-normal text-muted-foreground">
-          {t("fixes.description")}
+    <li className="flex flex-col gap-3 rounded-md border border-[var(--landing-line)] p-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0 space-y-2">
+        <p className="text-xs leading-5 break-words text-muted-foreground">
+          <span className="font-medium">{t(applied ? "review.before" : "review.now")}: </span>
+          {edit.original}
         </p>
+        <p className="text-sm leading-6 break-words text-foreground">{edit.rewrite}</p>
+        {note && <p className="text-xs leading-5 text-muted-foreground">{note}</p>}
+        {children}
       </div>
-      <ul className="space-y-2">
-        {recommendations.map((rec) => {
-          const applied = appliedFixes.includes(rec);
-          const applying = applyingFix === rec;
-          return (
-            <li key={rec} className={cn("flex items-start justify-between gap-3 rounded-md border p-3 text-sm", LINE)}>
-              <span className="leading-snug">{rec}</span>
-              {applied ? (
-                <span className="inline-flex shrink-0 items-center gap-1 py-1 text-xs font-medium text-[var(--landing-success)]">
-                  <CheckCircleIcon weight="fill" aria-hidden="true" />
-                  {t("fixes.applied")}
-                </span>
-              ) : (
-                onApplyFix && (
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="h-control-sm shrink-0 px-3 text-xs"
-                    disabled={Boolean(applyingFix) || reviewing}
-                    aria-busy={applying}
-                    aria-label={t("fixes.applyAria", { fix: rec })}
-                    onClick={() => onApplyFix(rec)}
-                  >
-                    {applying ? <SpinnerGapIcon className="animate-spin" /> : locked ? <CrownIcon aria-hidden="true" /> : <MagicWandIcon />}
-                    {applying ? t("fixes.applying") : t("fixes.apply")}
-                  </Button>
-                )
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
-/** One suggestion: the line as it is now, the new line, and a button to swap them. */
-function SuggestionRow({ suggestion, cv, onFixes, busy }) {
-  const t = useTranslations("tailor.ats");
-  const applied = isApplied(cv, suggestion);
-  const actionable = applied || canApply(cv, suggestion);
-  return (
-    <li className={cn("space-y-2 p-3", CARD)}>
-      <div className="flex items-start gap-2">
-        <span className={cn("mt-2 size-2 shrink-0 rounded-full", IMPACT[suggestion.impact].dot)} aria-hidden="true" />
-        <p className="min-w-0 flex-1 text-sm leading-snug">{suggestion.issue}</p>
-        <Badge variant="secondary" className="shrink-0">
-          {t(`impact.${suggestion.impact}`)}
-        </Badge>
-      </div>
-      {suggestion.section && <p className="text-xs text-muted-foreground">{t("review.inSection", { section: suggestion.section })}</p>}
-      {suggestion.original && (
-        <div className="space-y-1">
-          <p className="text-xs font-medium text-muted-foreground">{applied ? t("review.before") : t("review.now")}</p>
-          <p className="text-sm leading-normal break-words text-muted-foreground">{suggestion.original}</p>
-        </div>
-      )}
-      {suggestion.rewrite && (
-        <div className="space-y-1 rounded bg-[var(--landing-paper-soft)] p-2">
-          <p className="text-xs font-medium text-muted-foreground">{applied ? t("review.now") : t("review.suggested")}</p>
-          <p className="text-sm leading-normal break-words text-foreground">{suggestion.rewrite}</p>
-        </div>
-      )}
-      {actionable ? (
-        <div className="flex items-center justify-end gap-3">
-          {applied && (
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--landing-success)]">
-              <CheckCircleIcon weight="fill" aria-hidden="true" />
-              {t("fixes.applied")}
-            </span>
-          )}
-          {/* One button for both states, so keyboard focus stays put after a click. */}
-          <Button
-            type="button"
-            size="sm"
-            variant={applied ? "ghost" : "outline"}
-            className="h-control-sm shrink-0 px-3 text-xs"
-            disabled={busy}
-            aria-label={t(applied ? "review.undoAria" : "fixes.applyAria", { fix: suggestion.issue })}
-            onClick={() => onFixes([applied ? reverseFix(suggestion) : suggestion], { undo: applied })}
-          >
-            {applied ? <ArrowCounterClockwiseIcon /> : <MagicWandIcon />}
-            {applied ? t("review.undo") : t("fixes.apply")}
-          </Button>
-        </div>
-      ) : (
-        <p className="text-xs leading-normal text-muted-foreground">{t("review.editYourself")}</p>
-      )}
+      {/* One button for both states, so keyboard focus stays put after a click. */}
+      <button
+        type="button"
+        className="dashboard-secondary-btn dashboard-secondary-btn-sm shrink-0 self-start"
+        aria-label={t(applied ? "review.undoAria" : "fixes.applyAria", { fix: edit.rewrite })}
+        onClick={() => onFixes([applied ? reverseFix(edit) : edit], { undo: applied })}
+      >
+        {applied ? <ArrowCounterClockwiseIcon size={16} aria-hidden="true" /> : <MagicWandIcon size={16} aria-hidden="true" />}
+        {t(applied ? "review.undo" : "fixes.apply")}
+      </button>
     </li>
   );
 }
 
-function AiReviewResults({ review, cv, onFixes, busy }) {
-  const t = useTranslations("tailor.ats");
-  const open = review.suggestions.filter((suggestion) => canApply(cv, suggestion));
+function BulletList({ items }) {
   return (
-    <div className="space-y-3">
-      {review.summary && <p className="text-sm leading-normal text-muted-foreground">{review.summary}</p>}
-      {review.suggestions.length > 0 && (
-        <div className="space-y-2">
-          <div className="flex min-h-control-sm flex-wrap items-center justify-between gap-2">
-            <h5 className="text-sm font-semibold">{t("review.suggestions")}</h5>
-            {open.length > 0 && (
-              <Button type="button" size="sm" disabled={busy} onClick={() => onFixes(open)}>
-                <MagicWandIcon />
-                {t("review.applyAll", { count: open.length })}
-              </Button>
-            )}
-          </div>
-          <ul className="space-y-2">
-            {review.suggestions.map((suggestion) => (
-              <SuggestionRow
-                key={`${suggestion.section ?? ""}:${suggestion.issue}`}
-                suggestion={suggestion}
-                cv={cv}
-                onFixes={onFixes}
-                busy={busy}
-              />
-            ))}
-          </ul>
-        </div>
-      )}
-      {review.strengths.length > 0 && (
-        <div className="space-y-2">
-          <h5 className="text-sm font-semibold">{t("review.strengths")}</h5>
-          <ul className="list-outside list-disc space-y-1 ps-4 text-sm text-muted-foreground">
-            {review.strengths.map((strength) => (
-              <li key={strength}>{strength}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {review.jdAlignment && (
-        <div className={cn("space-y-2 p-3", CARD)}>
-          <h5 className="text-sm font-semibold">{t("review.againstJob")}</h5>
-          {review.jdAlignment.verdict && (
-            <p className="text-sm leading-normal text-muted-foreground">{review.jdAlignment.verdict}</p>
-          )}
-          {review.jdAlignment.missingConcepts.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-xs font-medium text-muted-foreground">{t("review.notShown")}</p>
-              <div className="flex flex-wrap gap-2">
-                {review.jdAlignment.missingConcepts.map((concept) => (
-                  <Badge key={concept} variant="outline" className="font-normal">
-                    {concept}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          )}
-          {review.jdAlignment.strengths.length > 0 && (
-            <ul className="list-outside list-disc space-y-1 ps-4 text-sm text-muted-foreground">
-              {review.jdAlignment.strengths.map((strength) => (
-                <li key={strength}>{strength}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-      <p className="text-xs leading-normal text-muted-foreground">
-        {t("review.disclaimer")}
-      </p>
-    </div>
+    <ul className="list-outside list-disc space-y-1 ps-4 text-sm leading-6 text-muted-foreground">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
   );
 }
 
-function AiReviewCard({ cv, jobData, findings, review, onFixes, applyingFix }) {
+/**
+ * The AI's take on the bullets. The edits come first, since they are what the
+ * user came for. The prose sits folded underneath.
+ */
+function AiReviewCard({ cv, jobData, score, locked, findings, review, onFixes }) {
   const t = useTranslations("tailor.ats");
-  return (
-    <div className={cn("space-y-3 p-3", CARD)}>
-      <div className="flex items-center gap-2">
-        <SparkleIcon className="size-4 shrink-0 text-[var(--landing-accent)]" />
-        <h4 className="text-sm font-semibold text-foreground">{t("review.title")}</h4>
+  const tEdits = useTranslations("tailor.finish.edits");
+  const data = review.isPending ? null : review.data;
+  const run = () => review.mutate({ cv, findings });
+
+  if (!data) {
+    return (
+      <div id={REVIEW_ID} className={cn("flex scroll-mt-32 flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between", CARD)}>
+        <div className="space-y-1">
+          <h4 className="text-sm font-semibold text-foreground">{t("review.title")}</h4>
+          <p className="text-xs leading-5 text-muted-foreground" aria-live="polite">
+            {review.isPending ? t("review.reviewing") : `${t("review.description")} ${t(jobData ? "review.sendsWithJob" : "review.sends")}`}
+          </p>
+        </div>
+        <Button size="sm" className="shrink-0 self-start sm:self-center" disabled={review.isPending || !cv} aria-busy={review.isPending} onClick={run}>
+          {review.isPending ? <SpinnerGapIcon className="animate-spin motion-reduce:animate-none" /> : <SparkleIcon />}
+          {t("review.run")}
+        </Button>
       </div>
-      <p className="text-sm leading-normal text-muted-foreground">
-        {t("review.description")}
-      </p>
-      <p className="text-xs leading-normal text-muted-foreground">
-        {jobData
-          ? t("review.sendsWithJob")
-          : t("review.sends")}
-      </p>
-      <Button size="sm" variant={review.data ? "outline" : "default"} disabled={review.isPending || Boolean(applyingFix) || !cv} onClick={() => review.mutate({ cv, findings })}>
-        {review.isPending ? <SpinnerGapIcon className="animate-spin" /> : <SparkleIcon />}
-        {review.isPending ? t("review.reviewing") : review.data ? t("review.runAgain") : t("review.run")}
+    );
+  }
+
+  const rows = data.suggestions.filter((s) => canApply(cv, s) || isApplied(cv, s));
+  const open = rows.filter((s) => canApply(cv, s));
+  const byHand = data.suggestions.filter((s) => !rows.includes(s));
+  const after = open.length && !locked ? atsReport(applyReviewFixes(cv, open), jobData).score : score;
+  const { jdAlignment } = data;
+
+  return (
+    <div id={REVIEW_ID} className={cn("scroll-mt-32 space-y-4 p-3", CARD)}>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <h4 className="text-sm font-semibold text-foreground">
+            {rows.length ? t("review.found", { count: rows.length }) : t("review.none")}
+          </h4>
+          {rows.length > 0 && (
+            <p className="text-xs leading-5 text-muted-foreground">
+              {!open.length ? tEdits("done") : after === score ? tEdits("hint") : t("review.changesTo", { from: score, to: after })}
+            </p>
+          )}
+        </div>
+        {open.length > 0 && (
+          <button
+            type="button"
+            className="dashboard-primary-btn dashboard-primary-btn-sm w-full shrink-0 sm:w-auto"
+            onClick={() => onFixes(open)}
+          >
+            <MagicWandIcon size={16} aria-hidden="true" />
+            {t("review.applyAll", { count: open.length })}
+          </button>
+        )}
+      </div>
+      {rows.length > 0 && (
+        <ul className="space-y-2">
+          {rows.map((s) => (
+            <EditRow key={s.original} edit={s} cv={cv} note={s.issue} onFixes={onFixes} />
+          ))}
+        </ul>
+      )}
+      {byHand.length > 0 && (
+        <details open={!rows.length}>
+          <summary className="cursor-pointer text-sm font-medium text-foreground">{t("review.byHand", { count: byHand.length })}</summary>
+          <ul className="mt-2 space-y-3">
+            {byHand.map((s) => (
+              <li key={`${s.original}:${s.issue}`} className="text-sm leading-6 text-foreground">
+                {s.issue}
+                {s.original && <span className="block text-xs leading-5 text-muted-foreground">{s.original}</span>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <details>
+        <summary className="cursor-pointer text-sm font-medium text-foreground">{t("review.more")}</summary>
+        <div className="mt-2 space-y-3">
+          {data.summary && <p className="text-sm leading-6 text-muted-foreground">{data.summary}</p>}
+          {data.strengths.length > 0 && (
+            <>
+              <h5 className="text-sm font-semibold">{t("review.strengths")}</h5>
+              <BulletList items={data.strengths} />
+            </>
+          )}
+          {jdAlignment && (
+            <>
+              <h5 className="text-sm font-semibold">{t("review.againstJob")}</h5>
+              {jdAlignment.verdict && <p className="text-sm leading-6 text-muted-foreground">{jdAlignment.verdict}</p>}
+              <BulletList items={jdAlignment.strengths} />
+              {jdAlignment.missingConcepts.length > 0 && (
+                <p className="text-sm leading-6 text-muted-foreground">
+                  {t("review.notShown")}: {jdAlignment.missingConcepts.join(", ")}
+                </p>
+              )}
+            </>
+          )}
+          <p className="text-xs leading-5 text-muted-foreground">{t("review.disclaimer")}</p>
+        </div>
+      </details>
+      <Button size="sm" variant="ghost" onClick={run}>
+        <SparkleIcon />
+        {t("review.runAgain")}
       </Button>
-      {review.data && <AiReviewResults review={review.data} cv={cv} onFixes={onFixes} busy={Boolean(applyingFix)} />}
     </div>
   );
 }
 
 export default function ATSScoreCard({
   atsData,
-  isLoading,
   preScore,
   // Parts of the score for the CV before tailoring, from the same posting.
   preParts,
@@ -547,25 +665,15 @@ export default function ATSScoreCard({
   jobData,
   review,
   onReviewFixes,
-  onApplyFix,
-  applyingFix = null,
-  appliedFixes = [],
+  onField,
+  onJump,
+  // Line edits prepared for the job's words, from /api/ats-fixes.
+  edits = [],
+  onAddTerms,
   locked = false,
   fixGain = 0,
 }) {
   const t = useTranslations("tailor.ats");
-  // Skeleton on the first check only. A rescore after a fix keeps the old
-  // report on screen, so the score counts from old to new instead of from 0.
-  if (isLoading && !atsData) {
-    return (
-      <div className={cn("space-y-3 p-3", CARD)}>
-        <p className="text-sm font-semibold text-foreground">{t("checking")}</p>
-        <Skeleton className="h-10 w-24" />
-        <Skeleton className="h-1.5 w-full rounded-full" />
-        <Skeleton className="h-24 w-full" />
-      </div>
-    );
-  }
 
   if (!atsData) {
     return (
@@ -575,15 +683,38 @@ export default function ATSScoreCard({
     );
   }
 
-  const { findings = [], categories = [], parts = [], coverage, recommendations = [] } = atsData;
+  const { findings = [], categories = [], parts = [], coverage } = atsData;
   const inCategory = (key) => findings.filter((f) => f.category === key);
+  const startReview = () => {
+    if (!review.data && !review.isPending) review.mutate({ cv, findings });
+    scrollTo(REVIEW_ID);
+  };
+  // A free account's roles are read-only, so there is no field to focus.
+  const workField = (name) => (cv?.work?.length && !locked ? `work.0.${name}` : "work");
   const openCategories = categories.filter((c) => inCategory(c.key).length > 0).map((c) => c.key);
 
   return (
     <div className="space-y-4">
-      <ScoreHeader report={atsData} preScore={preScore} checking={isLoading} fixGain={fixGain} />
-      {parts.length > 0 && <ScoreParts parts={parts} preParts={preParts} />}
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <ScoreHeader report={atsData} preScore={preScore} fixGain={fixGain} />
+      {parts.length > 0 && (
+        <ScoreParts parts={parts} preParts={preParts} experience={atsData.experience} workField={workField} onJump={onJump} onReview={startReview} />
+      )}
+      {coverage && (
+        <JdCoverage
+          coverage={coverage}
+          cv={cv}
+          jobData={jobData}
+          score={atsData.score}
+          edits={edits}
+          locked={locked}
+          workField={workField}
+          onAddTerms={onAddTerms}
+          onFixes={onReviewFixes}
+          onJump={onJump}
+        />
+      )}
+      <AiReviewCard cv={cv} jobData={jobData} score={atsData.score} locked={locked} findings={findings} review={review} onFixes={onReviewFixes} />
+      <div id={CHECKS_ID} className="flex scroll-mt-32 flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-sm font-semibold text-foreground">{t("checksTitle")}</h4>
         <p className="text-xs text-muted-foreground">
           {t("checksPassed", { passed: atsData.passedChecks, total: atsData.totalChecks })}
@@ -591,29 +722,17 @@ export default function ATSScoreCard({
       </div>
       <Accordion type="multiple" defaultValue={openCategories} className={cn("rounded-md border px-3", LINE)}>
         {categories.map((category) => (
-          <CategorySection key={category.key} category={category} findings={inCategory(category.key)} />
+          <CategorySection
+            key={category.key}
+            category={category}
+            findings={inCategory(category.key)}
+            cv={cv}
+            onField={onField}
+            onEdit={onJump}
+          />
         ))}
         <WritingSection tips={inCategory("content")} />
       </Accordion>
-      {coverage && <JdCoverage coverage={coverage} />}
-      {recommendations.length > 0 && (
-        <FixesCard
-          recommendations={recommendations}
-          onApplyFix={onApplyFix}
-          applyingFix={applyingFix}
-          appliedFixes={appliedFixes}
-          locked={locked}
-          reviewing={review.isPending}
-        />
-      )}
-      <AiReviewCard
-        cv={cv}
-        jobData={jobData}
-        findings={findings}
-        review={review}
-        onFixes={onReviewFixes}
-        applyingFix={applyingFix}
-      />
       <p className="text-xs leading-normal text-muted-foreground">
         {t("footer")}
       </p>

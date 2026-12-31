@@ -265,11 +265,6 @@
         "count": "{count} {count, plural, one {条提示} other {条提示}}"
       }
     },
-    "impact": {
-      "high": "影响大",
-      "medium": "影响中等",
-      "low": "影响小"
-    },
     "outOf100": "/100",
     "upFrom": "比 {preScore} 提高了 {delta}",
     "fixGain": "此项修改提升了 {delta} 分",
@@ -282,43 +277,42 @@
     "coverage": {
       "empty": "无法从该职位信息中提取出具体词语，它可能大多是套话。",
       "found": "找到 {matched}/{total} 个词语",
-      "note": "这些对应分数中的职位技能和关键词两部分。",
-      "missing": "简历中没有",
       "matched": "已覆盖",
-      "stuffed": "重复次数远多于职位信息中的使用次数：{terms}。大量重复可能被视为堆砌关键词。"
+      "stuffed": "重复次数远多于职位信息中的使用次数：{terms}。大量重复可能被视为堆砌关键词。",
+      "title": "你的简历缺少的职位关键词",
+      "skillsHint": "勾选你具备的，然后加入技能。只勾选你能在面试中讲清楚的内容。",
+      "wordsHint": "这些通用词适合写进经历里，不适合放在技能列表。",
+      "editLines": "编辑我的经历",
+      "wandHint": "点击带魔杖的词即可应用准备好的修改。"
     },
     "fixes": {
-      "title": "可以应用的修复",
-      "description": "每项修复都会用 AI 编辑你的定制简历。下载前请检查结果。",
-      "applied": "已应用",
       "applyAria": "应用此修复：{fix}",
-      "applying": "正在应用…",
       "apply": "应用"
     },
     "review": {
       "now": "当前",
       "before": "修改前",
-      "suggested": "建议改为",
       "applyAll": "全部应用（{count}）",
       "undo": "撤销",
       "undoAria": "撤销此修复：{fix}",
-      "editYourself": "请在“定制简历”标签页中自行修改此处。",
-      "suggestions": "建议",
-      "inSection": "位于{section}",
       "strengths": "优点",
       "againstJob": "对照职位描述",
       "notShown": "你的简历中未体现",
-      "disclaimer": "此评审是语言模型对你文字的看法。它不会改变上方的分数，而且可能有误。请把它当作参考意见，而不是定论。",
+      "disclaimer": "这是 AI 的意见，可能有误。应用前请检查每一行。",
       "error": "无法评审你的文字，请重试。",
-      "title": "用 AI 评审文字",
-      "description": "上方的检查是机械式的。这里会询问语言模型，读者会如何看待你的要点描述，并给出改写建议。它不会给出分数。",
+      "title": "用 AI 改进我的经历",
+      "description": "为每一行较弱的内容提供改写，由你选择应用哪些。",
       "sendsWithJob": "会将你的简历文本和职位信息发送给 FitMyCV 使用的 AI 服务商 Groq。",
       "sends": "会将你的简历文本发送给 FitMyCV 使用的 AI 服务商 Groq。",
-      "reviewing": "正在评审…",
+      "reviewing": "正在阅读你的简历并改写…",
       "runAgain": "再次运行",
-      "run": "运行 AI 评审"
+      "run": "运行 AI 评审",
+      "found": "{count} 行可以改进",
+      "none": "没有可建议的改写",
+      "changesTo": "全部应用后分数会从 {from} 变为 {to}。每项都可以撤销。",
+      "byHand": "{count} 条需要你自己处理的建议",
+      "more": "阅读完整点评"
     },
-    "checking": "正在检查你的简历…",
     "empty": "定制简历后，你的 ATS 检查结果会显示在这里。",
     "footer": "这是 FitMyCV 自己的分数，根据你的简历和此职位计算得出。它不是雇主系统给出的分数，也不能预测申请是否会被拒绝。",
     "categories": {
@@ -444,11 +438,25 @@
       "bullets": "要点质量",
       "weight": "占分数的 {weight}%",
       "was": "之前 {score}",
-      "roomTitle": "还能拿到的分数",
-      "roomPoints": "最多 {points} 分",
-      "roomNote": "每一项最多能加的分数等于它的权重乘以缺少的部分。下方检查中的阻断项可能会限制总分。"
+      "roomPoints": "最多还能加 {points} 分。",
+      "how": {
+        "keywords": "你的简历缺少这个职位使用的词。",
+        "years": "职位要求 {required} 年，你的简历显示 {have} 年。请检查每份工作的日期是否正确。",
+        "level": "这个职位的级别高于你简历中的职位。",
+        "experience": "简历中出现的职位短语也计入此项。",
+        "readability": "修复下方的检查项。",
+        "bullets": "加入数字，用有力的动词开头，每行保持简短。"
+      },
+      "do": {
+        "keywords": "添加关键词",
+        "experience": "检查我的日期",
+        "readability": "查看检查项",
+        "bullets": "改进我的经历"
+      }
     },
-    "checksTitle": "可读性检查"
+    "checksTitle": "可读性检查",
+    "passed": "通过",
+    "editThis": "编辑"
   },
   "jobMatch": {
     "levels": {
@@ -561,9 +569,7 @@
     "talkingPoints": "谈话要点"
   },
   "atsChip": {
-    "loading": "ATS…",
-    "score": "ATS {score}",
-    "scoreFrom": "ATS {preScore} → {score}",
+    "score": "ATS 分数 {score}",
     "none": "ATS 不适用"
   },
   "reorder": {
@@ -653,7 +659,6 @@
       "noCv": "请先在“我的简历”中上传你的简历，然后重试。",
       "tailor": "无法定制你的简历。请稍后重试。",
       "why": "无法撰写回答，请重试。",
-      "fix": "无法应用此修复，请重试。",
       "shortText": "请粘贴完整的职位描述，而不是只有几行。",
       "noUrl": "请先输入职位网址。"
     },
@@ -708,7 +713,6 @@
       "sectionsAria": "定制简历的各个部分",
       "linkedin": "撰写 LinkedIn 消息",
       "peakKeywords": "已加入职位描述中的 {count} 个关键词。",
-      "peakScore": "ATS 分数从 {preScore} 变为 <score></score>。",
       "peakBefore": "你的简历目前在这个职位上得分 {score}。完成后会显示新分数。",
       "peakLabel": "此职位的 ATS 分数",
       "nextLetter": "这个职位的求职信也已准备好。",
@@ -725,7 +729,9 @@
     "openApplications": "打开求职申请",
     "uploadCv": "上传简历",
     "contactSupport": "联系客服",
-    "fixNotApplied": "你的简历中没有内容支持这项修复，因此我们保持原样。"
+    "fieldSavedBoth": "已保存到这份简历和“我的简历”",
+    "fieldSavedHere": "已保存到这份简历。如果“我的简历”里也缺少，请在那里补上。",
+    "termsAdded": "已将 {count} 项技能加入你的简历"
   },
   "tailoredList": {
     "title": "定制简历",
@@ -821,7 +827,6 @@
   },
   "beforeAfter": {
     "title": "定制改了什么",
-    "fixTitle": "这次修复改了什么",
     "description": "你的 {count} 条要点，修改前后对比。新增的关键词已高亮。",
     "before": "修改前",
     "after": "修改后",
@@ -867,9 +872,44 @@
     "cancel": "取消",
     "saved": "已保存到你的简历。以后每份简历都可以使用 {term}。",
     "savedNo": "好的。我们不会再问 {term}。",
-    "error": "无法保存你的回答。请重试。",
-    "waitingTitle": "你的回答已保存",
-    "waitingNote": "重新定制即可使用这些回答。这会替换本页的简历和求职信。",
-    "retailor": "重新定制"
+    "error": "无法保存你的回答。请重试。"
+  },
+  "finish": {
+    "original": "你的原始简历得分为 {score}。",
+    "meaning": "根据职位的技能和关键词、你的经验、要点写法，以及软件读取简历的难易程度计算。",
+    "adds": "加入",
+    "done": "这里没有需要修复的内容了。你的简历可以下载了。",
+    "missing": {
+      "title": "{count} 项信息待修复",
+      "hint": "补全后，你的经验才会计入分数，招聘方也能联系到你。"
+    },
+    "edits": {
+      "title": "使用职位原文措辞的修改",
+      "hint": "每项修改只改一行，都可以撤销。",
+      "takesTo": "全部应用后分数会升至 {score}。每项都可以撤销。",
+      "done": "已全部应用。每项都可以撤销。",
+      "preparing": "正在为你的简历准备修改…",
+      "error": "无法准备修改。",
+      "retry": "重试",
+      "locked": "在 Pro 中，我们会为你的内容准备修改，一键即可应用。",
+      "unlock": "查看 Pro"
+    },
+    "terms": {
+      "title": "这些你做过哪些？",
+      "hint": "职位要求这些内容，但你的简历里没有体现。只勾选你能在面试中讲清楚的内容。",
+      "add": "加入我的技能",
+      "none": "都没有"
+    },
+    "field": {
+      "stillHere": "我仍在职",
+      "save": "保存",
+      "errors": {
+        "empty": "请先填写此项。",
+        "email": "请输入类似 name@example.com 的邮箱。",
+        "path": "请在定制简历标签页中编辑此项。",
+        "date": "请使用类似 2022-03 的日期。",
+        "order": "结束日期早于开始日期。"
+      }
+    }
   }
 }

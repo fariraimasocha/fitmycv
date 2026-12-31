@@ -265,11 +265,6 @@
         "count": "{count} {count, plural, one {consejo} other {consejos}}"
       }
     },
-    "impact": {
-      "high": "Impacto alto",
-      "medium": "Impacto medio",
-      "low": "Impacto bajo"
-    },
     "outOf100": "de 100",
     "upFrom": "Sube {delta} desde {preScore}",
     "fixGain": "{delta} puntos más con este ajuste",
@@ -282,43 +277,42 @@
     "coverage": {
       "empty": "No se pudo extraer ningún término concreto de esa oferta, así que puede que sea sobre todo texto genérico.",
       "found": "{matched} de {total} términos encontrados",
-      "note": "Estas son las partes de habilidades y palabras clave de tu puntuación.",
-      "missing": "No está en tu CV",
       "matched": "Ya cubierto",
-      "stuffed": "Repetidos mucho más que en la oferta: {terms}. Repetir tanto puede parecer relleno de palabras clave."
+      "stuffed": "Repetidos mucho más que en la oferta: {terms}. Repetir tanto puede parecer relleno de palabras clave.",
+      "title": "Palabras clave del puesto que faltan en tu CV",
+      "skillsHint": "Marca las que tienes y añádelas a tus habilidades. Marca solo lo que puedas explicar en una entrevista.",
+      "wordsHint": "Estas palabras generales encajan en tus líneas, no en una lista de habilidades.",
+      "editLines": "Editar mis líneas",
+      "wandHint": "Haz clic en una con varita para aplicar un cambio preparado."
     },
     "fixes": {
-      "title": "Correcciones que puedes aplicar",
-      "description": "Cada corrección edita tu CV adaptado con IA. Revisa el resultado antes de descargar.",
-      "applied": "Aplicada",
       "applyAria": "Aplicar esta corrección: {fix}",
-      "applying": "Aplicando…",
       "apply": "Aplicar"
     },
     "review": {
       "now": "Ahora",
       "before": "Antes",
-      "suggested": "Sugerencia",
       "applyAll": "Aplicar todas ({count})",
       "undo": "Deshacer",
       "undoAria": "Deshacer esta corrección: {fix}",
-      "editYourself": "Edítalo a mano en la pestaña CV adaptado.",
-      "suggestions": "Sugerencias",
-      "inSection": "En {section}",
       "strengths": "Puntos fuertes",
       "againstJob": "Frente a la descripción del puesto",
       "notShown": "No aparece en tu CV",
-      "disclaimer": "Esta revisión es la opinión de un modelo de lenguaje sobre tu redacción. No cambia la puntuación de arriba y puede equivocarse. Tómala como una segunda opinión, no como un veredicto.",
+      "disclaimer": "Es la opinión de una IA y puede equivocarse. Revisa cada línea antes de aplicarla.",
       "error": "No se pudo revisar tu redacción. Inténtalo de nuevo.",
-      "title": "Revisa la redacción con IA",
-      "description": "Las comprobaciones de arriba son mecánicas. Esto pregunta a un modelo de lenguaje qué pensaría un lector de tus viñetas y sugiere reescrituras. No genera ninguna puntuación.",
+      "title": "Mejorar mis líneas con IA",
+      "description": "Recibe una versión nueva de cada línea débil. Tú eliges cuáles aplicar.",
       "sendsWithJob": "Envía el texto de tu CV y los detalles de la oferta a Groq, el proveedor de IA que usa FitMyCV.",
       "sends": "Envía el texto de tu CV a Groq, el proveedor de IA que usa FitMyCV.",
-      "reviewing": "Revisando…",
+      "reviewing": "Leyendo tu CV y escribiendo mejores líneas…",
       "runAgain": "Volver a ejecutar",
-      "run": "Ejecutar revisión con IA"
+      "run": "Ejecutar revisión con IA",
+      "found": "{count, plural, one {# línea} other {# líneas}} por mejorar",
+      "none": "No hay cambios que sugerir",
+      "changesTo": "Aplicarlas todas cambia tu puntuación de {from} a {to}. Puedes deshacer cualquiera.",
+      "byHand": "{count, plural, one {# consejo} other {# consejos}} para hacer tú",
+      "more": "Leer la revisión completa"
     },
-    "checking": "Comprobando tu CV…",
     "empty": "Tu comprobación ATS aparecerá aquí cuando adaptes tu CV.",
     "footer": "Esta es la puntuación propia de FitMyCV, calculada a partir de tu CV y esta oferta. No es la que da el sistema de una empresa, y no puede predecir si una candidatura será rechazada.",
     "categories": {
@@ -444,11 +438,25 @@
       "bullets": "Calidad de las viñetas",
       "weight": "{weight} % de la puntuación",
       "was": "antes {score}",
-      "roomTitle": "Puntos aún disponibles",
-      "roomPoints": "hasta {points}",
-      "roomNote": "Cada parte puede sumar su peso por lo que le falta. Un bloqueo en las comprobaciones de abajo puede limitar el total."
+      "roomPoints": "Hasta {points, plural, one {# punto} other {# puntos}} más.",
+      "how": {
+        "keywords": "A tu CV le faltan palabras que usa esta oferta.",
+        "years": "La oferta pide {required} años y tu CV muestra {have}. Comprueba que las fechas de cada puesto sean correctas.",
+        "level": "El puesto es de un nivel superior a los de tu CV.",
+        "experience": "Las frases de la oferta en tu CV también cuentan aquí.",
+        "readability": "Corrige las comprobaciones de abajo.",
+        "bullets": "Añade cifras, empieza con un verbo fuerte y escribe líneas cortas."
+      },
+      "do": {
+        "keywords": "Añadir palabras",
+        "experience": "Revisar mis fechas",
+        "readability": "Ver comprobaciones",
+        "bullets": "Mejorar mis líneas"
+      }
     },
-    "checksTitle": "Comprobaciones de legibilidad"
+    "checksTitle": "Comprobaciones de legibilidad",
+    "passed": "Correcto",
+    "editThis": "Editar"
   },
   "jobMatch": {
     "levels": {
@@ -561,9 +569,7 @@
     "talkingPoints": "Puntos clave"
   },
   "atsChip": {
-    "loading": "ATS…",
-    "score": "ATS {score}",
-    "scoreFrom": "ATS {preScore} → {score}",
+    "score": "Puntuación ATS {score}",
     "none": "ATS n/d"
   },
   "reorder": {
@@ -653,7 +659,6 @@
       "noCv": "Primero sube tu CV en Mi CV y luego inténtalo de nuevo.",
       "tailor": "No se pudo adaptar tu CV. Inténtalo de nuevo en un momento.",
       "why": "No se pudo redactar una respuesta. Inténtalo de nuevo.",
-      "fix": "No se pudo aplicar esta corrección. Inténtalo de nuevo.",
       "shortText": "Pega la descripción completa del puesto, no solo unas líneas.",
       "noUrl": "Primero escribe la URL de la oferta."
     },
@@ -712,7 +717,6 @@
       "sectionsAria": "Secciones del CV adaptado",
       "linkedin": "Redactar mensaje de LinkedIn",
       "peakKeywords": "{count, plural, one {# palabra clave} other {# palabras clave}} de la oferta añadidas.",
-      "peakScore": "La puntuación ATS pasó de {preScore} a <score></score>.",
       "peakBefore": "Tu CV tiene una puntuación de {score} para este puesto ahora. La nueva puntuación aparece al terminar.",
       "peakLabel": "Puntuación ATS para este puesto",
       "nextLetter": "Tu carta de presentación para este puesto también está lista.",
@@ -725,7 +729,9 @@
       "liveUpdates": "Se actualiza mientras escribes",
       "keywordsAdded": "Palabras clave añadidas desde la oferta"
     },
-    "fixNotApplied": "Nada en tu CV respalda esta corrección, así que lo dejamos como está."
+    "fieldSavedBoth": "Guardado en este CV y en Mi CV",
+    "fieldSavedHere": "Guardado en este CV. Añádelo también en Mi CV si falta ahí.",
+    "termsAdded": "{count, plural, one {# habilidad añadida} other {# habilidades añadidas}} a tu CV"
   },
   "tailoredList": {
     "title": "CV adaptados",
@@ -821,7 +827,6 @@
   },
   "beforeAfter": {
     "title": "Qué cambió al adaptar",
-    "fixTitle": "Lo que cambió esta corrección",
     "description": "{count, plural, one {# de tus viñetas} other {# de tus viñetas}}, antes y después. Las palabras clave añadidas están resaltadas.",
     "before": "Antes",
     "after": "Después",
@@ -867,9 +872,44 @@
     "cancel": "Cancelar",
     "saved": "Guardado en tu CV. {term} se puede usar en todos tus CV a partir de ahora.",
     "savedNo": "Entendido. No volveremos a preguntar por {term}.",
-    "error": "No se pudo guardar tu respuesta. Inténtalo de nuevo.",
-    "waitingTitle": "Tus respuestas están guardadas",
-    "waitingNote": "Adapta el CV otra vez para usarlas. Esto reemplaza el CV y la carta de esta página.",
-    "retailor": "Adaptar otra vez"
+    "error": "No se pudo guardar tu respuesta. Inténtalo de nuevo."
+  },
+  "finish": {
+    "original": "Tu CV original obtuvo {score}.",
+    "meaning": "Se basa en las habilidades y palabras clave del puesto, tu experiencia, tus logros y la facilidad con que un programa lee tu CV.",
+    "adds": "Añade",
+    "done": "No queda nada por corregir aquí. Tu CV está listo para descargar.",
+    "missing": {
+      "title": "{count, plural, one {# dato} other {# datos}} por corregir",
+      "hint": "Complétalos para que tu experiencia cuente y puedan contactarte."
+    },
+    "edits": {
+      "title": "Cambios con las palabras de la oferta",
+      "hint": "Cada cambio modifica una línea. Puedes deshacer cualquiera.",
+      "takesTo": "Si los aplicas todos, tu puntuación sube a {score}. Puedes deshacer cualquiera.",
+      "done": "Todos aplicados. Puedes deshacer cualquiera.",
+      "preparing": "Preparando cambios para tu CV…",
+      "error": "No se pudieron preparar los cambios.",
+      "retry": "Inténtalo de nuevo",
+      "locked": "Con Pro, preparamos cambios en tus líneas que aplicas con un clic.",
+      "unlock": "Ver Pro"
+    },
+    "terms": {
+      "title": "¿Cuáles de estas cosas has hecho?",
+      "hint": "El puesto las pide y tu CV no las muestra. Marca solo lo que puedas explicar en una entrevista.",
+      "add": "Añadir a mis habilidades",
+      "none": "Ninguna"
+    },
+    "field": {
+      "stillHere": "Sigo trabajando aquí",
+      "save": "Guardar",
+      "errors": {
+        "empty": "Rellena este campo primero.",
+        "email": "Escribe un correo como nombre@ejemplo.com.",
+        "path": "Edita este dato en la pestaña del CV adaptado.",
+        "date": "Usa una fecha como 2022-03.",
+        "order": "La fecha de fin es anterior a la de inicio."
+      }
+    }
   }
 }

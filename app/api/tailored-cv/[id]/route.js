@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { connectDB } from "@/utils/connect";
 import TailoredCV from "@/models/TailoredCV";
 import Application from "@/models/Application";
+import { atsReport } from "@/lib/ats/score";
 import { requirePremium } from "@/lib/paywall";
 import { httpUrl, tailoredForViewer } from "@/lib/tailored-preview";
 
@@ -108,7 +109,11 @@ export async function PUT(request, { params }) {
       return Response.json({ error: "Not found" }, { status: 404 });
     }
 
-    return Response.json({ data: tailoredForViewer(session, cv) });
+    return Response.json({
+      data: tailoredForViewer(session, cv),
+      // Scored on the full CV. A free user's page holds a shortened one.
+      atsScore: cv.jobData ? atsReport(cv, cv.jobData) : null,
+    });
   } catch (error) {
     console.error("Tailored CV update error:", error);
     return Response.json({ error: "Couldn't save your tailored CV. Try again." }, { status: 500 });

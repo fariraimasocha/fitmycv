@@ -29,10 +29,8 @@ import {
   ListChecksIcon,
   CaretDownIcon,
   CaretUpIcon,
-  CheckCircleIcon,
   PenIcon,
 } from "@phosphor-icons/react";
-import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
 import { DownloadButton, WordButton } from "@/components/ui/download-button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -42,12 +40,18 @@ import BeforeAfterCard from "@/components/BeforeAfterCard";
 import GapQuestionsCard from "@/components/GapQuestionsCard";
 import { changedBullets } from "@/lib/bullet-diff";
 import { applyReviewFixes } from "@/lib/review-fixes";
+import { atsReport } from "@/lib/ats/score";
+import { applyConfirmation } from "@/lib/cv-confirm";
+import { setField } from "@/lib/cv-field";
+import { termsToAsk } from "@/lib/term-edits";
+import { requestJson } from "@/lib/request-json";
 import JobMatchScoreCard from "@/components/JobMatchScoreCard";
 import { ResumeTemplate } from "@/components/ResumePreview";
 import ResumeForm from "@/components/ResumeForm";
 import CoverLetterCard from "@/components/CoverLetterCard";
 import TemplatePicker from "@/components/TemplatePicker";
 import ATSScoreCard from "@/components/ATSScoreCard";
+import FinishCvCard from "@/components/FinishCvCard";
 import CompanyResearchCard from "@/components/CompanyResearchCard";
 import InterviewPrepCard from "@/components/InterviewPrepCard";
 import WhyThisRoleCard from "@/components/WhyThisRoleCard";
@@ -195,6 +199,7 @@ function StepRail({ current }) {
 
 function Tailor() {
   const { data: session } = useSession();
+  const isPremium = Boolean(session?.user?.isPremium);
   const t = useTranslations("tailor.tailorPage");
   const tNext = useTranslations("tailor.whatNext");
   const tAts = useTranslations("tailor.ats");
@@ -241,28 +246,25 @@ function Tailor() {
   const [templateOverride, setTemplateOverride] = useState(null);
   const [templateStyleOverride, setTemplateStyleOverride] = useState(null);
   const [atsScore, setAtsScore] = useState(null);
-  const [atsLoading, setAtsLoading] = useState(false);
   const [preAtsScore, setPreAtsScore] = useState(null);
   const [evidence, setEvidence] = useState(null);
   const [bulletPairs, setBulletPairs] = useState([]);
-  const [fixPairs, setFixPairs] = useState([]);
   const [evidenceLoading, setEvidenceLoading] = useState(false);
   const [companyBrief, setCompanyBrief] = useState(null);
   const [companyBriefLoading, setCompanyBriefLoading] = useState(false);
   const [matchScore, setMatchScore] = useState(null);
   const [matchScoreLoading, setMatchScoreLoading] = useState(false);
   const [cachedReferenceCV, setCachedReferenceCV] = useState(null);
-  // A yes to a gap question changes the reference CV. Until the next tailor,
-  // the CV on the page does not use it.
-  const [gapAnswersWaiting, setGapAnswersWaiting] = useState(false);
-  const [tailorRuns, setTailorRuns] = useState(0);
+  // Terms the user just said no to, so they leave the list before the save lands.
+  const [declinedTerms, setDeclinedTerms] = useState([]);
+  // Goes up when the page itself edits the CV. ResumeForm reads its values
+  // once, so it remounts or it would save old values over the edit.
+  const [revision, setRevision] = useState(0);
   const [interviewPrep, setInterviewPrep] = useState(null);
   const [interviewPrepLoading, setInterviewPrepLoading] = useState(false);
   const [linkedInModalOpen, setLinkedInModalOpen] = useState(false);
   const [whyThisRole, setWhyThisRole] = useState(null);
   const [whyLoading, setWhyLoading] = useState(false);
-  const [applyingFix, setApplyingFix] = useState(null);
-  const [appliedFixes, setAppliedFixes] = useState([]);
   // Points the last applied ATS fix added, shown on the score card.
   const [fixGain, setFixGain] = useState(0);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
@@ -274,10 +276,10 @@ function Tailor() {
     getServerRecentJobUrls,
   );
   const tailorRef = useRef(null);
-  // Review fixes apply instantly, so clicks can outrun the network. Saves go
-  // out one at a time, and only the newest score check may land.
+  const formRef = useRef(null);
+  // Fixes apply instantly, so clicks can outrun the network. Saves go out one
+  // at a time.
   const saveQueue = useRef(Promise.resolve());
-  const latestScoreRun = useRef(0);
 
   // ATS free tools stash the posting in sessionStorage. Read and clear it after
   // mount, so the server render and the first client render agree.
@@ -454,9 +456,7 @@ function Tailor() {
       setPreAtsScore(null);
       setEvidence(null);
       setBulletPairs([]);
-      setFixPairs([]);
       setWhyThisRole(null);
-      setAppliedFixes([]);
       reviewMutation.reset();
       trackEvent("job_requirements_extracted", {
         has_company: Boolean(result.data?.company),
@@ -609,7 +609,7 @@ function Tailor() {
   // Takes the job as an argument: when chained from extract, `jobData` state
   // has not re-rendered yet.
   const tailorMutation = useMutation({
-    mutationFn: async ({ job, replaceId }) => {
+    mutationFn: async ({ job }) => {
       // A dropped connection, a timeout or an HTML error page from the
       // worker all become the same plain message, never "Failed to fetch".
       const failed = () => Object.assign(new Error(t("errors.tailor")), { support: true });
@@ -640,9 +640,6 @@ function Tailor() {
           referenceCV,
           jobData: job,
           jobUrl: jobLink,
-          // Set when tailoring again after a gap answer: the saved CV is
-          // replaced, so the application is not filed twice.
-          replaceId,
           // ponytail: matchScore can still be loading if tailor finishes first;
           // then only the application's grade is missing.
           matchScore: matchScore?.globalScore,
@@ -667,8 +664,7 @@ function Tailor() {
       setTailorResult(result.data);
       // The tailor route saves the CV (and its application) itself.
       setSavedId(result.data.savedId);
-      setTailorRuns((n) => n + 1);
-      setGapAnswersWaiting(false);
+      setDeclinedTerms([]);
       setTailoredUrl(jobLink);
       setAtsScore(result.data.atsScore);
       queryClient.invalidateQueries({ queryKey: ["tailored-cvs"] });
@@ -677,7 +673,6 @@ function Tailor() {
       setShowJobDetails(false);
       setActiveTab("cv");
       setWhyThisRole(null);
-      setAppliedFixes([]);
       reviewMutation.reset();
       setFixGain(0);
       const pairs = changedBullets(
@@ -686,7 +681,6 @@ function Tailor() {
         (result.data?.keywordsInjected || []).map((k) => k.keyword),
       );
       setBulletPairs(pairs);
-      setFixPairs([]);
       trackEvent("cv_tailored", {
         is_premium: Boolean(session?.user?.isPremium),
         has_cover_letter: Boolean(result.data?.coverLetter),
@@ -774,7 +768,6 @@ function Tailor() {
   const handleDownload = (tab, format = "pdf") => {
     if (!tailorResult) return false;
     const documentType = tab === "cv" ? "cv" : "cover_letter";
-    const isPremium = !!session?.user?.isPremium;
     if (!isPremium) {
       trackEvent("download_blocked", {
         document_type: documentType,
@@ -845,51 +838,41 @@ function Tailor() {
     }
   };
 
-  const persistTailoredCV = (patch) => {
-    if (!savedId) return;
+  const enqueueSave = (save) => {
     saveQueue.current = saveQueue.current
-      .then(() =>
-        fetch(`/api/tailored-cv/${savedId}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(patch),
-        }),
-      )
-      .then((res) => {
-        if (!res.ok) throw new Error("save failed");
-        queryClient.invalidateQueries({ queryKey: ["tailored-cv", savedId] });
-      })
+      .then(save)
+      .then(() => queryClient.invalidateQueries({ queryKey: ["tailored-cv", savedId] }))
       .catch(() => toast.error(t("errors.save")));
   };
 
-  const runAtsScore = (cv, scoreBefore) => {
-    const run = ++latestScoreRun.current;
-    setAtsLoading(true);
-    fetch("/api/ats-score", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tailoredCV: cv, jobData }),
-    })
-      .then((res) => res.json())
-      .then((ats) => {
-        if (ats.data && run === latestScoreRun.current) {
-          setAtsScore(ats.data);
-          setFixGain(
-            typeof scoreBefore === "number" && ats.data.score > scoreBefore
-              ? ats.data.score - scoreBefore
-              : 0,
-          );
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (run === latestScoreRun.current) setAtsLoading(false);
+  const persistTailoredCV = (patch) => {
+    if (!savedId) return;
+    enqueueSave(async () => {
+      const res = await fetch(`/api/tailored-cv/${savedId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
       });
+      if (!res.ok) throw new Error("save failed");
+      const { atsScore: fullScore } = await res.json();
+      if (!isPremium && fullScore) setAtsScore(fullScore);
+    });
+  };
+
+  // Plain arithmetic, so it runs here and the number moves with the click. Free
+  // accounts hold a shortened CV, so theirs comes back with the save instead.
+  const rescore = (cv) => {
+    if (!isPremium) return;
+    const next = atsReport(cv, jobData);
+    setFixGain(Math.max(0, next.score - (atsScore?.score ?? next.score)));
+    setAtsScore(next);
   };
 
   const commitTailoredCV = (updated) => {
     setTailorResult((r) => ({ ...r, tailoredCV: updated }));
     setLiveValues(null);
+    setRevision((n) => n + 1);
+    rescore(updated);
     persistTailoredCV({
       basics: updated.basics,
       work: updated.work,
@@ -898,7 +881,6 @@ function Tailor() {
       references: updated.references ?? [],
       skills: updated.skills,
     });
-    runAtsScore(updated, atsScore?.score);
   };
 
   // Apply and undo both land here: undo is the same swap the other way round.
@@ -911,6 +893,63 @@ function Tailor() {
     commitTailoredCV(updated);
     trackEvent(undo ? "ats_review_fix_undone" : "ats_review_fix_applied", { count: fixes.length });
     if (fixes.length > 1) toast.success(t("fixApplied"));
+  };
+
+  // Line edits in the job's words, prepared as soon as the result opens so
+  // Apply never waits on a model. Kept for this CV until the page closes.
+  const editsQuery = useQuery({
+    queryKey: ["ats-fixes", savedId],
+    queryFn: () => requestJson("/api/ats-fixes", { method: "POST", body: { cv: previewData, jobData } }),
+    enabled: Boolean(isPremium && savedId && tailorResult),
+    staleTime: Infinity,
+    retry: 1,
+  });
+
+  // One missing detail, such as an end date. The route goes first: it finds the
+  // same job on My CV by its old value.
+  const handleField = (change) => {
+    if (!previewData || !savedId) return;
+    enqueueSave(async () => {
+      const saved = await requestJson(`/api/tailored-cv/${savedId}/field`, {
+        method: "POST",
+        body: { path: change.path, value: change.value },
+      });
+      if (!isPremium) setAtsScore(saved.atsScore);
+      toast.success(t(saved.savedToMyCv ? "fieldSavedBoth" : "fieldSavedHere"));
+      queryClient.invalidateQueries({ queryKey: ["resume"] });
+    });
+    commitTailoredCV(setField(previewData, change));
+    trackEvent("cv_field_fixed", { field: change.field });
+  };
+
+  // One at a time: the route reads My CV, then writes it back.
+  const saveAnswers = (terms, answer) =>
+    enqueueSave(async () => {
+      let cv;
+      for (const term of terms) {
+        cv = await requestJson("/api/resume/confirm", { method: "POST", body: { term, answer } });
+      }
+      handleGapAnswered(cv);
+    });
+
+  const handleAddTerms = (terms) => {
+    commitTailoredCV(terms.reduce((cv, term) => applyConfirmation(cv, { term }), previewData));
+    saveAnswers(terms, "yes");
+    trackEvent("gap_terms_answered", { answer: "yes", count: terms.length });
+    toast.success(t("termsAdded", { count: terms.length }));
+  };
+
+  const handleDeclineTerms = (terms) => {
+    setDeclinedTerms((list) => [...list, ...terms]);
+    saveAnswers(terms, "no");
+    trackEvent("gap_terms_answered", { answer: "no", count: terms.length });
+  };
+
+  const jumpToField = (path) => {
+    setActiveTab("cv");
+    setMobileTab("edit");
+    // After the tab has rendered its form.
+    setTimeout(() => formRef.current?.goTo(path), 50);
   };
 
   const generateWhyThisRole = async (question) => {
@@ -941,49 +980,6 @@ function Tailor() {
       toast.error(error.message);
     } finally {
       setWhyLoading(false);
-    }
-  };
-
-  const handleApplyFix = async (fix) => {
-    if (!tailorResult) return;
-    // What is on screen, so an edit the user has not saved yet is kept.
-    const current = previewData;
-    setApplyingFix(fix);
-    try {
-      const res = await fetch("/api/ats-apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          tailoredCV: current,
-          jobData,
-          recommendation: fix,
-        }),
-      });
-      const json = await res.json();
-      if (json.code === "PREMIUM_REQUIRED") {
-        setShowUpgradeModal(true);
-        return;
-      }
-      if (!res.ok || !json.data) {
-        throw new Error(json.error || t("errors.fix"));
-      }
-      // Nothing in the CV supports this fix. Say why, and don't mark it applied.
-      if (!json.data.changed) {
-        toast(json.data.changes?.[0] || t("fixNotApplied"));
-        return;
-      }
-      const updated = json.data.tailoredCV;
-      // Highlight the job terms the CV was missing before this fix.
-      const gaps = [...(atsScore?.coverage?.skillsMissing || []), ...(atsScore?.coverage?.missing || [])];
-      setFixPairs(changedBullets(current, updated, gaps));
-      setAppliedFixes((list) => [...list, fix]);
-      trackEvent("ats_fix_applied");
-      toast.success(json.data.changes?.[0] || t("fixApplied"));
-      commitTailoredCV(updated);
-    } catch (error) {
-      toast.error(error.message);
-    } finally {
-      setApplyingFix(null);
     }
   };
 
@@ -1046,16 +1042,16 @@ function Tailor() {
     extractMutation.mutate({ url: url.trim() });
   };
 
-  function startTailor(job = jobData, replaceId) {
+  function startTailor(job = jobData) {
     trackEvent("tailor_started", {
       is_premium: Boolean(session?.user?.isPremium),
       has_match_score: Boolean(matchScore),
     });
 
-    tailorMutation.mutate({ job, replaceId });
+    tailorMutation.mutate({ job });
   }
 
-  function handleGapAnswered(cv, answer) {
+  function handleGapAnswered(cv) {
     queryClient.setQueryData(["resume"], cv);
     setCachedReferenceCV({
       basics: cv.basics,
@@ -1065,11 +1061,9 @@ function Tailor() {
       references: cv.references ?? [],
       skills: cv.skills,
     });
-    if (answer === "yes" && tailorResult) setGapAnswersWaiting(true);
   }
   const handleTailor = () => startTailor();
 
-  const isPremium = Boolean(session?.user?.isPremium);
   const currentStep = tailorResult
     ? 3
     : jobData || extractMutation.isPending || tailorMutation.isPending
@@ -1079,6 +1073,17 @@ function Tailor() {
   const extractDisabled =
     extractMutation.isPending ||
     (jobInputMode === "link" ? !url.trim() : jobText.trim().length < MIN_JOB_TEXT_CHARS);
+  // A free account's copy lacks most bullets, so its roles come from My CV, or
+  // this would ask about things the CV already shows.
+  const askTerms = tailorResult
+    ? termsToAsk(isPremium ? previewData : { ...previewData, work: cachedReferenceCV?.work ?? previewData.work }, jobData, atsScore?.coverage, referenceCVRecord?.confirmations).filter(
+        (term) => !declinedTerms.includes(term),
+      )
+    : [];
+  const openPaywall = () => {
+    setUpgradeModalContext("download");
+    setShowUpgradeModal(true);
+  };
   const jobDetailSummary = jobData
     ? [
         jobData.requirements?.length
@@ -1253,18 +1258,14 @@ function Tailor() {
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
-              {matchScoreLoading ? (
+              {/* One number at a time: the match grade before tailoring, the
+                  ATS score after. The grade stays under job details. */}
+              {tailorResult ? (
+                <AtsScoreChip score={atsScore?.score} onClick={() => handleTabChange("ats")} />
+              ) : matchScoreLoading ? (
                 <span className="text-xs font-medium text-muted-foreground">{t("bar.scoring")}</span>
               ) : (
                 <GradeBadge grade={matchScore?.globalGrade} />
-              )}
-              {tailorResult && (
-                <AtsScoreChip
-                  score={atsScore?.score}
-                    preScore={preAtsScore?.score}
-                  loading={atsLoading}
-                  onClick={() => handleTabChange("ats")}
-                />
               )}
               <button
                 type="button"
@@ -1425,46 +1426,32 @@ function Tailor() {
       {/* Step 3: the result. Editor left, preview right, the same as My CV. */}
       {tailorResult && (
         <Rise className="flex flex-col gap-3">
-          {/* The peak of this flow: what tailoring actually changed, in real
-              numbers from the tailor response and the two ATS runs. */}
-          {(() => {
-            // Reveal in sequence: the score climbs from where it was, then the keywords land.
-            const scored = typeof preAtsScore?.score === "number" && typeof atsScore?.score === "number";
-            const change = scored ? atsScore.score - preAtsScore.score : 0;
-            const gained = change > 0;
-            const keywords = tailorResult.keywordsInjected?.length ?? 0;
-            if (!scored && !keywords) return null;
-            return (
-              <div className={cn("flex flex-col gap-1 rounded-plate", gained && "peak-glow")}>
-                {scored && (
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-xs font-medium text-muted-foreground">{t("result.peakLabel")}</span>
-                    <span className="sr-only">
-                      {t.rich("result.peakScore", { preScore: preAtsScore.score, score: () => atsScore.score })}
-                    </span>
-                    <span aria-hidden="true" className="flex items-baseline gap-2 text-2xl font-bold text-ink-0">
-                      <span className="text-muted-foreground">{preAtsScore.score}</span>
-                      <ArrowRightIcon size={18} className="self-center text-muted-foreground rtl:-scale-x-100" />
-                      <AnimatedNumber from={preAtsScore.score} value={atsScore.score} className={gained ? "text-[var(--landing-success)]" : undefined} />
-                      {gained && (
-                        <span className="landing-rise-delayed rounded-full bg-[var(--landing-success)]/10 px-2 py-0.5 text-xs font-semibold text-[var(--landing-success)]">
-                          +{change}
-                        </span>
-                      )}
-                    </span>
-                  </div>
-                )}
-                {keywords > 0 && (
-                  <Rise delay={gained ? 0.35 : 0}>
-                    <p className="flex items-center gap-2 text-sm font-medium text-ink-0">
-                      <CheckCircleIcon size={20} weight="fill" className="text-[var(--landing-success)]" aria-hidden="true" />
-                      {t("result.peakKeywords", { count: keywords })}
-                    </p>
-                  </Rise>
-                )}
-              </div>
-            );
-          })()}
+          {/* The peak of this flow: the score in words, then what is left to
+              do, each finished in place. */}
+          <FinishCvCard
+            cv={previewData}
+            jobData={jobData}
+            report={atsScore}
+            preScore={preAtsScore?.score}
+            keywordsAdded={tailorResult.keywordsInjected?.length ?? 0}
+            edits={editsQuery}
+            locked={!isPremium}
+            onUnlock={openPaywall}
+            onFixes={handleReviewFixes}
+            onField={handleField}
+            onJump={jumpToField}
+            terms={askTerms}
+            onAddTerms={handleAddTerms}
+            onDeclineTerms={handleDeclineTerms}
+            download={
+              <DownloadButton
+                className="w-full sm:w-auto"
+                label={t("result.downloadPdf")}
+                idleIcon={downloadIcon}
+                onDownload={() => handleDownload("cv")}
+              />
+            }
+          />
           {/* One row when everything fits at full width. When it does not, the
               actions wrap below the tabs instead of squeezing them. */}
           <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
@@ -1478,15 +1465,6 @@ function Tailor() {
             </div>
             {(activeTab === "cv" || activeTab === "letter") && (
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
-                {activeTab === "cv" && (
-                  <AtsScoreChip
-                    className="self-start sm:self-center"
-                    score={atsScore?.score}
-                    preScore={preAtsScore?.score}
-                    loading={atsLoading}
-                    onClick={() => handleTabChange("ats")}
-                  />
-                )}
                 <button
                   type="button"
                   onClick={() => setLinkedInModalOpen(true)}
@@ -1514,15 +1492,6 @@ function Tailor() {
           {activeTab === "cv" && (
             <>
               <BeforeAfterCard pairs={bulletPairs} droppedSkills={tailorResult?.droppedSkills} rewrite={tailorResult?.rewrite} />
-              <GapQuestionsCard
-                referenceCV={cachedReferenceCV}
-                jobData={jobData}
-                confirmations={referenceCVRecord?.confirmations}
-                onAnswered={handleGapAnswered}
-                answersWaiting={gapAnswersWaiting}
-                onRetailor={savedId ? () => startTailor(jobData, savedId) : undefined}
-                retailoring={tailorMutation.isPending}
-              />
               <DashboardTabBar
                 ariaLabel={t("mobileTabs.ariaLabel")}
                 tabs={mobileTabs}
@@ -1539,9 +1508,8 @@ function Tailor() {
                 >
                   {savedId && (
                     <ResumeForm
-                      // ResumeForm reads initialData once, so remount after an
-                      // ATS fix or the form would save its stale values over it.
-                      key={`${savedId}-${tailorRuns}-${appliedFixes.length}`}
+                      ref={formRef}
+                      key={`${savedId}-${revision}`}
                       initialData={tailorResult.tailoredCV}
                       saveEndpoint={`/api/tailored-cv/${savedId}`}
                       saveMethod="PUT"
@@ -1549,15 +1517,12 @@ function Tailor() {
                       saveButtonLabel={t("result.saveTailored")}
                       onValuesChange={handleValuesChange}
                       lockWork={!isPremium}
-                      onUnlock={() => {
-                        setUpgradeModalContext("download");
-                        setShowUpgradeModal(true);
-                      }}
-                      onSaved={(data) => {
+                      onUnlock={openPaywall}
+                      onSaved={(data, saved) => {
                         setTailorResult((r) => ({ ...r, tailoredCV: data }));
                         setLiveValues(null);
-                        // Free accounts hold a shortened copy, which would score wrong.
-                        if (isPremium) runAtsScore(data);
+                        if (isPremium) rescore(data);
+                        else if (saved?.atsScore) setAtsScore(saved.atsScore);
                       }}
                     />
                   )}
@@ -1587,10 +1552,7 @@ function Tailor() {
                     <div className="bg-white">
                       <PreviewUnlockGate
                         locked={!isPremium}
-                        onUnlock={() => {
-                          setUpgradeModalContext("download");
-                          setShowUpgradeModal(true);
-                        }}
+                        onUnlock={openPaywall}
                       >
                         <ScaledDocument>
                           <ResumeTemplate
@@ -1627,10 +1589,7 @@ function Tailor() {
           {activeTab === "letter" && (
             <PreviewUnlockGate
               locked={!isPremium}
-              onUnlock={() => {
-                setUpgradeModalContext("download");
-                setShowUpgradeModal(true);
-              }}
+              onUnlock={openPaywall}
             >
               <CoverLetterCard
                 content={tailorResult.coverLetter}
@@ -1641,24 +1600,21 @@ function Tailor() {
             </PreviewUnlockGate>
           )}
           {activeTab === "ats" && (
-            <>
-              <BeforeAfterCard pairs={fixPairs} titleKey="fixTitle" />
               <ATSScoreCard
                 atsData={atsScore}
-                isLoading={atsLoading}
                 cv={previewData}
                 jobData={jobData}
                 review={reviewMutation}
                 onReviewFixes={handleReviewFixes}
                 preScore={preAtsScore?.score}
                 preParts={preAtsScore?.parts}
-                onApplyFix={handleApplyFix}
+                onField={handleField}
+                onJump={jumpToField}
+                edits={editsQuery.data}
+                onAddTerms={handleAddTerms}
                 locked={!isPremium}
-                applyingFix={applyingFix}
-                appliedFixes={appliedFixes}
                 fixGain={fixGain}
               />
-            </>
           )}
           {activeTab === "why" && (
             <WhyThisRoleCard

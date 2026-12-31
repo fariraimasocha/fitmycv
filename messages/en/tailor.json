@@ -265,11 +265,6 @@
         "count": "{count} {count, plural, one {tip} other {tips}}"
       }
     },
-    "impact": {
-      "high": "High impact",
-      "medium": "Medium impact",
-      "low": "Low impact"
-    },
     "outOf100": "out of 100",
     "upFrom": "Up {delta} from {preScore}",
     "fixGain": "Up {delta} points from this fix",
@@ -283,43 +278,42 @@
     "coverage": {
       "empty": "No specific terms could be pulled out of that posting, so it may be mostly boilerplate.",
       "found": "{matched} of {total} terms found",
-      "note": "These are the job skills and keywords parts of your score.",
-      "missing": "Not in your CV",
       "matched": "Already covered",
-      "stuffed": "Repeated far more often than the posting uses them: {terms}. Heavy repetition can read as keyword stuffing."
+      "stuffed": "Repeated far more often than the posting uses them: {terms}. Heavy repetition can read as keyword stuffing.",
+      "title": "Job keywords missing from your CV",
+      "skillsHint": "Tick the ones you have, then add them to your skills. Only tick what you can talk about in an interview.",
+      "wordsHint": "These general words fit in your lines, not a skills list.",
+      "editLines": "Edit my lines",
+      "wandHint": "Click one with a wand to apply an edit we prepared."
     },
     "fixes": {
-      "title": "Fixes you can apply",
-      "description": "Each fix edits your tailored CV with AI. Check the result before you download.",
-      "applied": "Applied",
       "applyAria": "Apply this fix: {fix}",
-      "applying": "Applying…",
       "apply": "Apply"
     },
     "review": {
       "now": "Now",
       "before": "Before",
-      "suggested": "Suggested",
       "applyAll": "Apply all ({count})",
       "undo": "Undo",
       "undoAria": "Undo this fix: {fix}",
-      "editYourself": "Edit this one yourself in the Tailored CV tab.",
-      "suggestions": "Suggestions",
-      "inSection": "In {section}",
       "strengths": "Strengths",
       "againstJob": "Against the job description",
       "notShown": "Not shown in your CV",
-      "disclaimer": "This review is a language model's opinion of your writing. It doesn't change the score above, and it can be wrong. Treat it as a second opinion, not a verdict.",
+      "disclaimer": "This is an AI's opinion and it can be wrong. Check each line before you apply it.",
       "error": "Couldn't review your writing. Try again.",
-      "title": "Review the writing with AI",
-      "description": "The checks above are mechanical. This asks a language model what a reader would think of your bullets, and suggests rewrites. It produces no score.",
+      "title": "Improve my lines with AI",
+      "description": "Get a rewrite for each weak line. You choose which to apply.",
       "sendsWithJob": "Sends your CV text and the job details to Groq, the AI provider FitMyCV uses.",
       "sends": "Sends your CV text to Groq, the AI provider FitMyCV uses.",
-      "reviewing": "Reviewing…",
+      "reviewing": "Reading your CV and writing better lines…",
       "runAgain": "Run again",
-      "run": "Run AI review"
+      "run": "Run AI review",
+      "found": "{count, plural, one {# line} other {# lines}} to improve",
+      "none": "No rewrites to suggest",
+      "changesTo": "Applying all changes your score from {from} to {to}. You can undo any of them.",
+      "byHand": "{count, plural, one {# tip} other {# tips}} to do yourself",
+      "more": "Read the full review"
     },
-    "checking": "Checking your CV…",
     "empty": "Your ATS check appears here after you tailor your CV.",
     "footer": "This is FitMyCV's own score, worked out from your CV and this posting. It isn't the score an employer's system gives, and it can't predict whether an application will be rejected.",
     "categories": {
@@ -444,11 +438,25 @@
       "bullets": "Bullet quality",
       "weight": "{weight}% of the score",
       "was": "was {score}",
-      "roomTitle": "Points still available",
-      "roomPoints": "up to {points}",
-      "roomNote": "Each part can add its weight times what it is missing. A blocker in the checks below can cap the total."
+      "roomPoints": "Up to {points, plural, one {# more point} other {# more points}}.",
+      "how": {
+        "keywords": "Your CV is missing words this job uses.",
+        "years": "The job asks for {required} years and your CV shows {have}. Check that every job has the right dates.",
+        "level": "The job title is at a higher level than the ones on your CV.",
+        "experience": "Job phrases in your CV count here too.",
+        "readability": "Fix the checks below.",
+        "bullets": "Add numbers, start with a strong verb and keep each line short."
+      },
+      "do": {
+        "keywords": "Add keywords",
+        "experience": "Check my dates",
+        "readability": "See checks",
+        "bullets": "Improve my lines"
+      }
     },
-    "checksTitle": "Readability checks"
+    "checksTitle": "Readability checks",
+    "passed": "Passed",
+    "editThis": "Edit this"
   },
   "jobMatch": {
     "levels": {
@@ -561,9 +569,7 @@
     "talkingPoints": "Talking points"
   },
   "atsChip": {
-    "loading": "ATS…",
-    "score": "ATS {score}",
-    "scoreFrom": "ATS {preScore} → {score}",
+    "score": "ATS score {score}",
     "none": "ATS n/a"
   },
   "reorder": {
@@ -653,7 +659,6 @@
       "noCv": "Upload your CV on My CV first, then try again.",
       "tailor": "Couldn't tailor your CV. Try again in a moment.",
       "why": "Couldn't write an answer. Try again.",
-      "fix": "Couldn't apply this fix. Try again.",
       "shortText": "Paste the full job description, not just a few lines.",
       "noUrl": "Enter a job URL first."
     },
@@ -708,7 +713,6 @@
       "sectionsAria": "Tailored CV sections",
       "linkedin": "Write LinkedIn message",
       "peakKeywords": "{count, plural, one {# keyword} other {# keywords}} from the posting added.",
-      "peakScore": "ATS score went from {preScore} to <score></score>.",
       "peakBefore": "Your CV scores {score} for this job now. The new score shows when this finishes.",
       "peakLabel": "ATS score for this job",
       "nextLetter": "Your cover letter for this role is ready too.",
@@ -725,7 +729,9 @@
     "openApplications": "Open Applications",
     "uploadCv": "Upload CV",
     "contactSupport": "Contact support",
-    "fixNotApplied": "Nothing in your CV supports this fix, so we left it as it is."
+    "fieldSavedBoth": "Saved to this CV and My CV",
+    "fieldSavedHere": "Saved to this CV. Add it on My CV too if it is missing there.",
+    "termsAdded": "{count, plural, one {# skill} other {# skills}} added to your CV"
   },
   "tailoredList": {
     "title": "Tailored CVs",
@@ -821,7 +827,6 @@
   },
   "beforeAfter": {
     "title": "What tailoring changed",
-    "fixTitle": "What this fix changed",
     "description": "{count, plural, one {One of your bullets} other {# of your bullets}}, before and after. Added keywords are highlighted.",
     "before": "Before",
     "after": "After",
@@ -867,9 +872,44 @@
     "cancel": "Cancel",
     "saved": "Saved to your CV. {term} can be used in every CV from now on.",
     "savedNo": "Got it. We will not ask about {term} again.",
-    "error": "Couldn't save your answer. Try again.",
-    "waitingTitle": "Your answers are saved",
-    "waitingNote": "Tailor again to use them. This replaces the CV and letter on this page.",
-    "retailor": "Tailor again"
+    "error": "Couldn't save your answer. Try again."
+  },
+  "finish": {
+    "original": "Your original CV scored {score}.",
+    "meaning": "Based on the job's skills and keywords, your experience, your bullets, and how easily software can read your CV.",
+    "adds": "Adds",
+    "done": "Nothing left to fix here. Your CV is ready to download.",
+    "missing": {
+      "title": "{count, plural, one {# detail} other {# details}} to fix",
+      "hint": "Fill these in so your experience counts and recruiters can reach you."
+    },
+    "edits": {
+      "title": "Edits in the job's own words",
+      "hint": "Each edit changes one line. You can undo any of them.",
+      "takesTo": "Applying all takes your score to {score}. You can undo any of them.",
+      "done": "All applied. You can undo any of them.",
+      "preparing": "Preparing edits for your CV…",
+      "error": "Couldn't prepare the edits.",
+      "retry": "Try again",
+      "locked": "On Pro, we prepare edits to your lines that you apply in one click.",
+      "unlock": "See Pro"
+    },
+    "terms": {
+      "title": "Which of these have you done?",
+      "hint": "The job asks for these and your CV doesn't show them. Tick only what you can talk about in an interview.",
+      "add": "Add to my skills",
+      "none": "None of these"
+    },
+    "field": {
+      "stillHere": "I still work here",
+      "save": "Save",
+      "errors": {
+        "empty": "Fill in this field first.",
+        "email": "Enter an email like name@example.com.",
+        "path": "Edit this one in the Tailored CV tab.",
+        "date": "Use a date like 2022-03.",
+        "order": "The end date is before the start date."
+      }
+    }
   }
 }

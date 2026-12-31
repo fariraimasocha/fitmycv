@@ -73,7 +73,7 @@ console.log("review fixes: ok");
 
 // Edits for job terms (lib/term-edits.js): supported ones pass, claims do not.
 {
-  const { isSkillTerm, missingTerms, safeTermEdits, termsToAsk, termsToWrite } = await import("../lib/term-edits.js");
+  const { countsInScore, isSkillTerm, missingTerms, safeTermEdits, termsToAsk, termsToWrite } = await import("../lib/term-edits.js");
   const { atsReport } = await import("../lib/ats/score.js");
   const { applyConfirmation } = await import("../lib/cv-confirm.js");
   const mine = {
@@ -86,10 +86,24 @@ console.log("review fixes: ok");
   const write = termsToWrite(mine, job, coverage);
   assert.deepEqual(write, ["product", "Stakeholder management"], "general words go into lines");
   const ask = termsToAsk(mine, job, coverage, []);
-  assert.ok(ask.includes("Python") && ask.includes("Audio pipeline") && !ask.includes("Stakeholder management"), String(ask));
+  assert.ok(["Python", "Audio pipeline", "Stakeholder management"].every((term) => ask.includes(term)), String(ask));
+  assert.ok(!termsToAsk(mine, job, coverage, [], [{ terms: ["Stakeholder management"] }]).includes("Stakeholder management"), "an edit covers it");
   assert.ok(!termsToAsk(mine, job, coverage, [{ term: "python", answer: "no" }]).includes("Python"));
   const added = applyConfirmation(mine, { term: "Python" });
   assert.ok(!termsToAsk(added, job, atsReport(added, job).coverage, []).includes("Python"), "a yes leaves the list");
+
+  // Asked once: a yes to everything leaves nothing to ask, however long the posting.
+  const long = { title: "Engineer", requirements: ["Work with the team"], keywords: Array.from({ length: 40 }, (_, i) => `Tool${i}`) };
+  const all = termsToAsk(mine, long, atsReport(mine, long).coverage, []);
+  assert.equal(all.length, 40, "every term is asked in one go");
+  const yes = all.reduce((cv, term) => applyConfirmation(cv, { term }), mine);
+  assert.deepEqual(termsToAsk(yes, long, atsReport(yes, long).coverage, []), [], "nothing comes back");
+  // A term the score does not count is said to add nothing, and adds nothing.
+  const quiet = all.filter((term) => !countsInScore(term, atsReport(mine, long).coverage));
+  const withQuiet = quiet.reduce((cv, term) => applyConfirmation(cv, { term }), mine);
+  assert.ok(quiet.length > 0 && quiet.length < all.length, `some count, some do not: ${quiet.length}`);
+  assert.equal(atsReport(withQuiet, long).score, atsReport(mine, long).score, "uncounted terms add no points");
+  assert.ok(countsInScore("Python", coverage) && !countsInScore("Fortran", coverage));
 
   const stake = "Managed the stakeholders for two launches";
   const terms = [...write, "Audio pipeline"];

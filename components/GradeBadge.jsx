@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { CaretRightIcon } from "@phosphor-icons/react";
 import { cn } from "@/lib/utils";
 
 export function gradeChipClass(grade) {
@@ -37,21 +38,23 @@ export function GradeBadge({ grade, className, size = "sm" }) {
   );
 }
 
+/** The score in the job bar. A real button, with a caret, because it opens the ATS tab. */
 export function AtsScoreChip({ score, className, onClick }) {
   const t = useTranslations("tailor.atsChip");
-  const label = typeof score === "number" ? t("score", { score }) : t("none");
-  const Comp = onClick ? "button" : "span";
+  const scored = typeof score === "number";
+  const label = scored ? t("score", { score }) : t("none");
+  // The full sentence for a pointer that rests on it and for screen readers.
+  const open = scored ? t("open", { score }) : undefined;
   return (
-    <Comp
-      type={onClick ? "button" : undefined}
+    <button
+      type="button"
       onClick={onClick}
-      className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-full border border-[var(--landing-line)] bg-[var(--landing-paper-soft)] px-3 py-1 text-xs font-semibold tabular-nums text-[var(--landing-ink)]",
-        onClick && "min-h-control-sm transition-colors hover:border-[var(--landing-ink)] sm:min-h-0",
-        className
-      )}
+      title={open}
+      aria-label={open}
+      className={cn("dashboard-secondary-btn dashboard-secondary-btn-sm gap-1 tabular-nums", className)}
     >
       {label}
-    </Comp>
+      <CaretRightIcon size={14} weight="bold" className="shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+    </button>
   );
 }

@@ -570,7 +570,8 @@
   },
   "atsChip": {
     "score": "Puntuación ATS {score}",
-    "none": "ATS n/d"
+    "none": "ATS n/d",
+    "open": "Puntuación ATS {score}. Mira cómo se calcula."
   },
   "reorder": {
     "up": "Subir",
@@ -877,6 +878,11 @@
   "finish": {
     "original": "Tu CV original obtuvo {score}.",
     "meaning": "Se basa en las habilidades y palabras clave del puesto, tu experiencia, tus logros y la facilidad con que un programa lee tu CV.",
+    "gap": {
+      "title": "Qué frena esta puntuación",
+      "skills": "Encontramos {total} habilidades en la oferta. Tu CV muestra {have}.",
+      "tick": "La adaptación reescribe lo que tu CV ya dice. No añade una habilidad que tu CV no muestra. Marca abajo las que tienes para añadirlas."
+    },
     "adds": "Añade",
     "done": "No queda nada por corregir aquí. Tu CV está listo para descargar.",
     "missing": {
@@ -896,8 +902,12 @@
     },
     "terms": {
       "title": "¿Cuáles de estas cosas has hecho?",
-      "hint": "El puesto las pide y tu CV no las muestra. Marca solo lo que puedas explicar en una entrevista.",
+      "hint": "El puesto las pide y tu CV no las muestra. Marca las que puedas explicar en una entrevista y añádelas. El resto no entra en tu CV.",
+      "more": "También están en la oferta. Estas no cambian tu puntuación.",
       "add": "Añadir a mis habilidades",
+      "addCount": "Añadir {count} a mis habilidades",
+      "takesTo": "Tu puntuación sube de {from} a {to}.",
+      "noChange": "Estas no cambian tu puntuación.",
       "none": "Ninguna"
     },
     "field": {

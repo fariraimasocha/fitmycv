@@ -367,37 +367,50 @@ function WritingSection({ tips }) {
 
 /**
  * Tick what is true, then add it. `gains` holds the points a term would add on
- * its own.
+ * its own. `more` is a second group under its own label. `note` turns the
+ * ticks into a line about what adding them does.
  */
-export function TermPicker({ terms, gains, onAdd, children }) {
+export function TermPicker({ terms, more = [], moreLabel, gains, note, onAdd, children }) {
   const t = useTranslations("tailor.finish.terms");
   const [picked, setPicked] = useState([]);
-  const ticked = picked.filter((term) => terms.includes(term));
+  const ticked = picked.filter((term) => terms.includes(term) || more.includes(term));
+  const message = ticked.length > 0 && note?.(ticked);
+  const chips = (list) => (
+    <div className="flex flex-wrap gap-2">
+      {list.map((term) => (
+        <label
+          key={term}
+          className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-[var(--landing-line)] px-3 text-sm text-foreground has-checked:border-[var(--landing-ink)] has-checked:bg-[var(--landing-paper-soft)] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 sm:min-h-9"
+        >
+          <input
+            type="checkbox"
+            className="size-4 accent-[var(--landing-ink)]"
+            checked={ticked.includes(term)}
+            onChange={(event) =>
+              setPicked((list) => (event.target.checked ? [...list, term] : list.filter((other) => other !== term)))
+            }
+          />
+          {term}
+          {gains?.get(term) > 0 && (
+            <span className="text-xs font-medium tabular-nums text-[var(--landing-success)]">+{gains.get(term)}</span>
+          )}
+        </label>
+      ))}
+    </div>
+  );
   return (
     <>
-      <fieldset className="flex flex-wrap gap-2">
+      <fieldset className="flex flex-col gap-3">
         <legend className="sr-only">{t("title")}</legend>
-        {terms.map((term) => (
-          <label
-            key={term}
-            className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-[var(--landing-line)] px-3 text-sm text-foreground has-checked:border-[var(--landing-ink)] has-checked:bg-[var(--landing-paper-soft)] has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 sm:min-h-9"
-          >
-            <input
-              type="checkbox"
-              className="size-4 accent-[var(--landing-ink)]"
-              checked={ticked.includes(term)}
-              onChange={(event) =>
-                setPicked((list) => (event.target.checked ? [...list, term] : list.filter((other) => other !== term)))
-              }
-            />
-            {term}
-            {gains?.get(term) > 0 && (
-              <span className="text-xs font-medium tabular-nums text-[var(--landing-success)]">+{gains.get(term)}</span>
-            )}
-          </label>
-        ))}
+        {chips(terms)}
+        {more.length > 0 && (
+          <>
+            {moreLabel && <p className="text-xs leading-5 text-muted-foreground">{moreLabel}</p>}
+            {chips(more)}
+          </>
+        )}
       </fieldset>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <button
           type="button"
           className="dashboard-primary-btn dashboard-primary-btn-sm"
@@ -405,10 +418,13 @@ export function TermPicker({ terms, gains, onAdd, children }) {
           onClick={() => onAdd(ticked)}
         >
           <PlusIcon size={16} aria-hidden="true" />
-          {t("add")}
+          {ticked.length ? t("addCount", { count: ticked.length }) : t("add")}
         </button>
         {/* With some ticked, declining the rest would throw the ticks away. */}
         {!ticked.length && children}
+        <p role="status" className="text-xs leading-5 font-medium text-foreground tabular-nums">
+          {message}
+        </p>
       </div>
     </>
   );

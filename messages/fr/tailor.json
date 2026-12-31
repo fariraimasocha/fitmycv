@@ -570,7 +570,8 @@
   },
   "atsChip": {
     "score": "Score ATS {score}",
-    "none": "ATS n.d."
+    "none": "ATS n.d.",
+    "open": "Score ATS {score}. Voir comment il est calculé."
   },
   "reorder": {
     "up": "Monter",
@@ -877,6 +878,11 @@
   "finish": {
     "original": "Votre CV d’origine obtenait {score}.",
     "meaning": "Calculé à partir des compétences et mots-clés de l’offre, de votre expérience, de vos réalisations et de la facilité avec laquelle un logiciel lit votre CV.",
+    "gap": {
+      "title": "Ce qui limite ce score",
+      "skills": "Nous avons trouvé {total} compétences dans l’offre. Votre CV en montre {have}.",
+      "tick": "L’adaptation reformule ce que votre CV dit déjà. Elle n’ajoute pas une compétence que votre CV ne montre pas. Cochez ci-dessous celles que vous avez pour les ajouter."
+    },
     "adds": "Ajoute",
     "done": "Plus rien à corriger ici. Votre CV est prêt à être téléchargé.",
     "missing": {
@@ -896,8 +902,12 @@
     },
     "terms": {
       "title": "Lesquelles avez-vous déjà pratiquées ?",
-      "hint": "L’offre les demande et votre CV ne les montre pas. Cochez seulement ce dont vous pouvez parler en entretien.",
+      "hint": "L’offre les demande et votre CV ne les montre pas. Cochez celles dont vous pouvez parler en entretien, puis ajoutez-les. Les autres restent hors de votre CV.",
+      "more": "Aussi dans l’offre. Celles-ci ne changent pas votre score.",
       "add": "Ajouter à mes compétences",
+      "addCount": "Ajouter {count} à mes compétences",
+      "takesTo": "Votre score passe de {from} à {to}.",
+      "noChange": "Celles-ci ne changent pas votre score.",
       "none": "Aucune"
     },
     "field": {

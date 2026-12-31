@@ -128,6 +128,13 @@ assert.ok(ranked.indexOf("ledger") < ranked.indexOf("payments"), `requirements b
 const skillFirst = scoreResumeJobMatch("Requirements\nledger terraform", "").keywords.terms.map((t) => t.term);
 assert.ok(skillFirst.indexOf("terraform") < skillFirst.indexOf("ledger"), `skill boost missing: ${skillFirst}`);
 
+// A skill counts however the CV spells it or groups it
+const spelled = scoreResumeJobMatch("Requirements\nVue and Linux and Git. Notifications. Notification.", "Skills: Vue.js, Database/Linux, GitHub");
+assert.deepEqual(spelled.skills.missing, [], `skills missed: ${spelled.skills.missing}`);
+assert.deepEqual(spelled.keywords.missing.filter((term) => /vue|linux|git/.test(term)), []);
+// One word in two forms is one term
+assert.equal(spelled.keywords.terms.filter((t) => t.term.startsWith("notification")).length, 1);
+
 // Stuffing needs heavy repetition, not honest use
 const job = "Requirements\nPython services";
 assert.deepEqual(scoreResumeJobMatch(job, "python ".repeat(10)).keywords.stuffed, ["python"]);

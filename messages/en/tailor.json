@@ -570,7 +570,8 @@
   },
   "atsChip": {
     "score": "ATS score {score}",
-    "none": "ATS n/a"
+    "none": "ATS n/a",
+    "open": "ATS score {score}. See how it is worked out."
   },
   "reorder": {
     "up": "Move up",
@@ -877,6 +878,11 @@
   "finish": {
     "original": "Your original CV scored {score}.",
     "meaning": "Based on the job's skills and keywords, your experience, your bullets, and how easily software can read your CV.",
+    "gap": {
+      "title": "What holds this score back",
+      "skills": "We found {total} skills in the job. Your CV shows {have} of them.",
+      "tick": "Tailoring rewords what your CV already says. It does not add a skill your CV doesn't show. Tick the ones you have below to add them."
+    },
     "adds": "Adds",
     "done": "Nothing left to fix here. Your CV is ready to download.",
     "missing": {
@@ -896,8 +902,12 @@
     },
     "terms": {
       "title": "Which of these have you done?",
-      "hint": "The job asks for these and your CV doesn't show them. Tick only what you can talk about in an interview.",
+      "hint": "The job asks for these and your CV doesn't show them. Tick the ones you can talk about in an interview, then add them. The rest stay off your CV.",
+      "more": "Also in the posting. These do not change your score.",
       "add": "Add to my skills",
+      "addCount": "Add {count} to my skills",
+      "takesTo": "Takes your score from {from} to {to}.",
+      "noChange": "These do not change your score.",
       "none": "None of these"
     },
     "field": {

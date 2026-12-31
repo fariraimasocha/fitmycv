@@ -570,7 +570,8 @@
   },
   "atsChip": {
     "score": "ATS-Score {score}",
-    "none": "ATS k. A."
+    "none": "ATS k. A.",
+    "open": "ATS-Score {score}. So wird er berechnet."
   },
   "reorder": {
     "up": "Nach oben",
@@ -877,6 +878,11 @@
   "finish": {
     "original": "Dein ursprünglicher Lebenslauf hatte {score}.",
     "meaning": "Berechnet aus den Fähigkeiten und Schlüsselwörtern der Stelle, deiner Erfahrung, deinen Stichpunkten und der Lesbarkeit für Software.",
+    "gap": {
+      "title": "Was den Score drückt",
+      "skills": "Wir haben {total} Fähigkeiten in der Stelle gefunden. Dein Lebenslauf zeigt {have} davon.",
+      "tick": "Das Anpassen formuliert um, was schon in deinem Lebenslauf steht. Es fügt keine Fähigkeit hinzu, die dort fehlt. Wähle unten aus, was du kannst, um es hinzuzufügen."
+    },
     "adds": "Ergänzt",
     "done": "Hier gibt es nichts mehr zu beheben. Dein Lebenslauf ist bereit zum Herunterladen.",
     "missing": {
@@ -896,8 +902,12 @@
     },
     "terms": {
       "title": "Was davon hast du schon gemacht?",
-      "hint": "Die Stelle verlangt es und dein Lebenslauf zeigt es nicht. Wähle nur aus, worüber du im Gespräch reden kannst.",
+      "hint": "Die Stelle verlangt es und dein Lebenslauf zeigt es nicht. Wähle aus, worüber du im Gespräch reden kannst, und füge es hinzu. Der Rest kommt nicht in deinen Lebenslauf.",
+      "more": "Steht auch in der Anzeige. Diese ändern deinen Score nicht.",
       "add": "Zu meinen Fähigkeiten hinzufügen",
+      "addCount": "{count} zu meinen Fähigkeiten hinzufügen",
+      "takesTo": "Dein Score steigt von {from} auf {to}.",
+      "noChange": "Diese ändern deinen Score nicht.",
       "none": "Nichts davon"
     },
     "field": {

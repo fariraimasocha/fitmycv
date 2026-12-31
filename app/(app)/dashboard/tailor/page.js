@@ -121,6 +121,8 @@ const RESULT_TABS = [
   { id: "interview", icon: <ChatTeardropDotsIcon size={14} aria-hidden="true" /> },
 ];
 
+const RESULT_TABS_ID = "tailor-result-tabs";
+
 function buildResumeData(source) {
   return {
     basics: source?.basics ?? {},
@@ -202,6 +204,7 @@ function Tailor() {
   const isPremium = Boolean(session?.user?.isPremium);
   const t = useTranslations("tailor.tailorPage");
   const tNext = useTranslations("tailor.whatNext");
+  const reduceMotion = useReducedMotion();
   const tAts = useTranslations("tailor.ats");
   const jobInputTabs = JOB_INPUT_TABS.map((key) => ({ key, label: t(`inputTabs.${key}`) }));
   const mobileTabs = MOBILE_TABS.map((tab) => ({ ...tab, label: t(`mobileTabs.${tab.id}`) }));
@@ -922,27 +925,35 @@ function Tailor() {
     trackEvent("cv_field_fixed", { field: change.field });
   };
 
-  // One at a time: the route reads My CV, then writes it back.
-  const saveAnswers = (terms, answer) =>
+  // One request for the whole list: the route reads My CV, then writes it back.
+  const saveAnswers = (yes, no) =>
     enqueueSave(async () => {
-      let cv;
-      for (const term of terms) {
-        cv = await requestJson("/api/resume/confirm", { method: "POST", body: { term, answer } });
-      }
-      handleGapAnswered(cv);
+      const answers = [...yes.map((term) => ({ term, answer: "yes" })), ...no.map((term) => ({ term, answer: "no" }))];
+      handleGapAnswered(await requestJson("/api/resume/confirm", { method: "POST", body: { answers } }));
     });
 
-  const handleAddTerms = (terms) => {
+  // `rest` is what the finish card showed and the user left unticked.
+  const handleAddTerms = (terms, rest = []) => {
     commitTailoredCV(terms.reduce((cv, term) => applyConfirmation(cv, { term }), previewData));
-    saveAnswers(terms, "yes");
-    trackEvent("gap_terms_answered", { answer: "yes", count: terms.length });
+    setDeclinedTerms((list) => [...list, ...rest]);
+    saveAnswers(terms, rest);
+    trackEvent("gap_terms_answered", { answer: "yes", count: terms.length, declined: rest.length });
     toast.success(t("termsAdded", { count: terms.length }));
   };
 
   const handleDeclineTerms = (terms) => {
     setDeclinedTerms((list) => [...list, ...terms]);
-    saveAnswers(terms, "no");
+    saveAnswers([], terms);
     trackEvent("gap_terms_answered", { answer: "no", count: terms.length });
+  };
+
+  const openScore = () => {
+    handleTabChange("ats");
+    // After the tab has rendered. The finish card above it can be a screen tall.
+    setTimeout(
+      () => document.getElementById(RESULT_TABS_ID)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }),
+      50,
+    );
   };
 
   const jumpToField = (path) => {
@@ -1076,7 +1087,7 @@ function Tailor() {
   // A free account's copy lacks most bullets, so its roles come from My CV, or
   // this would ask about things the CV already shows.
   const askTerms = tailorResult
-    ? termsToAsk(isPremium ? previewData : { ...previewData, work: cachedReferenceCV?.work ?? previewData.work }, jobData, atsScore?.coverage, referenceCVRecord?.confirmations).filter(
+    ? termsToAsk(isPremium ? previewData : { ...previewData, work: cachedReferenceCV?.work ?? previewData.work }, jobData, atsScore?.coverage, referenceCVRecord?.confirmations, editsQuery.data).filter(
         (term) => !declinedTerms.includes(term),
       )
     : [];
@@ -1261,7 +1272,7 @@ function Tailor() {
               {/* One number at a time: the match grade before tailoring, the
                   ATS score after. The grade stays under job details. */}
               {tailorResult ? (
-                <AtsScoreChip score={atsScore?.score} onClick={() => handleTabChange("ats")} />
+                <AtsScoreChip score={atsScore?.score} onClick={openScore} />
               ) : matchScoreLoading ? (
                 <span className="text-xs font-medium text-muted-foreground">{t("bar.scoring")}</span>
               ) : (
@@ -1454,7 +1465,7 @@ function Tailor() {
           />
           {/* One row when everything fits at full width. When it does not, the
               actions wrap below the tabs instead of squeezing them. */}
-          <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
+          <div id={RESULT_TABS_ID} className="flex scroll-mt-32 flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
             <div className="flex min-w-0 max-w-full items-center">
               <DashboardTabBar
                 tabs={resultTabs}

@@ -45,7 +45,7 @@ export default function UpgradePage() {
         });
         const data = await res.json();
         if (data.isPremium) {
-          await update();
+          await update({});
           router.replace("/dashboard");
           return;
         }

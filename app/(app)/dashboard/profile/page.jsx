@@ -88,7 +88,7 @@ export default function ProfilePage() {
   useEffect(() => {
     if (hasRefreshed.current || status !== "authenticated") return;
     hasRefreshed.current = true;
-    void update();
+    void update({});
   }, [status, update]);
 
   // Surface billing redirect errors, then clean the query string

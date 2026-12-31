@@ -66,7 +66,8 @@ export default function PaymentSuccessPage() {
     setSessionUpdating(true);
     // Hold "Pro is on" on screen for a beat. It is the moment they paid
     // for, so it should be seen, not flashed past on the way to a redirect.
-    update().then(() => {
+    // The {} matters. update() alone sends a GET, which keeps the old token.
+    update({}).then(() => {
       redirectTimer.current = setTimeout(() => router.push("/dashboard"), 1200);
     });
   }, [isPremiumConfirmed, update, router]);

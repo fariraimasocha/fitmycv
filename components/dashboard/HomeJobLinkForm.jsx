@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { FileTextIcon, LinkIcon, UploadSimpleIcon, PenIcon } from "@phosphor-icons/react";
 import { ScaledDocument } from "@/components/cv/ScaledDocument";
+import { SPLIT_GRID } from "./HomeSplitCard";
 import { trackEvent } from "@/lib/analytics";
 
 const LINES = ["w-1/2", "w-1/3", "w-full", "w-11/12", "w-4/5", "w-2/5", "w-10/12", "w-9/12"];
@@ -100,7 +101,7 @@ export function HomeJobLinkForm({ hasCV, cv, delay = 0.05 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...ENTER, delay }}
       aria-labelledby="home-link-title"
-      className="dashboard-card grid overflow-hidden rounded-plate lg:min-h-64 lg:grid-cols-[minmax(0,1fr)_22rem]"
+      className={`dashboard-card grid overflow-hidden rounded-plate lg:min-h-64 ${SPLIT_GRID}`}
     >
       <div className="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:p-10">
         <h2 id="home-link-title" className="font-outfit">

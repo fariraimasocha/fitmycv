@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { LockSimpleIcon, MapPinIcon, PenIcon } from "@phosphor-icons/react";
-import { DashboardPanel, DashboardPanelHeader } from "./DashboardPanel";
+import { HomeCardHeader, HomeSplitCard } from "./HomeSplitCard";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -28,13 +28,13 @@ function MatchRow({ job, primary }) {
   );
 
   return (
-    <li className="flex flex-col gap-3 py-4 last:pb-0 sm:flex-row sm:items-center sm:gap-4">
+    <li className="flex flex-col gap-3 py-5 last:pb-0 sm:flex-row sm:items-center sm:gap-4">
       <div className="min-w-0 flex-1">
-        <p className="line-clamp-2 text-app-label font-semibold leading-snug text-ink-0">{job.title}</p>
+        <p className="line-clamp-2 text-base font-semibold leading-snug text-ink-0">{job.title}</p>
         {/* Free viewers get no company in the response, so there is nothing to
             show here, only a note for screen readers. */}
         {job.locked && <span className="sr-only">{t("companyHidden")}</span>}
-        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-app-caption text-ink-3">
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-app-caption text-ink-2">
           {!job.locked && job.company && <span>{job.company}</span>}
           {job.location && (
             <span className="flex items-center gap-1">
@@ -71,7 +71,7 @@ function MatchRow({ job, primary }) {
 
 // Jobs from the crawled pool that share keywords with your CV. The fit number
 // and the "new" label come straight from /api/matches, so nothing here is made up.
-export function HomeMatchesCard({ hasCV, className, delay = 0.05 }) {
+export function HomeMatchesCard({ hasCV, aside, delay = 0.05 }) {
   const t = useTranslations("dashboard.home.matches");
   const { data, isError } = useQuery({
     queryKey: ["matches", MATCH_COUNT],
@@ -100,7 +100,7 @@ export function HomeMatchesCard({ hasCV, className, delay = 0.05 }) {
     );
   } else if (jobs.length > 0) {
     body = (
-      <ul className="mt-2 flex flex-col divide-y divide-line">
+      <ul className="mt-4 flex flex-col divide-y divide-line">
         {jobs.map((job, index) => (
           <MatchRow key={job.id} job={job} primary={index === 0} />
         ))}
@@ -109,14 +109,14 @@ export function HomeMatchesCard({ hasCV, className, delay = 0.05 }) {
   }
 
   return (
-    <DashboardPanel delay={delay} className={className}>
-      <DashboardPanelHeader
+    <HomeSplitCard delay={delay} aside={aside}>
+      <HomeCardHeader
         title={t("title")}
         description={t("description")}
         href={jobs.length > 0 ? "/dashboard/jobs" : undefined}
         linkLabel={t("browse")}
       />
       {body}
-    </DashboardPanel>
+    </HomeSplitCard>
   );
 }

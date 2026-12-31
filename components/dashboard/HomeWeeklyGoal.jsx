@@ -6,9 +6,13 @@ import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "motion/react";
 import { toast } from "sonner";
 import { CheckCircleIcon } from "@phosphor-icons/react";
-import { DashboardPanel, DashboardPanelHeader } from "./DashboardPanel";
+import { HomeCardHeader } from "./HomeSplitCard";
 import { Input } from "@/components/ui/input";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
+
+// Up to this many applications each get their own block. More would be slivers.
+const MAX_BLOCKS = 12;
 
 const QUERY_KEY = ["weekly-goal"];
 
@@ -32,7 +36,7 @@ async function saveWeeklyGoal(goal) {
 
 // Counts only this week. Past weeks are not shown or mentioned, so a missed
 // week costs nothing and the bar starts fresh on Monday.
-export function HomeWeeklyGoal({ className, delay = 0.1 }) {
+export function HomeWeeklyGoal({ delay = 0.1 }) {
   const t = useTranslations("dashboard.home.weeklyGoal");
   const reduceMotion = useReducedMotion();
   const queryClient = useQueryClient();
@@ -64,8 +68,9 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
   };
 
   return (
-    <DashboardPanel delay={delay} className={className}>
-      <DashboardPanelHeader
+    <>
+      <HomeCardHeader
+        small
         title={t("title")}
         action={
           data && draft === null ? (
@@ -84,36 +89,48 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
 
       {data && (
         <>
-          <div className="mt-4 flex items-end justify-between gap-3">
+          <div className="mt-8 flex items-end justify-between gap-3 lg:mt-auto lg:pt-8">
             <p className="flex items-baseline gap-1.5" aria-live="polite">
               <span
                 aria-hidden="true"
-                className="font-outfit text-3xl font-semibold leading-none tabular-nums text-ink-0"
+                className="font-outfit text-5xl font-semibold leading-none tabular-nums text-ink-0"
               >
                 {applied}
               </span>
-              <span aria-hidden="true" className="text-sm tabular-nums text-ink-3">
+              <span aria-hidden="true" className="text-base tabular-nums text-ink-2">
                 / {goal}
               </span>
               <span className="sr-only">{t("progress", { applied, goal })}</span>
             </p>
-            <span className="pb-0.5 text-xs font-medium text-ink-3">{t("weekLabel")}</span>
+            <span className="pb-0.5 text-xs font-medium text-ink-2">{t("weekLabel")}</span>
           </div>
           <div
-            className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-2"
+            className={cn(
+              "mt-4 flex",
+              goal > MAX_BLOCKS ? "h-2 overflow-hidden rounded-full bg-surface-3" : "h-10 gap-1 lg:h-28",
+            )}
             role="progressbar"
             aria-valuenow={Math.min(applied, goal)}
             aria-valuemin={0}
             aria-valuemax={goal}
             aria-label={t("progress", { applied, goal })}
           >
-            <motion.div
-              className="h-full origin-left rounded-full bg-dash-accent rtl:origin-right"
-              style={{ width: `${percent}%` }}
-              initial={reduceMotion ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.5, delay: delay + 0.15, ease: [0.25, 1, 0.5, 1] }}
-            />
+            {goal > MAX_BLOCKS ? (
+              <motion.div
+                className="h-full origin-left rounded-full bg-dash-accent rtl:origin-right"
+                style={{ width: `${percent}%` }}
+                initial={reduceMotion ? false : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.5, delay: delay + 0.15, ease: [0.25, 1, 0.5, 1] }}
+              />
+            ) : (
+              Array.from({ length: goal }, (_, i) => i + 1).map((n) => (
+                <span
+                  key={n}
+                  className={cn("flex-1 rounded-plate transition-colors", n <= applied ? "bg-dash-accent" : "bg-surface-3")}
+                />
+              ))
+            )}
           </div>
 
           {reached ? (
@@ -159,6 +176,6 @@ export function HomeWeeklyGoal({ className, delay = 0.1 }) {
           )}
         </>
       )}
-    </DashboardPanel>
+    </>
   );
 }

@@ -6,9 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import {
-  EnvelopeSimpleIcon,
   WarningCircleIcon,
-  MagnifyingGlassIcon,
   DownloadSimpleIcon,
   BinocularsIcon,
   CalendarCheckIcon,
@@ -16,14 +14,14 @@ import {
 import {
   DashboardPageShell,
   DashboardPageHeader,
-  DashboardPanel,
-  DashboardPanelHeader,
   DashboardEmptyState,
   DashboardActivation,
   DashboardActivityChart,
   DashboardPipelineCard,
+  HomeCardHeader,
   HomeJobLinkForm,
   HomeMatchesCard,
+  HomeRecentCVs,
   HomeWeeklyGoal,
 } from "@/components/dashboard";
 import { trackEvent } from "@/lib/analytics";
@@ -131,86 +129,34 @@ function useWeeklyStats(tailoredCVs, researches, today) {
   }, [tailoredCVs, researches, today]);
 }
 
-function RecentCVsPanel({ cvs, today }) {
-  const t = useTranslations("dashboard.home");
-  const locale = useLocale();
-  return (
-    <DashboardPanel delay={0.15} className="lg:col-span-7">
-      <DashboardPanelHeader
-        title={t("recent.title")}
-        description={t("recent.description")}
-        href="/dashboard/tailored"
-        linkLabel={t("viewAll")}
-      />
-      <ul className="mt-3 flex flex-col divide-y divide-dash-line">
-        {cvs.map((cv) => (
-          <li key={cv._id}>
-            <Link
-              href={`/dashboard/tailored/${cv._id}`}
-              className="group flex items-center gap-3 py-3"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-medium text-dash-ink group-hover:underline">
-                  {cv.jobTitle || t("untitledRole")}
-                </span>
-                <span className="mt-1 block truncate text-xs text-dash-muted">
-                  {cv.jobCompany || t("companyNotSet")}
-                </span>
-              </span>
-              {/* An icon, not a badge: nearly every row has a letter, and the
-                  repeated green label was the loudest thing in the list. */}
-              {cv.hasCoverLetter && (
-                <EnvelopeSimpleIcon
-                  size={16}
-                  className="hidden shrink-0 text-dash-muted sm:block"
-                  role="img"
-                  aria-label={t("coverLetter")}
-                />
-              )}
-              <span className="w-20 shrink-0 text-end text-xs tabular-nums text-dash-muted">
-                {formatRelativeDay(cv.createdAt, today, t, locale)}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </DashboardPanel>
-  );
-}
-
+// Sits in the tinted panel beside Applications.
 function ResearchPanel({ briefs, today }) {
   const t = useTranslations("dashboard.home");
   const locale = useLocale();
   const hasBriefs = briefs.length > 0;
   return (
-    <DashboardPanel delay={0.25}>
-      <DashboardPanelHeader
+    <>
+      <HomeCardHeader
+        small
         title={t("research.title")}
-        description={
-          hasBriefs ? t("research.description") : t("research.emptyDescription")
-        }
+        description={hasBriefs ? t("research.description") : t("research.emptyDescription")}
         href={hasBriefs ? "/dashboard/company-research" : undefined}
         linkLabel={t("viewAll")}
       />
       {hasBriefs ? (
-        <ul className="mt-3 flex flex-col divide-y divide-dash-line">
+        <ul className="mt-4 flex flex-col divide-y divide-line">
           {briefs.map((brief) => (
             <li key={brief._id}>
-              <Link
-                href={`/dashboard/company-research/${brief._id}`}
-                className="group flex items-center gap-3 py-3"
-              >
+              <Link href={`/dashboard/company-research/${brief._id}`} className="group flex items-center gap-3 py-3">
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium text-dash-ink group-hover:underline">
+                  <span className="block truncate text-sm font-medium text-ink-0 group-hover:underline">
                     {brief.companyName || t("research.unnamed")}
                   </span>
                   {brief.jobTitle && (
-                    <span className="mt-1 block truncate text-xs text-dash-muted">
-                      {brief.jobTitle}
-                    </span>
+                    <span className="mt-1 block truncate text-xs text-ink-2">{brief.jobTitle}</span>
                   )}
                 </span>
-                <span className="w-20 shrink-0 text-end text-xs tabular-nums text-dash-muted">
+                <span className="shrink-0 text-end text-xs tabular-nums text-ink-2">
                   {formatRelativeDay(brief.createdAt, today, t, locale)}
                 </span>
               </Link>
@@ -218,22 +164,14 @@ function ResearchPanel({ briefs, today }) {
           ))}
         </ul>
       ) : (
-        <div className="mt-4 flex flex-col items-start gap-4 border-t border-dash-line pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3 text-dash-muted">
-            <MagnifyingGlassIcon size={20} aria-hidden="true" className="shrink-0" />
-            <p className="text-sm leading-6">
-              {t("research.empty")}
-            </p>
-          </div>
-          <Link
-            href="/dashboard/company-research"
-            className="dashboard-secondary-btn dashboard-secondary-btn-sm shrink-0"
-          >
+        <div className="mt-6 flex flex-1 flex-col items-start justify-between gap-6">
+          <p className="text-sm leading-6 text-ink-2">{t("research.empty")}</p>
+          <Link href="/dashboard/company-research" className="dashboard-secondary-btn">
             {t("research.cta")}
           </Link>
         </div>
       )}
-    </DashboardPanel>
+    </>
   );
 }
 
@@ -334,6 +272,7 @@ function useDashboardData(isPremium, today) {
 
 function DashboardContent({ data, today, isPremium }) {
   const t = useTranslations("dashboard.home");
+  const locale = useLocale();
   const { tailoredQuery, stats, tailoredCount, researchCount } = data;
 
   // The all-time totals ride on the chart, so there is no separate Totals card.
@@ -376,26 +315,22 @@ function DashboardContent({ data, today, isPremium }) {
   if (data.isFirstUse) return null;
 
   return (
-    <div className="flex flex-col gap-4 lg:gap-6">
-      {/* Row 1: the chart carries the story and the totals. */}
-      <DashboardActivityChart series={series} weekStarts={stats.weekStarts} delay={0.05} />
-
-      {/* Row 2: what you made recently, and where applications stand. */}
-      <div className="grid items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
-        <RecentCVsPanel cvs={data.recentCVs} today={today} />
-
-        <DashboardPipelineCard
-          applications={data.applications}
-          isPremium={isPremium}
-          isLoading={data.applicationsLoading}
-          delay={0.2}
-          className="lg:col-span-5"
-        />
-      </div>
-
-      {/* Row 3: company research. */}
-      <ResearchPanel briefs={data.recentResearch} today={today} />
-    </div>
+    <>
+      <HomeRecentCVs
+        cvs={data.recentCVs}
+        formatDay={(value) => formatRelativeDay(value, today, t, locale)}
+        delay={0.15}
+      />
+      <DashboardPipelineCard
+        applications={data.applications}
+        isPremium={isPremium}
+        isLoading={data.applicationsLoading}
+        aside={<ResearchPanel briefs={data.recentResearch} today={today} />}
+        delay={0.2}
+      />
+      {/* Looking back comes after everything there is to do. */}
+      <DashboardActivityChart series={series} weekStarts={stats.weekStarts} delay={0.25} />
+    </>
   );
 }
 
@@ -410,8 +345,8 @@ const PRO_PERKS = [
 function ProBanner() {
   const t = useTranslations("dashboard.home.proBanner");
   return (
-    <div className="flex flex-col gap-4 rounded-plate bg-dash-ink px-4 py-4 text-dash-surface sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-      <p className="font-outfit text-base font-medium">{t("title")}</p>
+    <div className="flex flex-col gap-4 rounded-plate bg-dash-ink p-5 text-dash-surface sm:p-8 lg:flex-row lg:px-10 lg:items-center lg:justify-between">
+      <p className="font-outfit text-2xl font-semibold tracking-[-0.01em] text-balance">{t("title")}</p>
       <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {PRO_PERKS.map(({ key, icon: Icon }) => (
           <li key={key} className="flex items-center gap-2">
@@ -473,10 +408,7 @@ export default function DashboardHome() {
       <HomeJobLinkForm hasCV={hasCV} cv={data.referenceCV} />
 
       {/* What to apply to next, and how this week is going. */}
-      <div className="grid items-stretch gap-4 lg:grid-cols-12 lg:gap-6">
-        <HomeMatchesCard hasCV={hasCV} className="lg:col-span-7" delay={0.1} />
-        <HomeWeeklyGoal className="lg:col-span-5" delay={0.15} />
-      </div>
+      <HomeMatchesCard hasCV={hasCV} aside={<HomeWeeklyGoal delay={0.15} />} delay={0.1} />
 
       {showChecklist && <DashboardActivation steps={activationSteps} />}
 

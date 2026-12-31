@@ -10,9 +10,10 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { DashboardTabBar } from "./DashboardTabBar";
-import { DashboardPanel } from "./DashboardPanel";
+import { HomeCardHeader, HomeSplitCard } from "./HomeSplitCard";
 import { AnimatedNumber } from "@/components/charts/AnimatedNumber";
 import { dateLocale } from "@/i18n/routing";
+import { cn } from "@/lib/utils";
 
 function formatWeekLabel(date, locale) {
   // English keeps the en-GB date order it always had.
@@ -30,7 +31,6 @@ function formatWeekLabel(date, locale) {
 export function DashboardActivityChart({
   series,
   weekStarts,
-  className,
   delay = 0,
 }) {
   const t = useTranslations("dashboard.activity");
@@ -59,17 +59,34 @@ export function DashboardActivityChart({
   });
 
   return (
-    <DashboardPanel className={className} delay={delay}>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h2 className="font-outfit text-base font-semibold text-dash-ink">
-            {t("title")}
-          </h2>
-          <p className="mt-1 text-xs text-dash-muted">
-            {t("lastWeeks", { count: counts.length })}
-          </p>
-        </div>
+    <HomeSplitCard
+      delay={delay}
+      aside={
+        <dl className="grid flex-1 grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-line">
+          {[
+            [t("thisWeek"), <AnimatedNumber key="n" value={thisWeek} />],
+            [t("vsLastWeek"), <bdi key="d">{delta > 0 ? `+${delta}` : delta}</bdi>],
+            [t("allTime"), active?.total ?? 0],
+          ].map(([label, value], i) => (
+            <div key={label} className="flex flex-col gap-2 lg:py-5 lg:first:pt-0 lg:last:pb-0">
+              <dt className="text-app-caption text-ink-2">{label}</dt>
+              <dd
+                className={cn(
+                  "font-outfit text-2xl leading-none font-semibold tabular-nums text-ink-0",
+                  i === 0 && "lg:text-5xl",
+                )}
+              >
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      }
+    >
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+        <HomeCardHeader title={t("title")} description={t("lastWeeks", { count: counts.length })} />
         <DashboardTabBar
+          className="max-sm:grid-cols-3 max-sm:[&>button]:px-1"
           ariaLabel={t("chooseSeries")}
           tabs={series.map((s) => ({ id: s.id, label: s.label }))}
           activeTab={active?.id}
@@ -77,25 +94,10 @@ export function DashboardActivityChart({
         />
       </div>
 
-      <dl className="mt-6 grid grid-cols-3 divide-x divide-line sm:max-w-lg">
-        {[
-          [t("thisWeek"), <AnimatedNumber key="n" value={thisWeek} />],
-          [t("vsLastWeek"), delta > 0 ? `+${delta}` : delta],
-          [t("allTime"), active?.total ?? 0],
-        ].map(([label, value], i) => (
-          <div key={label} className={i === 0 ? "pe-4" : "px-4"}>
-            <dt className="text-xs text-dash-muted">{label}</dt>
-            <dd className="mt-1 font-outfit text-2xl font-semibold leading-none tabular-nums text-dash-ink">
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
       <ChartContainer
         id={`activity-${active?.id}`}
         config={chartConfig}
-        className="mt-6 h-52 w-full"
+        className="mt-8 h-52 w-full"
       >
         <AreaChart
           accessibilityLayer
@@ -139,13 +141,14 @@ export function DashboardActivityChart({
             dataKey="count"
             stroke="var(--color-count)"
             strokeWidth={2}
-            fill="none"
+            fill="var(--color-count)"
+            fillOpacity={0.1}
             dot={false}
             activeDot={{ r: 4, strokeWidth: 0 }}
             isAnimationActive={!reduceMotion}
           />
         </AreaChart>
       </ChartContainer>
-    </DashboardPanel>
+    </HomeSplitCard>
   );
 }

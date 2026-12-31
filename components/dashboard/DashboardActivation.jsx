@@ -34,14 +34,14 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...ENTER, delay }}
       aria-labelledby="activation-title"
-      className={cn("dashboard-card dashboard-card-pad rounded-plate", className)}
+      className={cn("dashboard-card rounded-plate p-5 sm:p-8 lg:p-10", className)}
     >
       <div className="flex items-baseline justify-between gap-4">
         <h2
           id="activation-title"
-          className="text-app-label font-semibold text-ink-0"
+          className="font-outfit"
         >
-          {t("title")}
+          <span className="text-2xl font-semibold tracking-[-0.01em] text-ink-0">{t("title")}</span>
         </h2>
         <span className="text-app-caption font-medium tabular-nums text-ink-3">
           {t("progress", { done: doneCount, total: steps.length })}
@@ -49,7 +49,7 @@ export function DashboardActivation({ steps, className, delay = 0.05 }) {
       </div>
 
       <div
-        className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2"
+        className="mt-4 h-2 overflow-hidden rounded-full bg-surface-2"
         role="progressbar"
         aria-valuenow={doneCount}
         aria-valuemin={0}

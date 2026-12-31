@@ -19,3 +19,5 @@ export { CvMatchesCard } from "./CvMatchesCard";
 export { HomeJobLinkForm } from "./HomeJobLinkForm";
 export { HomeMatchesCard } from "./HomeMatchesCard";
 export { HomeWeeklyGoal } from "./HomeWeeklyGoal";
+export { HomeRecentCVs } from "./HomeRecentCVs";
+export { HomeCardHeader } from "./HomeSplitCard";

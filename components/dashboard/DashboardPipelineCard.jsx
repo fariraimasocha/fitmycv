@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { KanbanIcon, LockSimpleIcon } from "@phosphor-icons/react";
-import { DashboardPanel, DashboardPanelHeader } from "./DashboardPanel";
+import { HomeCardHeader, HomeSplitCard } from "./HomeSplitCard";
 import { computeInsights } from "@/lib/applications";
+import { cn } from "@/lib/utils";
 
 // Empty row: a plain icon, one line, a quiet action below.
 function EmptyNote({ icon: Icon, children, action }) {
   return (
-    <div className="mt-4 flex flex-1 flex-col justify-between gap-4 border-t border-line pt-4">
+    <div className="mt-6 flex flex-col gap-6 border-t border-line pt-6">
       <div className="flex items-start gap-3 text-ink-2">
         <Icon size={20} aria-hidden="true" className="mt-0.5 shrink-0" />
         <p className="text-sm leading-6">{children}</p>
@@ -23,25 +24,25 @@ export function DashboardPipelineCard({
   applications,
   isPremium,
   isLoading,
-  className,
+  aside,
   delay = 0,
 }) {
   const t = useTranslations("dashboard");
   if (!isPremium) {
     return (
-      <DashboardPanel className={className} delay={delay}>
-        <DashboardPanelHeader title={t("pipeline.title")} description={t("pipeline.proOnly")} />
+      <HomeSplitCard aside={aside} delay={delay}>
+        <HomeCardHeader title={t("pipeline.title")} description={t("pipeline.proOnly")} />
         <EmptyNote
           icon={LockSimpleIcon}
           action={
-            <Link href="/dashboard/upgrade" className="dashboard-secondary-btn w-full">
+            <Link href="/dashboard/upgrade" className="dashboard-secondary-btn self-start">
               {t("pipeline.seePlans")}
             </Link>
           }
         >
           {t("pipeline.upsell")}
         </EmptyNote>
-      </DashboardPanel>
+      </HomeSplitCard>
     );
   }
 
@@ -49,10 +50,11 @@ export function DashboardPipelineCard({
   const active = rows.filter((a) => !a.archived);
   const insights = computeInsights(active);
   const stages = insights.funnel;
+  const fullest = Math.max(1, ...stages.map((s) => s.count));
 
   return (
-    <DashboardPanel className={className} delay={delay}>
-      <DashboardPanelHeader
+    <HomeSplitCard aside={aside} delay={delay}>
+      <HomeCardHeader
         title={t("pipeline.title")}
         description={
           insights.total > 0
@@ -85,22 +87,23 @@ export function DashboardPipelineCard({
         </EmptyNote>
       ) : (
         <>
-          {/* Counts are where each application sits now. The bar is its share
-              of the pipeline, in the one accent color. */}
-          <ul className="mt-4 mb-4 flex flex-col divide-y divide-line">
+          {/* Counts are where each application sits now. Bar heights are
+              shares of the fullest stage, so the shape reads at a glance. */}
+          <ul className="mt-8 mb-6 grid grid-cols-5 gap-2 sm:gap-4">
             {stages.map((s) => (
-              <li key={s.key} className="flex items-center gap-3 py-3 text-sm">
-                <span className="w-20 shrink-0 truncate text-dash-muted">
-                  {t(`stages.${s.key}`)}
-                </span>
-                <span className="h-2 flex-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+              <li key={s.key} className="flex min-w-0 flex-col">
+                <span className="flex h-28 flex-col justify-end gap-2">
+                  <span className="font-outfit text-2xl leading-none font-semibold tabular-nums text-ink-0">
+                    {s.count}
+                  </span>
                   <span
-                    className="block h-full rounded-full bg-dash-accent"
-                    style={{ width: `${(s.count / insights.total) * 100}%` }}
+                    aria-hidden="true"
+                    className={cn("min-h-1 rounded-plate", s.count > 0 ? "bg-dash-accent" : "bg-surface-3")}
+                    style={{ height: `calc((100% - 2rem) * ${s.count / fullest})` }}
                   />
                 </span>
-                <span className="w-8 shrink-0 text-end font-medium tabular-nums text-dash-ink">
-                  {s.count}
+                <span className="mt-2 text-app-caption leading-4 break-words hyphens-auto text-ink-2">
+                  {t(`stages.${s.key}`)}
                 </span>
               </li>
             ))}
@@ -114,6 +117,6 @@ export function DashboardPipelineCard({
           </div>
         </>
       )}
-    </DashboardPanel>
+    </HomeSplitCard>
   );
 }

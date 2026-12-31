@@ -3,7 +3,8 @@
 // crypto-js path (tumai's node_modules/crypto-js), matches the SDK's ciphertext.
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { encrypt, decrypt, normalizeEcocashPhone } from "../lib/pesepay.js";
+import { normalizeEcocashPhone } from "../lib/ecocash-phone.js";
+import { encrypt, decrypt } from "../lib/pesepay.js";
 
 const key = "0123456789abcdef0123456789abcdef";
 const body = { amountDetails: { amount: 16.99, currencyCode: "USD" }, paymentMethodCode: "PZW211" };

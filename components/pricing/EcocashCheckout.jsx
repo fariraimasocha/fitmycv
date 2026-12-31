@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { CheckCircleIcon, DeviceMobileIcon, SpinnerGapIcon } from "@phosphor-icons/react";
 import { useRouter as useLocaleRouter } from "@/i18n/navigation";
 import { useCheckoutStore } from "@/stores/checkout-store";
+import { normalizeEcocashPhone } from "@/lib/ecocash-phone";
 import { requestJson } from "@/lib/request-json";
 import { trackEvent } from "@/lib/analytics";
 import Wave from "@/components/Wave";
@@ -30,6 +31,14 @@ export default function EcocashCheckout({ options, cvId = null, variant = "landi
   const [phone, setPhone] = useState("");
   const [payment, setPayment] = useState(null); // { id, plan, price }
   const [slowId, setSlowId] = useState(null);
+  const [phoneInvalid, setPhoneInvalid] = useState(false);
+  const phoneInput = useRef(null);
+  const errorId = useId();
+  // Set by the redirect in proxy.js when the buyer tapped Pay, then signed in.
+  // They still owe us a number, so the field takes the cursor.
+  const [fromSignIn] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("pay") === "ecocash",
+  );
   const phoneIcon = useRef(null);
   const slow = Boolean(payment?.id) && slowId === payment.id;
 
@@ -73,11 +82,21 @@ export default function EcocashCheckout({ options, cvId = null, variant = "landi
 
   const reset = () => {
     setPayment(null);
+    setPhoneInvalid(false);
     start.reset();
   };
 
   const pay = (option) => {
     if (start.isPending) return;
+    // Checked here, not by the browser. Its own popup is easy to miss on a
+    // phone and left no trace when a buyer tapped Pay with no number.
+    if (session?.user && !normalizeEcocashPhone(phone)) {
+      trackEvent("ecocash_phone_invalid", { source, empty: !phone.trim() });
+      start.reset();
+      setPhoneInvalid(true);
+      phoneInput.current?.focus();
+      return;
+    }
     trackEvent("checkout_start", { tier: "africa", plan: option.plan, source, provider: "ecocash" });
     if (!session?.user) {
       setPendingCheckout(true, "ecocash");
@@ -143,10 +162,11 @@ export default function EcocashCheckout({ options, cvId = null, variant = "landi
     );
   }
 
-  const error = state === "failed" ? t("failed") : start.error?.message;
+  const error = phoneInvalid ? t("phoneInvalid") : state === "failed" ? t("failed") : start.error?.message;
 
   return (
     <form
+      noValidate
       className="flex w-full flex-col gap-2"
       onSubmit={(e) => {
         e.preventDefault();
@@ -155,8 +175,10 @@ export default function EcocashCheckout({ options, cvId = null, variant = "landi
     >
       {session?.user ? (
         <label className="flex flex-col gap-1.5 text-left">
-          <span className="text-xs font-medium text-[var(--landing-ink)]">{t("phoneLabel")}</span>
+          <span className="text-sm font-semibold text-[var(--landing-ink)]">{t("phoneLabel")}</span>
           <input
+            ref={phoneInput}
+            autoFocus={fromSignIn}
             type="tel"
             inputMode="numeric"
             autoComplete="tel-national"
@@ -168,12 +190,13 @@ export default function EcocashCheckout({ options, cvId = null, variant = "landi
             }}
             required
             aria-invalid={Boolean(error)}
-            className="h-11 w-full rounded-xl border border-[var(--landing-line)] bg-[var(--landing-surface)] px-3 text-base text-[var(--landing-ink)] tabular-nums outline-none focus:border-[var(--landing-accent)]"
+            aria-describedby={error ? errorId : undefined}
+            className="h-11 w-full rounded-xl border border-[var(--landing-line)] bg-[var(--landing-surface)] px-3 text-base text-[var(--landing-ink)] tabular-nums outline-none focus:border-[var(--landing-accent)] focus:ring-2 focus:ring-[var(--landing-accent)]/25"
           />
         </label>
       ) : null}
       {error ? (
-        <p role="alert" className="text-sm text-red-600">
+        <p id={errorId} role="alert" className="text-left text-sm text-red-600 dark:text-red-400">
           {error}
         </p>
       ) : null}

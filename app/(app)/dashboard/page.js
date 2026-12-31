@@ -23,7 +23,7 @@ export default async function DashboardPage({ searchParams }) {
   // proxy.js does this redirect first; this stays as the fallback.
   const { checkout, plan } = await searchParams;
   // EcoCash needs a phone number, so it goes to the upgrade card instead.
-  if (checkout === "pending" && plan === "ecocash") redirect("/dashboard/upgrade");
+  if (checkout === "pending" && plan === "ecocash") redirect("/dashboard/upgrade?pay=ecocash");
   if (checkout === "pending") {
     redirect(`/api/polar/checkout?plan=${encodeURIComponent(plan ?? "lifetime")}`);
   }

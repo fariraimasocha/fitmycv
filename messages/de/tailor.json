@@ -265,11 +265,6 @@
         "count": "{count} {count, plural, one {Tipp} other {Tipps}}"
       }
     },
-    "impact": {
-      "high": "Hohe Wirkung",
-      "medium": "Mittlere Wirkung",
-      "low": "Geringe Wirkung"
-    },
     "outOf100": "von 100",
     "upFrom": "{delta} mehr als {preScore}",
     "fixGain": "{delta} Punkte mehr durch diese Korrektur",
@@ -282,43 +277,42 @@
     "coverage": {
       "empty": "Aus dieser Anzeige ließen sich keine konkreten Begriffe herauslesen, sie besteht also vielleicht vor allem aus Standardtext.",
       "found": "{matched} von {total} Begriffen gefunden",
-      "note": "Das sind die Teile Fähigkeiten und Keywords deiner Punktzahl.",
-      "missing": "Nicht in deinem Lebenslauf",
       "matched": "Bereits abgedeckt",
-      "stuffed": "Viel häufiger wiederholt als in der Anzeige: {terms}. Starke Wiederholung kann wie Keyword-Stuffing wirken."
+      "stuffed": "Viel häufiger wiederholt als in der Anzeige: {terms}. Starke Wiederholung kann wie Keyword-Stuffing wirken.",
+      "title": "Schlüsselwörter der Stelle, die in deinem Lebenslauf fehlen",
+      "skillsHint": "Wähle aus, was du kannst, und füge es zu deinen Fähigkeiten hinzu. Wähle nur, worüber du im Gespräch reden kannst.",
+      "wordsHint": "Diese allgemeinen Wörter passen in deine Zeilen, nicht in eine Liste von Fähigkeiten.",
+      "editLines": "Meine Zeilen bearbeiten",
+      "wandHint": "Klick auf ein Wort mit Zauberstab, um eine vorbereitete Änderung anzuwenden."
     },
     "fixes": {
-      "title": "Korrekturen, die du anwenden kannst",
-      "description": "Jede Korrektur bearbeitet deinen angepassten Lebenslauf mit KI. Prüf das Ergebnis vor dem Download.",
-      "applied": "Angewendet",
       "applyAria": "Diese Korrektur anwenden: {fix}",
-      "applying": "Wird angewendet…",
       "apply": "Anwenden"
     },
     "review": {
       "now": "Jetzt",
       "before": "Vorher",
-      "suggested": "Vorschlag",
       "applyAll": "Alle anwenden ({count})",
       "undo": "Rückgängig",
       "undoAria": "Diese Korrektur rückgängig machen: {fix}",
-      "editYourself": "Bearbeite das selbst im Tab „Angepasster CV“.",
-      "suggestions": "Vorschläge",
-      "inSection": "In {section}",
       "strengths": "Stärken",
       "againstJob": "Im Vergleich zur Stellenbeschreibung",
       "notShown": "Nicht in deinem Lebenslauf zu sehen",
-      "disclaimer": "Diese Bewertung ist die Meinung eines Sprachmodells zu deinem Text. Sie ändert die Punktzahl oben nicht und kann falsch sein. Sieh sie als zweite Meinung, nicht als Urteil.",
+      "disclaimer": "Das ist die Meinung einer KI und kann falsch sein. Prüf jede Zeile, bevor du sie anwendest.",
       "error": "Dein Text konnte nicht bewertet werden. Versuch es erneut.",
-      "title": "Text mit KI prüfen",
-      "description": "Die Prüfungen oben sind mechanisch. Hier fragt ein Sprachmodell, was ein Leser von deinen Stichpunkten halten würde, und schlägt Umformulierungen vor. Es gibt keine Punktzahl.",
+      "title": "Meine Zeilen mit KI verbessern",
+      "description": "Du bekommst eine neue Fassung für jede schwache Zeile und wählst, welche du anwendest.",
       "sendsWithJob": "Sendet den Text deines Lebenslaufs und die Stellendetails an Groq, den KI-Anbieter von FitMyCV.",
       "sends": "Sendet den Text deines Lebenslaufs an Groq, den KI-Anbieter von FitMyCV.",
-      "reviewing": "Wird geprüft…",
+      "reviewing": "Dein Lebenslauf wird gelesen, bessere Zeilen entstehen…",
       "runAgain": "Erneut ausführen",
-      "run": "KI-Prüfung starten"
+      "run": "KI-Prüfung starten",
+      "found": "{count, plural, one {# Zeile} other {# Zeilen}} zu verbessern",
+      "none": "Keine Änderungen vorzuschlagen",
+      "changesTo": "Alle anzuwenden ändert deinen Score von {from} auf {to}. Du kannst jede rückgängig machen.",
+      "byHand": "{count, plural, one {# Tipp} other {# Tipps}} zum Selbermachen",
+      "more": "Ganze Bewertung lesen"
     },
-    "checking": "Dein Lebenslauf wird geprüft…",
     "empty": "Dein ATS-Check erscheint hier, nachdem du deinen Lebenslauf angepasst hast.",
     "footer": "Das ist die eigene Punktzahl von FitMyCV, berechnet aus deinem Lebenslauf und dieser Anzeige. Es ist nicht die Punktzahl eines Arbeitgebersystems, und sie sagt nicht voraus, ob eine Bewerbung abgelehnt wird.",
     "categories": {
@@ -444,11 +438,25 @@
       "bullets": "Qualität der Stichpunkte",
       "weight": "{weight} % der Punktzahl",
       "was": "vorher {score}",
-      "roomTitle": "Noch mögliche Punkte",
-      "roomPoints": "bis zu {points}",
-      "roomNote": "Jeder Teil kann sein Gewicht mal das, was ihm fehlt, hinzufügen. Ein Blocker in den Prüfungen unten kann die Summe begrenzen."
+      "roomPoints": "Bis zu {points, plural, one {# Punkt} other {# Punkte}} mehr.",
+      "how": {
+        "keywords": "In deinem Lebenslauf fehlen Wörter dieser Stelle.",
+        "years": "Die Stelle verlangt {required} Jahre, dein Lebenslauf zeigt {have}. Prüf die Daten jeder Position.",
+        "level": "Die Stelle liegt auf einer höheren Stufe als die Positionen in deinem Lebenslauf.",
+        "experience": "Formulierungen der Anzeige in deinem Lebenslauf zählen hier auch.",
+        "readability": "Behebe die Punkte unten.",
+        "bullets": "Ergänze Zahlen, beginne mit einem starken Verb und halte jede Zeile kurz."
+      },
+      "do": {
+        "keywords": "Wörter hinzufügen",
+        "experience": "Meine Daten prüfen",
+        "readability": "Prüfungen ansehen",
+        "bullets": "Meine Zeilen verbessern"
+      }
     },
-    "checksTitle": "Prüfungen zur Lesbarkeit"
+    "checksTitle": "Prüfungen zur Lesbarkeit",
+    "passed": "Bestanden",
+    "editThis": "Bearbeiten"
   },
   "jobMatch": {
     "levels": {
@@ -561,9 +569,7 @@
     "talkingPoints": "Gesprächspunkte"
   },
   "atsChip": {
-    "loading": "ATS…",
-    "score": "ATS {score}",
-    "scoreFrom": "ATS {preScore} → {score}",
+    "score": "ATS-Score {score}",
     "none": "ATS k. A."
   },
   "reorder": {
@@ -653,7 +659,6 @@
       "noCv": "Lade zuerst deinen Lebenslauf unter Mein Lebenslauf hoch und versuch es dann erneut.",
       "tailor": "Dein Lebenslauf konnte nicht angepasst werden. Versuch es gleich noch einmal.",
       "why": "Es konnte keine Antwort geschrieben werden. Versuch es erneut.",
-      "fix": "Diese Korrektur konnte nicht angewendet werden. Versuch es erneut.",
       "shortText": "Füg die vollständige Stellenbeschreibung ein, nicht nur ein paar Zeilen.",
       "noUrl": "Gib zuerst eine URL zur Stelle ein."
     },
@@ -712,7 +717,6 @@
       "sectionsAria": "Bereiche des angepassten Lebenslaufs",
       "linkedin": "LinkedIn-Nachricht schreiben",
       "peakKeywords": "{count, plural, one {# Schlüsselwort} other {# Schlüsselwörter}} aus der Anzeige ergänzt.",
-      "peakScore": "ATS-Score vorher {preScore}, jetzt <score></score>.",
       "peakBefore": "Dein Lebenslauf erreicht für diese Stelle gerade {score}. Der neue Score erscheint, sobald das fertig ist.",
       "peakLabel": "ATS-Score für diese Stelle",
       "nextLetter": "Dein Anschreiben für diese Stelle ist auch fertig.",
@@ -725,7 +729,9 @@
       "liveUpdates": "Aktualisiert sich beim Tippen",
       "keywordsAdded": "Aus der Anzeige hinzugefügte Keywords"
     },
-    "fixNotApplied": "Nichts in deinem Lebenslauf stützt diese Korrektur, deshalb haben wir ihn so gelassen."
+    "fieldSavedBoth": "In diesem Lebenslauf und in Mein Lebenslauf gespeichert",
+    "fieldSavedHere": "In diesem Lebenslauf gespeichert. Ergänze es auch in Mein Lebenslauf, falls es dort fehlt.",
+    "termsAdded": "{count, plural, one {# Fähigkeit} other {# Fähigkeiten}} zu deinem Lebenslauf hinzugefügt"
   },
   "tailoredList": {
     "title": "Angepasste Lebensläufe",
@@ -821,7 +827,6 @@
   },
   "beforeAfter": {
     "title": "Was das Anpassen geändert hat",
-    "fixTitle": "Was diese Korrektur geändert hat",
     "description": "{count, plural, one {# deiner Stichpunkte} other {# deiner Stichpunkte}}, vorher und nachher. Hinzugefügte Schlüsselwörter sind markiert.",
     "before": "Vorher",
     "after": "Nachher",
@@ -867,9 +872,44 @@
     "cancel": "Abbrechen",
     "saved": "In deinem Lebenslauf gespeichert. {term} kann ab jetzt in jedem Lebenslauf stehen.",
     "savedNo": "Alles klar. Wir fragen nicht mehr nach {term}.",
-    "error": "Deine Antwort konnte nicht gespeichert werden. Versuch es noch einmal.",
-    "waitingTitle": "Deine Antworten sind gespeichert",
-    "waitingNote": "Passe den Lebenslauf neu an, um sie zu nutzen. Das ersetzt den Lebenslauf und das Anschreiben auf dieser Seite.",
-    "retailor": "Neu anpassen"
+    "error": "Deine Antwort konnte nicht gespeichert werden. Versuch es noch einmal."
+  },
+  "finish": {
+    "original": "Dein ursprünglicher Lebenslauf hatte {score}.",
+    "meaning": "Berechnet aus den Fähigkeiten und Schlüsselwörtern der Stelle, deiner Erfahrung, deinen Stichpunkten und der Lesbarkeit für Software.",
+    "adds": "Ergänzt",
+    "done": "Hier gibt es nichts mehr zu beheben. Dein Lebenslauf ist bereit zum Herunterladen.",
+    "missing": {
+      "title": "{count, plural, one {# Angabe} other {# Angaben}} zu beheben",
+      "hint": "Ergänze sie, damit deine Erfahrung zählt und Recruiter dich erreichen können."
+    },
+    "edits": {
+      "title": "Änderungen in den Worten der Anzeige",
+      "hint": "Jede Änderung betrifft eine Zeile. Du kannst jede rückgängig machen.",
+      "takesTo": "Wenn du alle anwendest, steigt dein Score auf {score}. Du kannst jede rückgängig machen.",
+      "done": "Alle angewendet. Du kannst jede rückgängig machen.",
+      "preparing": "Änderungen für deinen Lebenslauf werden vorbereitet…",
+      "error": "Die Änderungen konnten nicht vorbereitet werden.",
+      "retry": "Erneut versuchen",
+      "locked": "Mit Pro bereiten wir Änderungen an deinen Zeilen vor, die du mit einem Klick anwendest.",
+      "unlock": "Pro ansehen"
+    },
+    "terms": {
+      "title": "Was davon hast du schon gemacht?",
+      "hint": "Die Stelle verlangt es und dein Lebenslauf zeigt es nicht. Wähle nur aus, worüber du im Gespräch reden kannst.",
+      "add": "Zu meinen Fähigkeiten hinzufügen",
+      "none": "Nichts davon"
+    },
+    "field": {
+      "stillHere": "Ich arbeite noch hier",
+      "save": "Speichern",
+      "errors": {
+        "empty": "Füll zuerst dieses Feld aus.",
+        "email": "Gib eine E-Mail wie name@beispiel.de ein.",
+        "path": "Bearbeite diese Angabe im Tab mit dem angepassten Lebenslauf.",
+        "date": "Nutze ein Datum wie 2022-03.",
+        "order": "Das Enddatum liegt vor dem Startdatum."
+      }
+    }
   }
 }

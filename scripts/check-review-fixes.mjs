@@ -70,3 +70,51 @@ assert.equal(claimed.rewrite, "Optimized slow queries, reducing load");
 assert.equal(only.rewrite, null, "nothing left once the padding is gone");
 
 console.log("review fixes: ok");
+
+// Edits for job terms (lib/term-edits.js): supported ones pass, claims do not.
+{
+  const { isSkillTerm, missingTerms, safeTermEdits, termsToAsk, termsToWrite } = await import("../lib/term-edits.js");
+  const { atsReport } = await import("../lib/ats/score.js");
+  const { applyConfirmation } = await import("../lib/cv-confirm.js");
+  const mine = {
+    basics: { name: "Ada", summary: "Engineer for the web." },
+    work: [{ company: "Acme", position: "Engineer", description: "Managed the stakeholders for two launches\nHelped with audits\nFixed the login page" }],
+    skills: [{ category: "Tech", skills: ["React"] }],
+  };
+  const job = { title: "Engineer", requirements: ["Stakeholder management", "Python", "Audio pipeline work for the product"], keywords: ["Stakeholder management", "Python", "Audio pipeline"] };
+  const { coverage } = atsReport(mine, job);
+  const write = termsToWrite(mine, job, coverage);
+  assert.deepEqual(write, ["product", "Stakeholder management"], "general words go into lines");
+  const ask = termsToAsk(mine, job, coverage, []);
+  assert.ok(ask.includes("Python") && ask.includes("Audio pipeline") && !ask.includes("Stakeholder management"), String(ask));
+  assert.ok(!termsToAsk(mine, job, coverage, [{ term: "python", answer: "no" }]).includes("Python"));
+  const added = applyConfirmation(mine, { term: "Python" });
+  assert.ok(!termsToAsk(added, job, atsReport(added, job).coverage, []).includes("Python"), "a yes leaves the list");
+
+  const stake = "Managed the stakeholders for two launches";
+  const terms = [...write, "Audio pipeline"];
+  const edit = (original, rewrite) => safeTermEdits(mine, job, [{ original, rewrite }], terms);
+  assert.deepEqual(edit(stake, "Led stakeholder management for two launches"), [
+    { original: stake, rewrite: "Led stakeholder management for two launches", terms: ["Stakeholder management"] },
+  ]);
+  assert.deepEqual(edit("Fixed the login page", "Fixed the audio pipeline login page"), [], "unsupported term");
+  assert.deepEqual(edit("Helped with audits", "Led stakeholder management of audits"), [], "bigger role");
+  assert.deepEqual(edit(stake, "Ran stakeholder management for 9 launches"), [], "new number");
+  assert.deepEqual(edit("Fixed the login page", "Repaired the login page"), [], "adds no term");
+  assert.deepEqual(edit("Fixed the login page", "Product login page fixed"), [], "opens with the term");
+
+  const counted = { ...mine, work: [{ ...mine.work[0], description: "Fixed the login page and cut errors by 20%" }] };
+  const line = counted.work[0].description;
+  assert.deepEqual(safeTermEdits(counted, job, [{ original: line, rewrite: "Fixed the product login page" }], write), [], "lost number");
+  assert.equal(safeTermEdits(counted, job, [{ original: line, rewrite: "Fixed the product login page and cut errors by 20%" }], write).length, 1);
+
+  // Every word the score counts as missing can be reached: a skill to tick or a word for a line.
+  const missing = missingTerms(job, coverage);
+  for (const term of missing.filter((t) => isSkillTerm(t, job))) {
+    const after = applyConfirmation(mine, { term });
+    assert.ok(atsReport(after, job).score > atsReport(mine, job).score, `${term} raises the score`);
+    assert.ok(!missingTerms(job, atsReport(after, job).coverage).includes(term), `${term} leaves the list`);
+  }
+}
+
+console.log("term edits: ok");

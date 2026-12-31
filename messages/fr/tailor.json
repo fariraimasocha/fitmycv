@@ -265,11 +265,6 @@
         "count": "{count} {count, plural, one {conseil} other {conseils}}"
       }
     },
-    "impact": {
-      "high": "Impact élevé",
-      "medium": "Impact moyen",
-      "low": "Impact faible"
-    },
     "outOf100": "sur 100",
     "upFrom": "+{delta} par rapport à {preScore}",
     "fixGain": "{delta} points de plus avec cette correction",
@@ -282,43 +277,42 @@
     "coverage": {
       "empty": "Aucun terme précis n’a pu être extrait de cette offre, elle contient peut-être surtout du texte générique.",
       "found": "{matched} termes trouvés sur {total}",
-      "note": "Ce sont les parties compétences et mots-clés de votre score.",
-      "missing": "Absent de votre CV",
       "matched": "Déjà présent",
-      "stuffed": "Répétés bien plus souvent que dans l’offre : {terms}. Une forte répétition peut passer pour du bourrage de mots-clés."
+      "stuffed": "Répétés bien plus souvent que dans l’offre : {terms}. Une forte répétition peut passer pour du bourrage de mots-clés.",
+      "title": "Mots-clés de l’offre absents de votre CV",
+      "skillsHint": "Cochez ceux que vous maîtrisez, puis ajoutez-les à vos compétences. Cochez seulement ce dont vous pouvez parler en entretien.",
+      "wordsHint": "Ces mots généraux ont leur place dans vos lignes, pas dans une liste de compétences.",
+      "editLines": "Modifier mes lignes",
+      "wandHint": "Cliquez sur un mot avec une baguette pour appliquer une modification préparée."
     },
     "fixes": {
-      "title": "Corrections applicables",
-      "description": "Chaque correction modifie votre CV adapté avec l’IA. Vérifiez le résultat avant de télécharger.",
-      "applied": "Appliquée",
       "applyAria": "Appliquer cette correction : {fix}",
-      "applying": "Application…",
       "apply": "Appliquer"
     },
     "review": {
       "now": "Actuel",
       "before": "Avant",
-      "suggested": "Suggestion",
       "applyAll": "Tout appliquer ({count})",
       "undo": "Annuler",
       "undoAria": "Annuler cette correction : {fix}",
-      "editYourself": "Modifiez ce point vous-même dans l’onglet CV adapté.",
-      "suggestions": "Suggestions",
-      "inSection": "Dans {section}",
       "strengths": "Points forts",
       "againstJob": "Par rapport à l’offre",
       "notShown": "Absent de votre CV",
-      "disclaimer": "Cette relecture est l’avis d’un modèle de langage sur votre rédaction. Elle ne change pas le score ci-dessus et peut se tromper. Considérez-la comme un second avis, pas comme un verdict.",
+      "disclaimer": "C’est l’avis d’une IA et il peut être faux. Vérifiez chaque ligne avant de l’appliquer.",
       "error": "Impossible de relire votre texte. Réessayez.",
-      "title": "Relire la rédaction avec l’IA",
-      "description": "Les vérifications ci-dessus sont mécaniques. Ici, un modèle de langage indique ce qu’un lecteur penserait de vos puces et propose des réécritures. Aucun score n’est produit.",
+      "title": "Améliorer mes lignes avec l’IA",
+      "description": "Obtenez une nouvelle version de chaque ligne faible. Vous choisissez lesquelles appliquer.",
       "sendsWithJob": "Envoie le texte de votre CV et les détails de l’offre à Groq, le fournisseur d’IA utilisé par FitMyCV.",
       "sends": "Envoie le texte de votre CV à Groq, le fournisseur d’IA utilisé par FitMyCV.",
-      "reviewing": "Relecture…",
+      "reviewing": "Lecture de votre CV et rédaction de meilleures lignes…",
       "runAgain": "Relancer",
-      "run": "Lancer la relecture IA"
+      "run": "Lancer la relecture IA",
+      "found": "{count, plural, one {# ligne} other {# lignes}} à améliorer",
+      "none": "Aucune modification à suggérer",
+      "changesTo": "Tout appliquer fait passer votre score de {from} à {to}. Vous pouvez annuler chaque modification.",
+      "byHand": "{count, plural, one {# conseil} other {# conseils}} à appliquer vous-même",
+      "more": "Lire l’avis complet"
     },
-    "checking": "Vérification de votre CV…",
     "empty": "Votre vérification ATS apparaîtra ici une fois votre CV adapté.",
     "footer": "Ce score est propre à FitMyCV, calculé à partir de votre CV et de cette offre. Ce n'est pas celui du système d'un employeur, et il ne peut pas prédire si une candidature sera rejetée.",
     "categories": {
@@ -444,11 +438,25 @@
       "bullets": "Qualité des puces",
       "weight": "{weight} % du score",
       "was": "avant : {score}",
-      "roomTitle": "Points encore disponibles",
-      "roomPoints": "jusqu’à {points}",
-      "roomNote": "Chaque partie peut ajouter son poids multiplié par ce qui lui manque. Un point bloquant dans les vérifications ci-dessous peut plafonner le total."
+      "roomPoints": "Jusqu’à {points, plural, one {# point} other {# points}} de plus.",
+      "how": {
+        "keywords": "Il manque à votre CV des mots de cette offre.",
+        "years": "L’offre demande {required} ans et votre CV en montre {have}. Vérifiez les dates de chaque poste.",
+        "level": "Le poste est d’un niveau supérieur à ceux de votre CV.",
+        "experience": "Les expressions de l’offre présentes dans votre CV comptent aussi ici.",
+        "readability": "Corrigez les points ci-dessous.",
+        "bullets": "Ajoutez des chiffres, commencez par un verbe fort et restez bref."
+      },
+      "do": {
+        "keywords": "Ajouter des mots",
+        "experience": "Vérifier mes dates",
+        "readability": "Voir les points",
+        "bullets": "Améliorer mes lignes"
+      }
     },
-    "checksTitle": "Vérifications de lisibilité"
+    "checksTitle": "Vérifications de lisibilité",
+    "passed": "Validé",
+    "editThis": "Modifier"
   },
   "jobMatch": {
     "levels": {
@@ -561,9 +569,7 @@
     "talkingPoints": "Points clés à aborder"
   },
   "atsChip": {
-    "loading": "ATS…",
-    "score": "ATS {score}",
-    "scoreFrom": "ATS {preScore} → {score}",
+    "score": "Score ATS {score}",
     "none": "ATS n.d."
   },
   "reorder": {
@@ -653,7 +659,6 @@
       "noCv": "Importez d’abord votre CV dans Mon CV, puis réessayez.",
       "tailor": "Impossible d’adapter votre CV. Réessayez dans un instant.",
       "why": "Impossible de rédiger une réponse. Réessayez.",
-      "fix": "Impossible d’appliquer cette correction. Réessayez.",
       "shortText": "Collez la description complète du poste, pas seulement quelques lignes.",
       "noUrl": "Saisissez d’abord l’URL de l’offre."
     },
@@ -712,7 +717,6 @@
       "sectionsAria": "Sections du CV adapté",
       "linkedin": "Rédiger un message LinkedIn",
       "peakKeywords": "{count, plural, one {# mot-clé} other {# mots-clés}} de l'offre ajoutés.",
-      "peakScore": "Le score ATS est passé de {preScore} à <score></score>.",
       "peakBefore": "Votre CV obtient {score} pour ce poste en ce moment. Le nouveau score s’affiche à la fin.",
       "peakLabel": "Score ATS pour ce poste",
       "nextLetter": "Votre lettre de motivation pour ce poste est prête aussi.",
@@ -725,7 +729,9 @@
       "liveUpdates": "Mis à jour pendant la saisie",
       "keywordsAdded": "Mots-clés ajoutés depuis l’offre"
     },
-    "fixNotApplied": "Rien dans votre CV ne justifie cette correction, nous l'avons donc laissé tel quel."
+    "fieldSavedBoth": "Enregistré dans ce CV et dans Mon CV",
+    "fieldSavedHere": "Enregistré dans ce CV. Ajoutez-le aussi dans Mon CV s’il y manque.",
+    "termsAdded": "{count, plural, one {# compétence ajoutée} other {# compétences ajoutées}} à votre CV"
   },
   "tailoredList": {
     "title": "CV adaptés",
@@ -821,7 +827,6 @@
   },
   "beforeAfter": {
     "title": "Ce que l'adaptation a changé",
-    "fixTitle": "Ce que cette correction a changé",
     "description": "{count, plural, one {# de vos puces} other {# de vos puces}}, avant et après. Les mots clés ajoutés sont surlignés.",
     "before": "Avant",
     "after": "Après",
@@ -867,9 +872,44 @@
     "cancel": "Annuler",
     "saved": "Enregistré dans votre CV. {term} peut désormais figurer dans chaque CV.",
     "savedNo": "C’est noté. Nous ne vous poserons plus la question pour {term}.",
-    "error": "Impossible d’enregistrer votre réponse. Réessayez.",
-    "waitingTitle": "Vos réponses sont enregistrées",
-    "waitingNote": "Adaptez à nouveau le CV pour les utiliser. Cela remplace le CV et la lettre de cette page.",
-    "retailor": "Adapter à nouveau"
+    "error": "Impossible d’enregistrer votre réponse. Réessayez."
+  },
+  "finish": {
+    "original": "Votre CV d’origine obtenait {score}.",
+    "meaning": "Calculé à partir des compétences et mots-clés de l’offre, de votre expérience, de vos réalisations et de la facilité avec laquelle un logiciel lit votre CV.",
+    "adds": "Ajoute",
+    "done": "Plus rien à corriger ici. Votre CV est prêt à être téléchargé.",
+    "missing": {
+      "title": "{count, plural, one {# information} other {# informations}} à corriger",
+      "hint": "Complétez-les pour que votre expérience compte et que les recruteurs puissent vous joindre."
+    },
+    "edits": {
+      "title": "Modifications avec les mots de l’offre",
+      "hint": "Chaque modification change une ligne. Vous pouvez toutes les annuler.",
+      "takesTo": "Tout appliquer porte votre score à {score}. Vous pouvez annuler chaque modification.",
+      "done": "Tout est appliqué. Vous pouvez annuler chaque modification.",
+      "preparing": "Préparation des modifications de votre CV…",
+      "error": "Impossible de préparer les modifications.",
+      "retry": "Réessayer",
+      "locked": "Avec Pro, nous préparons des modifications de vos lignes à appliquer en un clic.",
+      "unlock": "Voir Pro"
+    },
+    "terms": {
+      "title": "Lesquelles avez-vous déjà pratiquées ?",
+      "hint": "L’offre les demande et votre CV ne les montre pas. Cochez seulement ce dont vous pouvez parler en entretien.",
+      "add": "Ajouter à mes compétences",
+      "none": "Aucune"
+    },
+    "field": {
+      "stillHere": "J’y travaille encore",
+      "save": "Enregistrer",
+      "errors": {
+        "empty": "Remplissez d’abord ce champ.",
+        "email": "Saisissez un e-mail comme nom@exemple.com.",
+        "path": "Modifiez cette information dans l’onglet du CV adapté.",
+        "date": "Utilisez une date comme 2022-03.",
+        "order": "La date de fin précède la date de début."
+      }
+    }
   }
 }
